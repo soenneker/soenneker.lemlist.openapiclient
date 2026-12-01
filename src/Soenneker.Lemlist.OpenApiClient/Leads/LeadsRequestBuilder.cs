@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Lemlist.OpenApiClient.Leads.Audio;
+using Soenneker.Lemlist.OpenApiClient.Leads.End;
 using Soenneker.Lemlist.OpenApiClient.Leads.Interested;
 using Soenneker.Lemlist.OpenApiClient.Leads.Item;
 using Soenneker.Lemlist.OpenApiClient.Leads.Notinterested;
@@ -28,6 +29,11 @@ namespace Soenneker.Lemlist.OpenApiClient.Leads
         public global::Soenneker.Lemlist.OpenApiClient.Leads.Audio.AudioRequestBuilder Audio
         {
             get => new global::Soenneker.Lemlist.OpenApiClient.Leads.Audio.AudioRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The end property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.Leads.End.EndRequestBuilder End
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.Leads.End.EndRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The interested property</summary>
         public global::Soenneker.Lemlist.OpenApiClient.Leads.Interested.InterestedRequestBuilder Interested

@@ -60,6 +60,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         #pragma warning disable CS1591
         CrmSyncCompanyDataRejected,
         #pragma warning restore CS1591
+        [EnumMember(Value = "crm_sync_company_ambiguous")]
+        #pragma warning disable CS1591
+        CrmSyncCompanyAmbiguous,
+        #pragma warning restore CS1591
         [EnumMember(Value = "crm_sync_unsub_state_protected")]
         #pragma warning disable CS1591
         CrmSyncUnsubStateProtected,
