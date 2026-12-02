@@ -28,6 +28,8 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("_id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("providerSyncError") is null) { _explicitNullValueProviderSyncError = default!; _explicitNullProperties?.Remove("providerSyncError"); }
+            else if (parseNode.GetChildNode("providerSyncError") is { } nullNodeProviderSyncError && nullNodeProviderSyncError.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProviderSyncError = null;
             if (parseNode.GetChildNode("segmentType") is null) { _explicitNullValueSegmentType = default!; _explicitNullProperties?.Remove("segmentType"); }
             else if (parseNode.GetChildNode("segmentType") is { } nullNodeSegmentType && nullNodeSegmentType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SegmentType = null;
             if (parseNode.GetChildNode("signalOpportunityTemplate") is null) { _explicitNullValueSignalOpportunityTemplate = default!; _explicitNullProperties?.Remove("signalOpportunityTemplate"); }
@@ -85,6 +87,16 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
+        /// <summary>Why the Signal Agent was paused: its signal provider refused its configuration. Present only while `status` is `error`, absent otherwise — a refusal left on an agent that was switched back on is not returned.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaProviderSyncError? ProviderSyncError { get => _explicitNullValueProviderSyncError; set { _explicitNullValueProviderSyncError = value; AdditionalData?.Remove("providerSyncError"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("providerSyncError"); else _explicitNullProperties?.Remove("providerSyncError"); } }
+        private global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaProviderSyncError? _explicitNullValueProviderSyncError = default!;
+#nullable restore
+#else
+        public global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaProviderSyncError ProviderSyncError { get => _explicitNullValueProviderSyncError; set { _explicitNullValueProviderSyncError = value; AdditionalData?.Remove("providerSyncError"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("providerSyncError"); else _explicitNullProperties?.Remove("providerSyncError"); } }
+        private global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaProviderSyncError _explicitNullValueProviderSyncError = default!;
+#endif
         /// <summary>How the monitored entities are sourced</summary>
         public global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaSegmentType? SegmentType { get => _explicitNullValueSegmentType; set { _explicitNullValueSegmentType = value; AdditionalData?.Remove("segmentType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("segmentType"); else _explicitNullProperties?.Remove("segmentType"); } }
         private global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaSegmentType? _explicitNullValueSegmentType = default!;
@@ -130,13 +142,14 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "emoji", n => { Emoji = n.GetStringValue(); } },
                 { "entity", n => { var parsed = n.GetEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaEntity>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEntity = default; _explicitNullProperties?.Remove("entity"); AdditionalData["entity"] = unknown; } else { Entity = parsed; AdditionalData.Remove("entity"); } } },
                 { "filters", n => { Filters = n.GetCollectionOfObjectValues<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListFilter>(global::Soenneker.Lemlist.OpenApiClient.Models.WatchListFilter.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "_id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "providerSyncError", n => { ProviderSyncError = n.GetObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaProviderSyncError>(global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaProviderSyncError.CreateFromDiscriminatorValue); } },
                 { "segmentType", n => { var parsed = n.GetEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaSegmentType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSegmentType = default; _explicitNullProperties?.Remove("segmentType"); AdditionalData["segmentType"] = unknown; } else { SegmentType = parsed; AdditionalData.Remove("segmentType"); } } },
                 { "signalOpportunityTemplate", n => { SignalOpportunityTemplate = n.GetObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaSignalOpportunityTemplate>(global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaSignalOpportunityTemplate.CreateFromDiscriminatorValue); } },
                 { "signalProcessingType", n => { var parsed = n.GetEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaSignalProcessingType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSignalProcessingType = default; _explicitNullProperties?.Remove("signalProcessingType"); AdditionalData["signalProcessingType"] = unknown; } else { SignalProcessingType = parsed; AdditionalData.Remove("signalProcessingType"); } } },
@@ -156,6 +169,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListFilter>("filters", Filters);
             writer.WriteStringValue("_id", Id);
             writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaProviderSyncError>("providerSyncError", ProviderSyncError);
             writer.WriteEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaSegmentType>("segmentType", SegmentType);
             writer.WriteObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaSignalOpportunityTemplate>("signalOpportunityTemplate", SignalOpportunityTemplate);
             writer.WriteEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListSchemaSignalProcessingType>("signalProcessingType", SignalProcessingType);

@@ -7485,6 +7485,30 @@
               "delete"
             ]
           },
+          "providerSyncError": {
+            "type": "object",
+            "description": "Why the Signal Agent was paused: its signal provider refused its configuration. Present only while `status` is `error`, absent otherwise — a refusal left on an agent that was switched back on is not returned.",
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Stable error code of the refusal."
+              },
+              "message": {
+                "type": "string",
+                "description": "Human-readable explanation of the refusal, to relay to the user: the message of `code` alone, in the caller's language. No provider data is interpolated and the provider's raw details are never returned."
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When the provider refused the configuration."
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "at"
+            ]
+          },
           "entity": {
             "type": "string",
             "description": "Entity kind the agent tracks",
@@ -7903,7 +7927,7 @@
       },
       "WatchListConfigHistoryEntry": {
         "type": "object",
-        "description": "A past configuration version of a Signal Agent, active during [startDate, endDate).",
+        "description": "A past configuration version of a Signal Agent, active during [startDate, endDate). An agent that pushes to a campaign also gets one entry a week with its configuration unchanged, so its stats cover every period.",
         "properties": {
           "_id": {
             "type": "string",
@@ -7916,12 +7940,12 @@
           },
           "endDate": {
             "type": "string",
-            "description": "When this configuration version was replaced",
+            "description": "When this configuration version was replaced, or when the weekly entry was taken",
             "format": "date-time"
           },
           "createdBy": {
             "type": "string",
-            "description": "User id that made the change"
+            "description": "User id that made the change, or the agent's creator for a weekly entry"
           },
           "name": {
             "type": "string",
@@ -8012,7 +8036,7 @@
               },
               "campaigns": {
                 "type": "array",
-                "description": "Per-campaign breakdown (push_to_campaign agents only)",
+                "description": "Per-campaign breakdown (push_to_campaign agents only). Counts are distinct leads over the entry's own period, so entries compare but do not add up.",
                 "items": {
                   "type": "object"
                 }
@@ -8293,6 +8317,100 @@
           },
           "meta": {
             "$ref": "#/components/schemas/WatchListListMeta"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/WatchListPerformance"
+          }
+        }
+      },
+      "WatchListPerformance": {
+        "type": "object",
+        "description": "Latest per-segment performance of the leads a Signal Agent pushed to its campaigns, taken by a weekly snapshot. It covers the leads pushed during the 8 weeks before the snapshot, with their activity up to it. Absent until a snapshot has run for the agent, for an agent that does not push to a campaign, and for a caller who cannot see one of the campaigns it covers.",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Start of the period the leads were pushed in",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "description": "When the snapshot was taken, end of that period",
+            "format": "date-time"
+          },
+          "campaignIds": {
+            "type": "array",
+            "description": "Campaigns the leads were pushed to",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dimensions": {
+            "type": "object",
+            "description": "One breakdown per lead attribute. Each lists its 20 most frequent values by lead count, lowercased, then `unknown` (leads carrying no value for the attribute) and `others` (every remaining value).",
+            "properties": {
+              "jobTitle": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/WatchListPerformanceBucket"
+                }
+              },
+              "location": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/WatchListPerformanceBucket"
+                }
+              },
+              "industry": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/WatchListPerformanceBucket"
+                }
+              },
+              "companySize": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/WatchListPerformanceBucket"
+                }
+              }
+            }
+          }
+        }
+      },
+      "WatchListPerformanceBucket": {
+        "type": "object",
+        "description": "One value of a lead attribute, with the number of distinct leads that reached each stage.",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "The attribute value, `unknown` or `others`"
+          },
+          "leads": {
+            "type": "integer",
+            "description": "Leads pushed with this value"
+          },
+          "contacted": {
+            "type": "integer",
+            "description": "Leads that were contacted"
+          },
+          "opened": {
+            "type": "integer",
+            "description": "Leads that opened a message"
+          },
+          "clicked": {
+            "type": "integer",
+            "description": "Leads that clicked a link"
+          },
+          "replied": {
+            "type": "integer",
+            "description": "Leads that replied"
+          },
+          "interested": {
+            "type": "integer",
+            "description": "Leads marked as interested"
+          },
+          "bounced": {
+            "type": "integer",
+            "description": "Leads whose messages bounced"
           }
         }
       },
@@ -21101,7 +21219,7 @@
       },
       "post": {
         "summary": "Create Lead in Campaign",
-        "description": "Creates a new lead in the campaign, never updates one: a contact that already has a lead in this campaign is refused with `400 LEAD_ALREADY_IN_CAMPAIGN` and nothing is written, on the lead, the contact or the company. Use `PATCH /campaigns/{campaignId}/leads/{leadId}` to change an existing lead. The contact and the company the new lead belongs to may already exist: `updateStrategy` decides how their stored values are updated, and under `fillEmptyOnly` the created lead takes the values the contact kept.",
+        "description": "Creates a new lead in the campaign, never updates one: a contact that already has a lead in this campaign is refused with `409 LEAD_ALREADY_IN_CAMPAIGN` and nothing is written, on the lead, the contact or the company. Use `PATCH /campaigns/{campaignId}/leads/{leadId}` to change an existing lead. The contact and the company the new lead belongs to may already exist: `updateStrategy` decides how their stored values are updated, and under `fillEmptyOnly` the created lead takes the values the contact kept.",
         "tags": [
           "Leads"
         ],
@@ -21369,14 +21487,10 @@
             }
           },
           "400": {
-            "description": "Possible errors: No API key provided / Bad team / Body of your request must be an object / Invalid email address / Invalid LinkedIn URL / LinkedIn URL is not a personal profile / Email address is in the graveyard / Lead already in the campaign (409 from December 1, 2026) / No valid fields to add / Invalid updateStrategy value / The lead's contact doesn't belong to the ABM campaign's company (ABM campaign, contact of another company or of none) / You can't add more than 199 leads to an ABM campaign (JSON body `{\"error\": ...}`)",
+            "description": "Possible errors: No API key provided / Bad team / Body of your request must be an object / Invalid email address / Invalid LinkedIn URL / LinkedIn URL is not a personal profile / Email address is in the graveyard / No valid fields to add / Invalid updateStrategy value / The lead's contact doesn't belong to the ABM campaign's company (ABM campaign, contact of another company or of none) / You can't add more than 199 leads to an ABM campaign (JSON body `{\"error\": ...}`)",
             "content": {
               "text/plain": {
                 "examples": {
-                  "lead-already-in-campaign": {
-                    "summary": "Lead already in the campaign (409 from December 1, 2026)",
-                    "value": "Lead already in the campaign"
-                  },
                   "lead-not-in-abm-company": {
                     "summary": "ABM campaign: the contact belongs to another company, or to none",
                     "value": "The lead's contact doesn't belong to the ABM campaign's company"
@@ -21406,10 +21520,18 @@
             }
           },
           "409": {
-            "description": "Possible errors: Lead already in other campaign / An identifier (email, linkedinUrl or salesnavUrl) already belongs to another contact",
+            "description": "Possible errors: Lead already in the campaign (400 before December 1, 2026) / Lead already in other campaign / An identifier (email, linkedinUrl or salesnavUrl) already belongs to another contact",
             "content": {
               "text/plain": {
-                "example": "Lead already in other campaign"
+                "examples": {
+                  "lead-already-in-campaign": {
+                    "summary": "Lead already in the campaign (400 before December 1, 2026)",
+                    "value": "Lead already in the campaign"
+                  },
+                  "lead-already-in-other-campaign": {
+                    "value": "Lead already in other campaign"
+                  }
+                }
               }
             }
           },

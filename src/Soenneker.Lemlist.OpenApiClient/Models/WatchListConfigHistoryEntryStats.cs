@@ -26,7 +26,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Per-campaign breakdown (push_to_campaign agents only)</summary>
+        /// <summary>Per-campaign breakdown (push_to_campaign agents only). Counts are distinct leads over the entry&apos;s own period, so entries compare but do not add up.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListConfigHistoryEntryStatsCampaignsItemProperty>? Campaigns { get => _explicitNullValueCampaigns; set { _explicitNullValueCampaigns = value; AdditionalData?.Remove("campaigns"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("campaigns"); else _explicitNullProperties?.Remove("campaigns"); } }

@@ -21,6 +21,8 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("data") is { } nullNodeData && nullNodeData.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Data = null;
             if (parseNode.GetChildNode("meta") is null) { _explicitNullValueMeta = default!; _explicitNullProperties?.Remove("meta"); }
             else if (parseNode.GetChildNode("meta") is { } nullNodeMeta && nullNodeMeta.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Meta = null;
+            if (parseNode.GetChildNode("performance") is null) { _explicitNullValuePerformance = default!; _explicitNullProperties?.Remove("performance"); }
+            else if (parseNode.GetChildNode("performance") is { } nullNodePerformance && nullNodePerformance.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Performance = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -44,6 +46,16 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
 #else
         public global::Soenneker.Lemlist.OpenApiClient.Models.WatchListListMeta Meta { get => _explicitNullValueMeta; set { _explicitNullValueMeta = value; AdditionalData?.Remove("meta"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("meta"); else _explicitNullProperties?.Remove("meta"); } }
         private global::Soenneker.Lemlist.OpenApiClient.Models.WatchListListMeta _explicitNullValueMeta = default!;
+#endif
+        /// <summary>Latest per-segment performance of the leads a Signal Agent pushed to its campaigns, taken by a weekly snapshot. It covers the leads pushed during the 8 weeks before the snapshot, with their activity up to it. Absent until a snapshot has run for the agent, for an agent that does not push to a campaign, and for a caller who cannot see one of the campaigns it covers.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Lemlist.OpenApiClient.Models.WatchListPerformance? Performance { get => _explicitNullValuePerformance; set { _explicitNullValuePerformance = value; AdditionalData?.Remove("performance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("performance"); else _explicitNullProperties?.Remove("performance"); } }
+        private global::Soenneker.Lemlist.OpenApiClient.Models.WatchListPerformance? _explicitNullValuePerformance = default!;
+#nullable restore
+#else
+        public global::Soenneker.Lemlist.OpenApiClient.Models.WatchListPerformance Performance { get => _explicitNullValuePerformance; set { _explicitNullValuePerformance = value; AdditionalData?.Remove("performance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("performance"); else _explicitNullProperties?.Remove("performance"); } }
+        private global::Soenneker.Lemlist.OpenApiClient.Models.WatchListPerformance _explicitNullValuePerformance = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.WatchListApiHistoryResponse"/> and sets the default values.
@@ -72,6 +84,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             {
                 { "data", n => { Data = n.GetCollectionOfObjectValues<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListConfigHistoryEntry>(global::Soenneker.Lemlist.OpenApiClient.Models.WatchListConfigHistoryEntry.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListListMeta>(global::Soenneker.Lemlist.OpenApiClient.Models.WatchListListMeta.CreateFromDiscriminatorValue); } },
+                { "performance", n => { Performance = n.GetObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListPerformance>(global::Soenneker.Lemlist.OpenApiClient.Models.WatchListPerformance.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -83,6 +96,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListConfigHistoryEntry>("data", Data);
             writer.WriteObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListListMeta>("meta", Meta);
+            writer.WriteObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.WatchListPerformance>("performance", Performance);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
