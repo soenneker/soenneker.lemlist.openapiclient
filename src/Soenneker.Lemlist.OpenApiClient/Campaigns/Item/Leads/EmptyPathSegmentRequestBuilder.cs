@@ -80,7 +80,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Campaigns.Item.Leads
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Creates a new lead in the campaign, never updates one: a contact that already has a lead in this campaign is refused with `400 LEAD_ALREADY_IN_CAMPAIGN` and nothing is written, on the lead, the contact or the company. Use `PATCH /campaigns/{campaignId}/leads/{leadId}` to change an existing lead. The contact and the company the new lead belongs to may already exist: `updateStrategy` decides how their stored values are updated, and under `fillEmptyOnly` the created lead takes the values the contact kept.
+        /// Creates a new lead in the campaign, never updates one: a contact that already has a lead in this campaign is refused with `409 LEAD_ALREADY_IN_CAMPAIGN` and nothing is written, on the lead, the contact or the company. Use `PATCH /campaigns/{campaignId}/leads/{leadId}` to change an existing lead. The contact and the company the new lead belongs to may already exist: `updateStrategy` decides how their stored values are updated, and under `fillEmptyOnly` the created lead takes the values the contact kept.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.PostCampaignsByCampaignIdLeads200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -155,7 +155,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Campaigns.Item.Leads
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new lead in the campaign, never updates one: a contact that already has a lead in this campaign is refused with `400 LEAD_ALREADY_IN_CAMPAIGN` and nothing is written, on the lead, the contact or the company. Use `PATCH /campaigns/{campaignId}/leads/{leadId}` to change an existing lead. The contact and the company the new lead belongs to may already exist: `updateStrategy` decides how their stored values are updated, and under `fillEmptyOnly` the created lead takes the values the contact kept.
+        /// Creates a new lead in the campaign, never updates one: a contact that already has a lead in this campaign is refused with `409 LEAD_ALREADY_IN_CAMPAIGN` and nothing is written, on the lead, the contact or the company. Use `PATCH /campaigns/{campaignId}/leads/{leadId}` to change an existing lead. The contact and the company the new lead belongs to may already exist: `updateStrategy` decides how their stored values are updated, and under `fillEmptyOnly` the created lead takes the values the contact kept.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -209,7 +209,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Campaigns.Item.Leads
 #endif
         }
         /// <summary>
-        /// Creates a new lead in the campaign, never updates one: a contact that already has a lead in this campaign is refused with `400 LEAD_ALREADY_IN_CAMPAIGN` and nothing is written, on the lead, the contact or the company. Use `PATCH /campaigns/{campaignId}/leads/{leadId}` to change an existing lead. The contact and the company the new lead belongs to may already exist: `updateStrategy` decides how their stored values are updated, and under `fillEmptyOnly` the created lead takes the values the contact kept.
+        /// Creates a new lead in the campaign, never updates one: a contact that already has a lead in this campaign is refused with `409 LEAD_ALREADY_IN_CAMPAIGN` and nothing is written, on the lead, the contact or the company. Use `PATCH /campaigns/{campaignId}/leads/{leadId}` to change an existing lead. The contact and the company the new lead belongs to may already exist: `updateStrategy` decides how their stored values are updated, and under `fillEmptyOnly` the created lead takes the values the contact kept.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EmptyPathSegmentRequestBuilderPostQueryParameters 

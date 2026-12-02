@@ -8275,7 +8275,7 @@
           "Leads"
         ],
         "summary": "Create Lead in Campaign",
-        "description": "Creates a new lead in the campaign, never updates one: a contact that already has a lead in this campaign is refused with \u0060400 LEAD_ALREADY_IN_CAMPAIGN\u0060 and nothing is written, on the lead, the contact or the company. Use \u0060PATCH /campaigns/{campaignId}/leads/{leadId}\u0060 to change an existing lead. The contact and the company the new lead belongs to may already exist: \u0060updateStrategy\u0060 decides how their stored values are updated, and under \u0060fillEmptyOnly\u0060 the created lead takes the values the contact kept.",
+        "description": "Creates a new lead in the campaign, never updates one: a contact that already has a lead in this campaign is refused with \u0060409 LEAD_ALREADY_IN_CAMPAIGN\u0060 and nothing is written, on the lead, the contact or the company. Use \u0060PATCH /campaigns/{campaignId}/leads/{leadId}\u0060 to change an existing lead. The contact and the company the new lead belongs to may already exist: \u0060updateStrategy\u0060 decides how their stored values are updated, and under \u0060fillEmptyOnly\u0060 the created lead takes the values the contact kept.",
         "operationId": "PostCampaignsByCampaignIdLeads",
         "parameters": [
           {
@@ -8380,17 +8380,13 @@
             }
           },
           "400": {
-            "description": "Possible errors: No API key provided / Bad team / Body of your request must be an object / Invalid email address / Invalid LinkedIn URL / LinkedIn URL is not a personal profile / Email address is in the graveyard / Lead already in the campaign (409 from December 1, 2026) / No valid fields to add / Invalid updateStrategy value / The lead\u0027s contact doesn\u0027t belong to the ABM campaign\u0027s company (ABM campaign, contact of another company or of none) / You can\u0027t add more than 199 leads to an ABM campaign (JSON body \u0060{\u0022error\u0022: ...}\u0060)",
+            "description": "Possible errors: No API key provided / Bad team / Body of your request must be an object / Invalid email address / Invalid LinkedIn URL / LinkedIn URL is not a personal profile / Email address is in the graveyard / No valid fields to add / Invalid updateStrategy value / The lead\u0027s contact doesn\u0027t belong to the ABM campaign\u0027s company (ABM campaign, contact of another company or of none) / You can\u0027t add more than 199 leads to an ABM campaign (JSON body \u0060{\u0022error\u0022: ...}\u0060)",
             "content": {
               "text/plain": {
                 "schema": {
                   "$ref": "#/components/schemas/ResponseError"
                 },
                 "examples": {
-                  "lead-already-in-campaign": {
-                    "summary": "Lead already in the campaign (409 from December 1, 2026)",
-                    "value": "Lead already in the campaign"
-                  },
                   "lead-not-in-abm-company": {
                     "summary": "ABM campaign: the contact belongs to another company, or to none",
                     "value": "The lead\u0027s contact doesn\u0027t belong to the ABM campaign\u0027s company"
@@ -8423,13 +8419,21 @@
             }
           },
           "409": {
-            "description": "Possible errors: Lead already in other campaign / An identifier (email, linkedinUrl or salesnavUrl) already belongs to another contact",
+            "description": "Possible errors: Lead already in the campaign (400 before December 1, 2026) / Lead already in other campaign / An identifier (email, linkedinUrl or salesnavUrl) already belongs to another contact",
             "content": {
               "text/plain": {
                 "schema": {
                   "$ref": "#/components/schemas/ResponseError"
                 },
-                "example": "Lead already in other campaign"
+                "examples": {
+                  "lead-already-in-campaign": {
+                    "summary": "Lead already in the campaign (400 before December 1, 2026)",
+                    "value": "Lead already in the campaign"
+                  },
+                  "lead-already-in-other-campaign": {
+                    "value": "Lead already in other campaign"
+                  }
+                }
               }
             }
           },
@@ -34620,6 +34624,9 @@
           "status": {
             "$ref": "#/components/schemas/WatchListSchemaStatus"
           },
+          "providerSyncError": {
+            "$ref": "#/components/schemas/WatchListSchemaProviderSyncError"
+          },
           "entity": {
             "$ref": "#/components/schemas/WatchListSchemaEntity"
           },
@@ -34874,12 +34881,12 @@
           },
           "endDate": {
             "type": "string",
-            "description": "When this configuration version was replaced",
+            "description": "When this configuration version was replaced, or when the weekly entry was taken",
             "format": "date-time"
           },
           "createdBy": {
             "type": "string",
-            "description": "User id that made the change"
+            "description": "User id that made the change, or the agent\u0027s creator for a weekly entry"
           },
           "name": {
             "type": "string",
@@ -34911,7 +34918,7 @@
             "$ref": "#/components/schemas/WatchListConfigHistoryEntryStats"
           }
         },
-        "description": "A past configuration version of a Signal Agent, active during [startDate, endDate)."
+        "description": "A past configuration version of a Signal Agent, active during [startDate, endDate). An agent that pushes to a campaign also gets one entry a week with its configuration unchanged, so its stats cover every period."
       },
       "WatchListFilterDescriptor": {
         "type": "object",
@@ -35075,8 +35082,75 @@
           },
           "meta": {
             "$ref": "#/components/schemas/WatchListListMeta"
+          },
+          "performance": {
+            "$ref": "#/components/schemas/WatchListPerformance"
           }
         }
+      },
+      "WatchListPerformance": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Start of the period the leads were pushed in",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "description": "When the snapshot was taken, end of that period",
+            "format": "date-time"
+          },
+          "campaignIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Campaigns the leads were pushed to"
+          },
+          "dimensions": {
+            "$ref": "#/components/schemas/WatchListPerformanceDimensions"
+          }
+        },
+        "description": "Latest per-segment performance of the leads a Signal Agent pushed to its campaigns, taken by a weekly snapshot. It covers the leads pushed during the 8 weeks before the snapshot, with their activity up to it. Absent until a snapshot has run for the agent, for an agent that does not push to a campaign, and for a caller who cannot see one of the campaigns it covers."
+      },
+      "WatchListPerformanceBucket": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "The attribute value, \u0060unknown\u0060 or \u0060others\u0060"
+          },
+          "leads": {
+            "type": "integer",
+            "description": "Leads pushed with this value"
+          },
+          "contacted": {
+            "type": "integer",
+            "description": "Leads that were contacted"
+          },
+          "opened": {
+            "type": "integer",
+            "description": "Leads that opened a message"
+          },
+          "clicked": {
+            "type": "integer",
+            "description": "Leads that clicked a link"
+          },
+          "replied": {
+            "type": "integer",
+            "description": "Leads that replied"
+          },
+          "interested": {
+            "type": "integer",
+            "description": "Leads marked as interested"
+          },
+          "bounced": {
+            "type": "integer",
+            "description": "Leads whose messages bounced"
+          }
+        },
+        "description": "One value of a lead attribute, with the number of distinct leads that reached each stage."
       },
       "WatchListApiLibraryResponse": {
         "type": "object",
@@ -39011,6 +39085,30 @@
         },
         "description": "Signal-specific data that varies by signal type. Each field is prefixed with the signal type(s) that populate it."
       },
+      "WatchListSchemaProviderSyncError": {
+        "required": [
+          "code",
+          "message",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Stable error code of the refusal."
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable explanation of the refusal, to relay to the user: the message of \u0060code\u0060 alone, in the caller\u0027s language. No provider data is interpolated and the provider\u0027s raw details are never returned."
+          },
+          "at": {
+            "type": "string",
+            "description": "When the provider refused the configuration.",
+            "format": "date-time"
+          }
+        },
+        "description": "Why the Signal Agent was paused: its signal provider refused its configuration. Present only while \u0060status\u0060 is \u0060error\u0060, absent otherwise \u2014 a refusal left on an agent that was switched back on is not returned."
+      },
       "WatchListSchemaSignalOpportunityTemplate": {
         "type": "object",
         "properties": {
@@ -39087,7 +39185,7 @@
             "items": {
               "$ref": "#/components/schemas/WatchListConfigHistoryEntryStatsCampaignsItemProperty"
             },
-            "description": "Per-campaign breakdown (push_to_campaign agents only)"
+            "description": "Per-campaign breakdown (push_to_campaign agents only). Counts are distinct leads over the entry\u0027s own period, so entries compare but do not add up."
           }
         },
         "description": "Signal/campaign stats computed for the window [startDate, endDate)."
@@ -39156,6 +39254,36 @@
             "description": "Number of signal ids sent in the request"
           }
         }
+      },
+      "WatchListPerformanceDimensions": {
+        "type": "object",
+        "properties": {
+          "jobTitle": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WatchListPerformanceBucket"
+            }
+          },
+          "location": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WatchListPerformanceBucket"
+            }
+          },
+          "industry": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WatchListPerformanceBucket"
+            }
+          },
+          "companySize": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WatchListPerformanceBucket"
+            }
+          }
+        },
+        "description": "One breakdown per lead attribute. Each lists its 20 most frequent values by lead count, lowercased, then \u0060unknown\u0060 (leads carrying no value for the attribute) and \u0060others\u0060 (every remaining value)."
       },
       "WatchListApiFilterValuesResponseData": {
         "type": "object",
