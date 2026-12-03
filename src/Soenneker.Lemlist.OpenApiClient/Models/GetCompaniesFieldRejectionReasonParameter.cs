@@ -24,6 +24,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         #pragma warning disable CS1591
         CrmSyncInvalidDomain,
         #pragma warning restore CS1591
+        [EnumMember(Value = "crm_sync_shared_domain")]
+        #pragma warning disable CS1591
+        CrmSyncSharedDomain,
+        #pragma warning restore CS1591
         [EnumMember(Value = "crm_sync_duplicate_linkedin_url")]
         #pragma warning disable CS1591
         CrmSyncDuplicateLinkedinUrl,

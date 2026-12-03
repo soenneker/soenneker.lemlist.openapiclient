@@ -7,6 +7,7 @@ using Microsoft.Kiota.Serialization.Json;
 using Microsoft.Kiota.Serialization.Multipart;
 using Microsoft.Kiota.Serialization.Text;
 using Soenneker.Lemlist.OpenApiClient.Activities;
+using Soenneker.Lemlist.OpenApiClient.AsyncOperations;
 using Soenneker.Lemlist.OpenApiClient.CallStatuses;
 using Soenneker.Lemlist.OpenApiClient.Calls;
 using Soenneker.Lemlist.OpenApiClient.Campaigns;
@@ -54,6 +55,11 @@ namespace Soenneker.Lemlist.OpenApiClient
         public global::Soenneker.Lemlist.OpenApiClient.Activities.ActivitiesRequestBuilder Activities
         {
             get => new global::Soenneker.Lemlist.OpenApiClient.Activities.ActivitiesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The asyncOperations property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.AsyncOperations.AsyncOperationsRequestBuilder AsyncOperations
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.AsyncOperations.AsyncOperationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The calls property</summary>
         public global::Soenneker.Lemlist.OpenApiClient.Calls.CallsRequestBuilder Calls

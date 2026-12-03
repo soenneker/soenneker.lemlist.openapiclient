@@ -11792,6 +11792,355 @@
         }
       }
     },
+    "/contacts/push-from-people-database": {
+      "post": {
+        "tags": [
+          "People Database"
+        ],
+        "summary": "Push People database to contacts",
+        "description": "Pushes people from the People Database into your contacts, optionally adding them to a static contact list. Send \u0060profileIds\u0060 to push a hand-picked selection, or \u0060filters\u0060 to push every person a search matches. Send one of the two: both at once answer 400 (\u0060PEOPLE_DATABASE_PUSH_ONE_SOURCE\u0060).\n\n**Caps**: 1,000 \u0060profileIds\u0060 per call; more are refused with a 400. A \u0060filters\u0060 push reads at most the first 10,000 people the search matches. Free-trial and freemium teams are capped lower, at one page (100 people), matching the search window their plan allows. When the search matches more people than the cap, the response carries \u0060matchedTotal\u0060 and its \u0060message\u0060 says so: narrow the search to push the rest.\n\n**Search quota**: a \u0060filters\u0060 push spends one search of the team\u0027s 24h People Database search quota, whatever the number of people pushed, before any person is read. A \u0060profileIds\u0060 push spends none. A request refused with a 400 or a 403 spends none either: the \u0060notInCrm\u0060 filter, a dynamic \u0060listId\u0060 and a refused enrichment are checked before the search is spent.\n\n**Duplicates**: people are matched and de-duplicated by LinkedIn profile, so pushing someone already in your contacts updates that contact rather than creating a second one.\n\n**Permission**: without the \u0022Create contacts\u0022 permission on the API key\u0027s user, people not yet in your contacts are skipped; contacts that already exist are still updated.\n\n**Duration**: a \u0060profileIds\u0060 push answers 200 with the summary once every contact is written. A \u0060filters\u0060 push runs in the background: the call answers 202 with an \u0060asyncOperationId\u0060 as soon as the push starts, and the summary becomes the \u0060result\u0060 of that operation, read with [Get an async operation](/api-reference/endpoints/async-operations/get-async-operation) (\u0060waitSeconds\u0060 holds the call until the push ends). One \u0060filters\u0060 push per user runs at a time: a second one answers 409 and spends no search.",
+        "operationId": "PushPeopleDatabaseToContacts",
+        "requestBody": {
+          "description": "The people to push: \u0060profileIds\u0060 or \u0060filters\u0060, plus an optional enrichment and target list",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushPeopleDatabaseToContactsRequest"
+              },
+              "examples": {
+                "Push a search": {
+                  "value": {
+                    "filters": [
+                      {
+                        "filterId": "currentTitle",
+                        "in": [
+                          "CTO"
+                        ],
+                        "out": []
+                      },
+                      {
+                        "filterId": "country",
+                        "in": [
+                          "France"
+                        ],
+                        "out": []
+                      }
+                    ],
+                    "listId": "clt_ExAmPlEA1b2C3d4E5"
+                  }
+                },
+                "Push a selection": {
+                  "value": {
+                    "profileIds": [
+                      "123456789",
+                      "987654321"
+                    ],
+                    "enrichFeatures": [
+                      "find_email"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Push summary of a \u0060profileIds\u0060 push",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushPeopleDatabaseToContactsSuccessResponse"
+                },
+                "examples": {
+                  "Selection push": {
+                    "value": {
+                      "message": "Pushed 250 contacts from the People Database",
+                      "count": 250,
+                      "insertedCount": 240,
+                      "updatedCount": 8,
+                      "unchangedCount": 2
+                    }
+                  },
+                  "Search push above the cap": {
+                    "value": {
+                      "message": "Pushed 1000 of 4520 matching people from the People Database (cap 1000); narrow the search to capture the rest",
+                      "count": 1000,
+                      "insertedCount": 990,
+                      "updatedCount": 6,
+                      "unchangedCount": 4,
+                      "matchedTotal": 4520
+                    }
+                  }
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/PushPeopleDatabaseToContacts200Response"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "A \u0060filters\u0060 push started in the background. Follow it with [Get an async operation](/api-reference/endpoints/async-operations/get-async-operation): once \u0060done\u0060, its \u0060result\u0060 carries the push summary, with the same fields as the 200.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushPeopleDatabaseToContactsSuccessResponse"
+                },
+                "example": {
+                  "asyncOperationId": "aop_ExAmPlE7k2M9q4R1x",
+                  "status": "running"
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/PushPeopleDatabaseToContacts202Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No \u0060profileIds\u0060 and no \u0060filters\u0060, both at once (\u0060PEOPLE_DATABASE_PUSH_ONE_SOURCE\u0060), more than 1,000 \u0060profileIds\u0060, \u0060filters\u0060 the search refuses, the \u0060notInCrm\u0060 filter, a dynamic \u0060listId\u0060, or a malformed field (an \u0060enrichFeatures\u0060 value other than \u0060find_email\u0060 or \u0060find_phone\u0060, a \u0060listId\u0060 without the \u0060clt_\u0060 prefix). \u0060filters\u0060 are checked strictly: a filter the API does not know answers \u0060API_INVALID_FILTERS\u0060 instead of being ignored, so a mistyped \u0060filterId\u0060 never pushes a wider search than you asked for. The same code answers a filter the leads search or the API does not offer, an \u0060in\u0060 or \u0060out\u0060 that is not an array of strings, and a beta filter your team has no access to. A coded error carries its code in \u0060error\u0060 and a human-readable \u0060message\u0060; the others carry the message in \u0060error\u0060 only.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushPeopleDatabaseToContacts400Response"
+                },
+                "examples": {
+                  "Missing profileIds and filters": {
+                    "value": {
+                      "error": "Provide a non-empty profileIds or filters array"
+                    }
+                  },
+                  "Too many profileIds": {
+                    "value": {
+                      "error": "max-number-of-selected-ids",
+                      "message": "You cannot add more than 1000 items"
+                    }
+                  },
+                  "Invalid filters": {
+                    "value": {
+                      "error": "SEARCH_FILTERS_INVALID",
+                      "message": "You have no valid filters with the current search mode"
+                    }
+                  },
+                  "Unknown filter": {
+                    "value": {
+                      "error": "API_INVALID_FILTERS",
+                      "message": "Parameter filters is invalid"
+                    }
+                  },
+                  "notInCrm filter": {
+                    "value": {
+                      "error": "SELECT_ALL_WITH_CRM_FILTER_UNAVAILABLE",
+                      "message": "\u0022Select all\u0022 is unavailable with the \u0022Not in CRM\u0022 filter to avoid making too many requests to your CRM"
+                    }
+                  },
+                  "Dynamic list": {
+                    "value": {
+                      "error": "CRM_LIST_DYNAMIC_CONTACT",
+                      "message": "Cannot manually change the contacts of a dynamic list"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The authentication you supplied is incorrect",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060SEARCH_QUERY_LIMIT_REACHED\u0060 when the team\u0027s 24h People Database search quota is spent (a \u0060filters\u0060 push only), or \u0060linkedin-not-linked\u0060 when \u0060enrichFeatures\u0060 is requested by a user who cannot spend enrichment credits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushPeopleDatabaseToContacts403Response"
+                },
+                "examples": {
+                  "Search quota spent": {
+                    "value": {
+                      "error": "SEARCH_QUERY_LIMIT_REACHED",
+                      "message": "Search is limited to 2000 queries every 24 hours."
+                    }
+                  },
+                  "Enrichment refused": {
+                    "value": {
+                      "error": "linkedin-not-linked",
+                      "message": "LinkedIn account not linked"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushPeopleDatabaseToContacts405Response"
+                },
+                "example": {
+                  "error": "Method not allowed"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "409": {
+            "description": "\u0060PEOPLE_DATABASE_PUSH_ALREADY_RUNNING\u0060: a \u0060filters\u0060 push of the same user is still running. Wait for its operation to end, then push again. No search is spent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushPeopleDatabaseToContacts409Response"
+                },
+                "example": {
+                  "error": "PEOPLE_DATABASE_PUSH_ALREADY_RUNNING",
+                  "message": "A push is already running. We will let you know when it is done."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "\u0060PEOPLE_DATABASE_PUSH_SHUTTING_DOWN\u0060: the server is restarting. Send the same request again in a moment. No search is spent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushPeopleDatabaseToContacts503Response"
+                },
+                "example": {
+                  "error": "PEOPLE_DATABASE_PUSH_SHUTTING_DOWN",
+                  "message": "The server is restarting. Start the push again in a moment."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/async-operations/{asyncOperationId}": {
+      "get": {
+        "tags": [
+          "Async Operations"
+        ],
+        "summary": "Get an async operation",
+        "description": "Reads work an endpoint started in the background, from the \u0060asyncOperationId\u0060 it answered with a 202 (for example a \u0060filters\u0060 push to contacts).\n\n**Status**: \u0060pending\u0060 or \u0060running\u0060 while the work goes on, then \u0060done\u0060 (read \u0060result\u0060), \u0060failed\u0060 (read \u0060error\u0060) or \u0060interrupted\u0060: the server restarted before the end, so send the same request again to finish the work.\n\n**Waiting**: pass \u0060waitSeconds\u0060 (up to 60) to hold the call until the operation ends, so a client follows it in one or two calls instead of polling.\n\n**Scope**: any member of your team can read your team\u0027s operations; another team\u0027s id answers 404. Operations are kept 7 days.",
+        "operationId": "GetAsyncOperation",
+        "parameters": [
+          {
+            "name": "asyncOperationId",
+            "in": "path",
+            "description": "The \u0060asyncOperationId\u0060 an endpoint answered with a 202",
+            "required": true,
+            "schema": {
+              "pattern": "^aop_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "example": "aop_ExAmPlE7k2M9q4R1x"
+          },
+          {
+            "name": "waitSeconds",
+            "in": "query",
+            "description": "Hold the call up to this many seconds for the operation to end; omit to read it once",
+            "schema": {
+              "maximum": 60,
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAsyncOperation200Response"
+                },
+                "examples": {
+                  "Running": {
+                    "value": {
+                      "data": {
+                        "id": "aop_ExAmPlE7k2M9q4R1x",
+                        "type": "peopleDatabase.pushContacts",
+                        "status": "running",
+                        "startedAt": "2026-01-15T10:00:00.000Z"
+                      }
+                    }
+                  },
+                  "Done": {
+                    "value": {
+                      "data": {
+                        "id": "aop_ExAmPlE7k2M9q4R1x",
+                        "type": "peopleDatabase.pushContacts",
+                        "status": "done",
+                        "result": {
+                          "message": "Pushed 1000 of 4520 matching people from the People Database (cap 1000); narrow the search to capture the rest",
+                          "count": 1000,
+                          "insertedCount": 990,
+                          "updatedCount": 6,
+                          "unchangedCount": 4,
+                          "matchedTotal": 4520
+                        },
+                        "startedAt": "2026-01-15T10:00:00.000Z",
+                        "endedAt": "2026-01-15T10:00:25.000Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "\u0060ASYNC_OPERATION_INVALID_REQUEST\u0060: a malformed \u0060asyncOperationId\u0060, or a \u0060waitSeconds\u0060 that is not an integer from 0 to 60",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAsyncOperation400Response"
+                },
+                "example": {
+                  "error": "Invalid operation id or waitSeconds",
+                  "code": "ASYNC_OPERATION_INVALID_REQUEST"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "401": {
+            "description": "The authentication you supplied is incorrect",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          },
+          "404": {
+            "description": "\u0060ASYNC_OPERATION_NOT_FOUND\u0060: no operation with this id in your team, or it expired after 7 days",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAsyncOperation404Response"
+                },
+                "example": {
+                  "error": "No operation found for this id",
+                  "code": "ASYNC_OPERATION_NOT_FOUND"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
     "/database/personas": {
       "get": {
         "tags": [
@@ -43776,6 +44125,178 @@
           }
         }
       },
+      "PushPeopleDatabaseToContactsRequest": {
+        "type": "object",
+        "properties": {
+          "profileIds": {
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "People Database people to push, 1 to 1,000 per call: the \u0060_id\u0060 of each result of \u0060POST /database/people\u0060. Use it for a hand-picked selection; it spends no search. More than 1,000 ids are refused with a 400. Not combinable with \u0060filters\u0060."
+          },
+          "filters": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonaFilter"
+            },
+            "description": "A People Database search, with the same filter objects as \u0060POST /database/people\u0060 (\u0060filterId\u0060, \u0060in\u0060, \u0060out\u0060). Every person the search matches is pushed, up to the cap described above, and the push spends one search of the 24h quota. Filter ids come from \u0060GET /database/filters\u0060. The \u0060notInCrm\u0060 filter is refused with a 400: push the results of such a search with \u0060profileIds\u0060 instead. Not combinable with \u0060profileIds\u0060."
+          },
+          "enrichFeatures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PushPeopleDatabaseToContactsRequestEnrichFeaturesItem"
+            },
+            "description": "Enrichments to request on the pushed contacts: \u0060find_email\u0060, \u0060find_phone\u0060 or both. They cost credits for each contact enriched, see [lemlist API credits](/api-reference/objects-definitions/credits). Their results are not part of this response. Refused with a 403 \u0060linkedin-not-linked\u0060 when the API key\u0027s user cannot spend enrichment credits, for example a free-trial user without a connected LinkedIn account."
+          },
+          "listId": {
+            "pattern": "^clt_[a-zA-Z0-9]\u002B$",
+            "type": "string",
+            "description": "Static contact list to add the pushed contacts to (\u0060clt_xxx\u0060 format), from [Get contact lists](/api-reference/endpoints/contacts/get-contact-lists). Omit it to push into all contacts only. A dynamic list is refused with a 400.",
+            "example": "clt_ExAmPlEA1b2C3d4E5"
+          }
+        }
+      },
+      "PushPeopleDatabaseToContacts200Response": {
+        "required": [
+          "message",
+          "count",
+          "insertedCount",
+          "updatedCount",
+          "unchangedCount"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Human-readable summary of the push. When the search matched more people than the cap, it says how many were pushed out of how many matched."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Contacts written by the push: \u0060insertedCount\u0060 \u002B \u0060updatedCount\u0060 \u002B \u0060unchangedCount\u0060. It can be lower than the number of people sent: a profile that cannot be imported is skipped, and so is a person not yet in your contacts when the API key\u0027s user lacks the \u0022Create contacts\u0022 permission."
+          },
+          "insertedCount": {
+            "type": "integer",
+            "description": "Contacts created"
+          },
+          "updatedCount": {
+            "type": "integer",
+            "description": "Existing contacts updated with the People Database data"
+          },
+          "unchangedCount": {
+            "type": "integer",
+            "description": "Existing contacts matched without any change"
+          },
+          "matchedTotal": {
+            "type": "integer",
+            "description": "On a \u0060filters\u0060 push only: how many people the search matched. When it is larger than the cap, only the first people up to the cap were pushed; narrow the search to push the rest."
+          }
+        }
+      },
+      "PushPeopleDatabaseToContacts202Response": {
+        "required": [
+          "asyncOperationId",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "asyncOperationId": {
+            "type": "string",
+            "description": "The operation to read with \u0060GET /async-operations/{asyncOperationId}\u0060"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RunningStatus"
+          }
+        }
+      },
+      "PushPeopleDatabaseToContacts400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "PushPeopleDatabaseToContacts403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "PushPeopleDatabaseToContacts405Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PushPeopleDatabaseToContacts409Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "PushPeopleDatabaseToContacts503Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "GetAsyncOperation200Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GetAsyncOperation200ResponseData"
+          }
+        }
+      },
+      "GetAsyncOperation400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "GetAsyncOperation404Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
       "CreatePersonaRequest": {
         "required": [
           "name",
@@ -50277,6 +50798,45 @@
           }
         }
       },
+      "GetAsyncOperation200ResponseData": {
+        "required": [
+          "id",
+          "type",
+          "status",
+          "startedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The operation id"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PeopleDatabasePushContactsType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/GetAsyncOperation200ResponseDataStatus"
+          },
+          "progress": {
+            "$ref": "#/components/schemas/GetAsyncOperation200ResponseDataProgress"
+          },
+          "result": {
+            "$ref": "#/components/schemas/GetAsyncOperation200ResponseDataResult"
+          },
+          "error": {
+            "$ref": "#/components/schemas/GetAsyncOperation200ResponseDataError"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endedAt": {
+            "type": "string",
+            "description": "Set once the operation ended",
+            "format": "date-time"
+          }
+        }
+      },
       "GetTasks200ResponseResultsItem": {
         "type": "object",
         "properties": {
@@ -53261,6 +53821,50 @@
           }
         },
         "description": "First page of the People Database search, in the format of \u0060POST /database/people\u0060. Absent when nobody engaged with the post or when the People Database search failed."
+      },
+      "GetAsyncOperation200ResponseDataProgress": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string"
+          },
+          "done": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "description": "How far the work went, when the operation reports it"
+      },
+      "GetAsyncOperation200ResponseDataResult": {
+        "type": "object",
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "description": "Once \u0060done\u0060: small values (counts, a link), keyed by \u0060type\u0060. For \u0060peopleDatabase.pushContacts\u0060, the push summary of [Push People database to contacts](/api-reference/endpoints/people-database/push-people-to-contacts)"
+      },
+      "GetAsyncOperation200ResponseDataError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "description": "Once \u0060failed\u0060: the error code to act on, and its message"
       },
       "GetTasks200ResponseResultsItemCampaign": {
         "type": "object",
@@ -61293,6 +61897,44 @@
           ]
         }
       },
+      "PushPeopleDatabaseToContactsRequestEnrichFeaturesItem": {
+        "enum": [
+          "find_email",
+          "find_phone"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PushPeopleDatabaseToContactsRequestEnrichFeaturesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "find_email",
+              "name": "FindEmail"
+            },
+            {
+              "value": "find_phone",
+              "name": "FindPhone"
+            }
+          ]
+        }
+      },
+      "RunningStatus": {
+        "enum": [
+          "running"
+        ],
+        "type": "string",
+        "description": "Always \u0060running\u0060 at the start",
+        "x-ms-enum": {
+          "name": "RunningStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "running",
+              "name": "Running"
+            }
+          ]
+        }
+      },
       "CreatePersonaRequestMode": {
         "enum": [
           "leads",
@@ -63346,6 +63988,59 @@
         ],
         "type": "boolean",
         "description": "Present and \u0060true\u0060 when the People Database search failed after the post was read: the 50 credits were refunded, \u0060slugs\u0060 and \u0060filters\u0060 are empty, \u0060search\u0060 and \u0060people\u0060 are absent. Call this endpoint again later: it is a new paid call."
+      },
+      "PeopleDatabasePushContactsType": {
+        "enum": [
+          "peopleDatabase.pushContacts"
+        ],
+        "type": "string",
+        "description": "The work behind the operation; it sets the keys of \u0060result\u0060",
+        "x-ms-enum": {
+          "name": "PeopleDatabasePushContactsType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "peopleDatabase.pushContacts",
+              "name": "PeopleDatabasePushContacts"
+            }
+          ]
+        }
+      },
+      "GetAsyncOperation200ResponseDataStatus": {
+        "enum": [
+          "pending",
+          "running",
+          "done",
+          "failed",
+          "interrupted"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetAsyncOperation200ResponseDataStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "running",
+              "name": "Running"
+            },
+            {
+              "value": "done",
+              "name": "Done"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            },
+            {
+              "value": "interrupted",
+              "name": "Interrupted"
+            }
+          ]
+        }
       },
       "GetInboxByContactIdDrafts200ResponseDraftsItemChannel": {
         "enum": [
@@ -66401,6 +67096,7 @@
           "crm_sync_duplicate_company_domain",
           "crm_sync_duplicate_company_name",
           "crm_sync_invalid_domain",
+          "crm_sync_shared_domain",
           "crm_sync_duplicate_linkedin_url",
           "crm_sync_duplicate_linkedin_url_sales_nav",
           "crm_sync_invalid_linkedin_url",
@@ -66437,6 +67133,10 @@
             {
               "value": "crm_sync_invalid_domain",
               "name": "CrmSyncInvalidDomain"
+            },
+            {
+              "value": "crm_sync_shared_domain",
+              "name": "CrmSyncSharedDomain"
             },
             {
               "value": "crm_sync_duplicate_linkedin_url",
@@ -67383,6 +68083,16 @@
           "type": "object"
         },
         "x-client-untyped-value": true
+      },
+      "PushPeopleDatabaseToContactsSuccessResponse": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PushPeopleDatabaseToContacts200Response"
+          },
+          {
+            "$ref": "#/components/schemas/PushPeopleDatabaseToContacts202Response"
+          }
+        ]
       },
       "PostContactsSuccessResponse": {
         "anyOf": [

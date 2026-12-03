@@ -8,6 +8,7 @@ using Soenneker.Lemlist.OpenApiClient.Contacts.Export;
 using Soenneker.Lemlist.OpenApiClient.Contacts.Item;
 using Soenneker.Lemlist.OpenApiClient.Contacts.Lists;
 using Soenneker.Lemlist.OpenApiClient.Contacts.Merge;
+using Soenneker.Lemlist.OpenApiClient.Contacts.PushFromPeopleDatabase;
 using Soenneker.Lemlist.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -41,6 +42,11 @@ namespace Soenneker.Lemlist.OpenApiClient.Contacts
         public global::Soenneker.Lemlist.OpenApiClient.Contacts.Merge.MergeRequestBuilder Merge
         {
             get => new global::Soenneker.Lemlist.OpenApiClient.Contacts.Merge.MergeRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The pushFromPeopleDatabase property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.Contacts.PushFromPeopleDatabase.PushFromPeopleDatabaseRequestBuilder PushFromPeopleDatabase
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.Contacts.PushFromPeopleDatabase.PushFromPeopleDatabaseRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.Lemlist.OpenApiClient.contacts.item collection</summary>
         /// <param name="position">The unique identifier or email of the contact</param>
