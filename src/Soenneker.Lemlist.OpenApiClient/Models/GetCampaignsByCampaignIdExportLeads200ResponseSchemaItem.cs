@@ -37,6 +37,8 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("lastName") is { } nullNodeLastName && nullNodeLastName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastName = null;
             if (parseNode.GetChildNode("lastState") is null) { _explicitNullValueLastState = default!; _explicitNullProperties?.Remove("lastState"); }
             else if (parseNode.GetChildNode("lastState") is { } nullNodeLastState && nullNodeLastState.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastState = null;
+            if (parseNode.GetChildNode("lemlistContactId") is null) { _explicitNullValueLemlistContactId = default!; _explicitNullProperties?.Remove("lemlistContactId"); }
+            else if (parseNode.GetChildNode("lemlistContactId") is { } nullNodeLemlistContactId && nullNodeLemlistContactId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LemlistContactId = null;
             if (parseNode.GetChildNode("linkedinUrl") is null) { _explicitNullValueLinkedinUrl = default!; _explicitNullProperties?.Remove("linkedinUrl"); }
             else if (parseNode.GetChildNode("linkedinUrl") is { } nullNodeLinkedinUrl && nullNodeLinkedinUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinkedinUrl = null;
             if (parseNode.GetChildNode("phone") is null) { _explicitNullValuePhone = default!; _explicitNullProperties?.Remove("phone"); }
@@ -144,6 +146,16 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         public string LastState { get => _explicitNullValueLastState; set { _explicitNullValueLastState = value; AdditionalData?.Remove("lastState"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lastState"); else _explicitNullProperties?.Remove("lastState"); } }
         private string _explicitNullValueLastState = default!;
 #endif
+        /// <summary>The lemlist ID of the lead&apos;s contact (ctc_...).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LemlistContactId { get => _explicitNullValueLemlistContactId; set { _explicitNullValueLemlistContactId = value; AdditionalData?.Remove("lemlistContactId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lemlistContactId"); else _explicitNullProperties?.Remove("lemlistContactId"); } }
+        private string? _explicitNullValueLemlistContactId = default!;
+#nullable restore
+#else
+        public string LemlistContactId { get => _explicitNullValueLemlistContactId; set { _explicitNullValueLemlistContactId = value; AdditionalData?.Remove("lemlistContactId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lemlistContactId"); else _explicitNullProperties?.Remove("lemlistContactId"); } }
+        private string _explicitNullValueLemlistContactId = default!;
+#endif
         /// <summary>The linkedinUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -217,7 +229,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "companyDomain", n => { CompanyDomain = n.GetStringValue(); } },
                 { "companyName", n => { CompanyName = n.GetStringValue(); } },
@@ -229,6 +241,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
                 { "jobTitle", n => { JobTitle = n.GetStringValue(); } },
                 { "lastName", n => { LastName = n.GetStringValue(); } },
                 { "lastState", n => { LastState = n.GetStringValue(); } },
+                { "lemlistContactId", n => { LemlistContactId = n.GetStringValue(); } },
                 { "linkedinUrl", n => { LinkedinUrl = n.GetStringValue(); } },
                 { "phone", n => { Phone = n.GetStringValue(); } },
                 { "picture", n => { Picture = n.GetStringValue(); } },
@@ -253,6 +266,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteStringValue("jobTitle", JobTitle);
             writer.WriteStringValue("lastName", LastName);
             writer.WriteStringValue("lastState", LastState);
+            writer.WriteStringValue("lemlistContactId", LemlistContactId);
             writer.WriteStringValue("linkedinUrl", LinkedinUrl);
             writer.WriteStringValue("phone", Phone);
             writer.WriteStringValue("picture", Picture);

@@ -319,7 +319,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Contacts
             /// <summary>Number of contacts to skip for pagination. Defaults to 0.</summary>
             [QueryParameter("offset")]
             public int? Offset { get; set; }
-            /// <summary>Search contacts by name or other text fields. Must be at least 2 characters.</summary>
+            /// <summary>Search contacts by name or other text fields. Must be at least 2 characters. A whole contact id (`ctc_...`) finds that contact alone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("search")]

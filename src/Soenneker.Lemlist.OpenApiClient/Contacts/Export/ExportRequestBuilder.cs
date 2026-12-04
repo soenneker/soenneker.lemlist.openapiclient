@@ -34,7 +34,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Contacts.Export
         {
         }
         /// <summary>
-        /// Exports contacts or companies from a CRM list as a CSV file. The response is streamed as `text/csv` with a `Content-Disposition: attachment` header.The exported columns depend on the `entity` type:- **contact**: firstName, lastName, email, linkedinUrl, companyName, jobTitle, phone, status, owner, campaigns, contactLists, and more.- **company**: name, domain, linkedinUrl, industry, website, status, size, owner, numberOfContacts, companyLists, and more.Custom fields are included as additional columns.
+        /// Exports contacts or companies from a CRM list as a CSV file. The response is streamed as `text/csv` with a `Content-Disposition: attachment` header.The exported columns depend on the `entity` type:- **contact**: firstName, lastName, email, linkedinUrl, companyName, jobTitle, phone, status, owner, campaigns, contactLists, lemlistContactId, and more.- **company**: name, domain, linkedinUrl, industry, website, status, size, owner, numberOfContacts, companyLists, lemlistCompanyId, and more.Custom fields are included as additional columns.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Contacts.Export
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Exports contacts or companies from a CRM list as a CSV file. The response is streamed as `text/csv` with a `Content-Disposition: attachment` header.The exported columns depend on the `entity` type:- **contact**: firstName, lastName, email, linkedinUrl, companyName, jobTitle, phone, status, owner, campaigns, contactLists, and more.- **company**: name, domain, linkedinUrl, industry, website, status, size, owner, numberOfContacts, companyLists, and more.Custom fields are included as additional columns.
+        /// Exports contacts or companies from a CRM list as a CSV file. The response is streamed as `text/csv` with a `Content-Disposition: attachment` header.The exported columns depend on the `entity` type:- **contact**: firstName, lastName, email, linkedinUrl, companyName, jobTitle, phone, status, owner, campaigns, contactLists, lemlistContactId, and more.- **company**: name, domain, linkedinUrl, industry, website, status, size, owner, numberOfContacts, companyLists, lemlistCompanyId, and more.Custom fields are included as additional columns.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Contacts.Export
             return new global::Soenneker.Lemlist.OpenApiClient.Contacts.Export.ExportRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Exports contacts or companies from a CRM list as a CSV file. The response is streamed as `text/csv` with a `Content-Disposition: attachment` header.The exported columns depend on the `entity` type:- **contact**: firstName, lastName, email, linkedinUrl, companyName, jobTitle, phone, status, owner, campaigns, contactLists, and more.- **company**: name, domain, linkedinUrl, industry, website, status, size, owner, numberOfContacts, companyLists, and more.Custom fields are included as additional columns.
+        /// Exports contacts or companies from a CRM list as a CSV file. The response is streamed as `text/csv` with a `Content-Disposition: attachment` header.The exported columns depend on the `entity` type:- **contact**: firstName, lastName, email, linkedinUrl, companyName, jobTitle, phone, status, owner, campaigns, contactLists, lemlistContactId, and more.- **company**: name, domain, linkedinUrl, industry, website, status, size, owner, numberOfContacts, companyLists, lemlistCompanyId, and more.Custom fields are included as additional columns.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ExportRequestBuilderGetQueryParameters 

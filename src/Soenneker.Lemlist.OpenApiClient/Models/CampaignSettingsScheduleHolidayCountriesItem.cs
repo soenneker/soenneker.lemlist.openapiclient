@@ -20,5 +20,9 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         #pragma warning disable CS1591
         Gb,
         #pragma warning restore CS1591
+        [EnumMember(Value = "CA")]
+        #pragma warning disable CS1591
+        Ca,
+        #pragma warning restore CS1591
     }
 }

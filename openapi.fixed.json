@@ -15591,7 +15591,7 @@
           {
             "name": "search",
             "in": "query",
-            "description": "Search contacts by name or other text fields. Must be at least 2 characters.",
+            "description": "Search contacts by name or other text fields. Must be at least 2 characters. A whole contact id (\u0060ctc_...\u0060) finds that contact alone.",
             "schema": {
               "type": "string"
             }
@@ -17272,7 +17272,7 @@
           "Contacts"
         ],
         "summary": "Export Contact List",
-        "description": "Exports contacts or companies from a CRM list as a CSV file. The response is streamed as \u0060text/csv\u0060 with a \u0060Content-Disposition: attachment\u0060 header.\n\nThe exported columns depend on the \u0060entity\u0060 type:\n- **contact**: firstName, lastName, email, linkedinUrl, companyName, jobTitle, phone, status, owner, campaigns, contactLists, and more.\n- **company**: name, domain, linkedinUrl, industry, website, status, size, owner, numberOfContacts, companyLists, and more.\n\nCustom fields are included as additional columns.",
+        "description": "Exports contacts or companies from a CRM list as a CSV file. The response is streamed as \u0060text/csv\u0060 with a \u0060Content-Disposition: attachment\u0060 header.\n\nThe exported columns depend on the \u0060entity\u0060 type:\n- **contact**: firstName, lastName, email, linkedinUrl, companyName, jobTitle, phone, status, owner, campaigns, contactLists, lemlistContactId, and more.\n- **company**: name, domain, linkedinUrl, industry, website, status, size, owner, numberOfContacts, companyLists, lemlistCompanyId, and more.\n\nCustom fields are included as additional columns.",
         "operationId": "GetContactsExport",
         "parameters": [
           {
@@ -44995,15 +44995,15 @@
           },
           "email": {
             "type": "string",
-            "description": "Contact email address. Used as a unique key for upsert matching. At least one of \u0060contactId\u0060, \u0060email\u0060, \u0060linkedinUrl\u0060, or \u0060linkedinUrlSalesNav\u0060 is required."
+            "description": "Contact email address. Used as a unique key for upsert matching. At least one of \u0060contactId\u0060, \u0060email\u0060, \u0060linkedinUrl\u0060, or \u0060linkedinUrlSalesNav\u0060 is required. With \u0060contactId\u0060 and \u0060updateStrategy=overwrite\u0060, \u0060\u0022\u0022\u0060 removes every email of the contact."
           },
           "linkedinUrl": {
             "type": "string",
-            "description": "LinkedIn profile URL. Used as an alternative unique key for upsert matching. At least one of \u0060contactId\u0060, \u0060email\u0060, \u0060linkedinUrl\u0060, or \u0060linkedinUrlSalesNav\u0060 is required."
+            "description": "LinkedIn profile URL. Used as an alternative unique key for upsert matching. At least one of \u0060contactId\u0060, \u0060email\u0060, \u0060linkedinUrl\u0060, or \u0060linkedinUrlSalesNav\u0060 is required. With \u0060contactId\u0060 and \u0060updateStrategy=overwrite\u0060, \u0060\u0022\u0022\u0060 clears it."
           },
           "linkedinUrlSalesNav": {
             "type": "string",
-            "description": "LinkedIn Sales Navigator profile URL. Used as an alternative unique key for upsert matching."
+            "description": "LinkedIn Sales Navigator profile URL. Used as an alternative unique key for upsert matching. With \u0060contactId\u0060 and \u0060updateStrategy=overwrite\u0060, \u0060\u0022\u0022\u0060 clears it."
           },
           "additionalEmails": {
             "type": "array",
@@ -52966,6 +52966,10 @@
           "_id": {
             "type": "string"
           },
+          "lemlistContactId": {
+            "type": "string",
+            "description": "The lemlist ID of the lead\u0027s contact (ctc_...)."
+          },
           "salesforceId": {
             "type": "string",
             "description": "Salesforce id of the lead: its Lead id, or its Contact id when synced as a Contact. Only on leads synced with Salesforce."
@@ -53032,6 +53036,10 @@
           },
           "_id": {
             "type": "string"
+          },
+          "lemlistContactId": {
+            "type": "string",
+            "description": "The lemlist ID of the lead\u0027s contact (ctc_...)."
           }
         }
       },
@@ -59054,7 +59062,8 @@
         "enum": [
           "US",
           "FR",
-          "GB"
+          "GB",
+          "CA"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -59072,6 +59081,10 @@
             {
               "value": "GB",
               "name": "Gb"
+            },
+            {
+              "value": "CA",
+              "name": "Ca"
             }
           ]
         }
@@ -59219,7 +59232,8 @@
         "enum": [
           "US",
           "FR",
-          "GB"
+          "GB",
+          "CA"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -59237,6 +59251,10 @@
             {
               "value": "GB",
               "name": "Gb"
+            },
+            {
+              "value": "CA",
+              "name": "Ca"
             }
           ]
         }
@@ -69001,7 +69019,7 @@
     },
     "GetV2CampaignsByCampaignIdExportLeads200CsvResponse": {
       "type": "string",
-      "example": "emailStatus,email,firstName,lastName,picture,phone,linkedinUrl,timezone,companyName,companyDomain,icebreaker,customField,lastState,status,_id,hubspotId\ndeliverable,john@example.com,John,Doe,,,https://www.linkedin.com/in/johndoe,Europe/Paris,Acme Inc,acme.com,Saw your post on outbound,value one,emailsReplied,done,lea_6xvnr7DQXKOZ78obX,12345678901\nrisky,jane@example.com,Jane,Smith,,,https://www.linkedin.com/in/janesmith,America/New_York,Example Corp,example.com,Congrats on the new role,value two,emailsInterested,interested,lea_Z5FryxKh6L8IfW7Ln,\ndeliverable,alex@example.com,Alex,Johnson,,,https://www.linkedin.com/in/alexjohnson,Europe/London,Acme Inc,acme.com,Loved your talk,value three,emailsSent,done,lea_0KRgNBYxpRqsT9UQk,11111111111"
+      "example": "emailStatus,email,firstName,lastName,picture,phone,linkedinUrl,timezone,companyName,companyDomain,icebreaker,customField,lastState,status,_id,lemlistContactId,hubspotId\ndeliverable,john@example.com,John,Doe,,,https://www.linkedin.com/in/johndoe,Europe/Paris,Acme Inc,acme.com,Saw your post on outbound,value one,emailsReplied,done,lea_6xvnr7DQXKOZ78obX,ctc_GGs72DXDZu9mJxL8K,12345678901\nrisky,jane@example.com,Jane,Smith,,,https://www.linkedin.com/in/janesmith,America/New_York,Example Corp,example.com,Congrats on the new role,value two,emailsInterested,interested,lea_Z5FryxKh6L8IfW7Ln,ctc_yj2PZgcVm8Cwd6OzL,\ndeliverable,alex@example.com,Alex,Johnson,,,https://www.linkedin.com/in/alexjohnson,Europe/London,Acme Inc,acme.com,Loved your talk,value three,emailsSent,done,lea_0KRgNBYxpRqsT9UQk,ctc_Sx8HHuWiQsuxocLtM,11111111111"
     },
     "GetV2CampaignsByCampaignIdExportLeads200Response": {
       "type": "array",
@@ -69011,7 +69029,7 @@
     },
     "GetCampaignsByCampaignIdExportLeads200CsvResponse": {
       "type": "string",
-      "example": "emailStatus,email,firstName,lastName,picture,phone,linkedinUrl,timezone,companyName,companyDomain,icebreaker,Original event page,url extension,event_link_to_send,testFieldToDelete,naissance,lastState,status,_id\n,jeremy@example.com,Jeremy,Smith,,,https://www.linkedin.com/in/jeremysmith,,example.com,,,https://www.example.com/event-registration,?name=Jeremy\u0026email=jeremy@example.com,https://www.example.com/event-registration?name=Jeremy\u0026email=jeremy@example.com,,,linkedinReplied,done,lea_s2cXajAHahdDKmDw8\n,frankie@example.org,Frankie,Johnson,,,https://www.linkedin.com/in/frankiejohnson,,example.org,,,https://www.example.com/event-registration,?name=Frankie\u0026email=frankie@example.org,https://www.example.com/event-registration?name=Frankie\u0026email=frankie@example.org,,,linkedinReplied,done,lea_E8hdds5NryDRXpGJa\n,louiza@example.io,Louiza,Brown,,,https://www.linkedin.com/in/louizabrown,,example.io,,,https://www.example.com/event-registration,?name=Louiza\u0026email=louiza@example.io,https://www.example.com/event-registration?name=Louiza\u0026email=louiza@example.io,,,emailsInterested,interested,lea_tLAI7Fr2gR5hVxAIc\n,benjamin@example.co,Benjamin,Williams,,,https://www.linkedin.com/in/benjaminwilliams,,example.co,,,https://www.example.com/event-registration,?name=Benjamin\u0026email=benjamin@example.co,https://www.example.com/event-registration?name=Benjamin\u0026email=benjamin@example.co,,,emailsUnsubscribed,unsubscribed,lea_oznzWQKKZGXrBdqXb\n,roxanne@example.net,Roxanne,Davis,,,https://www.linkedin.com/in/roxannedavis,,example.net,,,https://www.example.com/event-registration,?name=Roxanne\u0026email=roxanne@example.net,https://www.example.com/event-registration?name=Roxanne\u0026email=roxanne@example.net,,,emailsClicked,done,lea_M22nl3gUwvAiNl6Ks\n,thomas@example.fr,Thomas,Miller,,,https://www.linkedin.com/in/thomasmiller,,example.fr,,,https://www.example.com/event-registration,?name=Thomas\u0026email=thomas@example.fr,https://www.example.com/event-registration?name=Thomas\u0026email=thomas@example.fr,,,emailsSent,done,lea_z3DydraGgNBnLdV7o"
+      "example": "emailStatus,email,firstName,lastName,picture,phone,linkedinUrl,timezone,companyName,companyDomain,icebreaker,Original event page,url extension,event_link_to_send,testFieldToDelete,naissance,lastState,status,_id,lemlistContactId\n,jeremy@example.com,Jeremy,Smith,,,https://www.linkedin.com/in/jeremysmith,,example.com,,,https://www.example.com/event-registration,?name=Jeremy\u0026email=jeremy@example.com,https://www.example.com/event-registration?name=Jeremy\u0026email=jeremy@example.com,,,linkedinReplied,done,lea_s2cXajAHahdDKmDw8,ctc_0uKrndX21vqZLkTLa\n,frankie@example.org,Frankie,Johnson,,,https://www.linkedin.com/in/frankiejohnson,,example.org,,,https://www.example.com/event-registration,?name=Frankie\u0026email=frankie@example.org,https://www.example.com/event-registration?name=Frankie\u0026email=frankie@example.org,,,linkedinReplied,done,lea_E8hdds5NryDRXpGJa,ctc_a4C9vLV7GOQiFZdof\n,louiza@example.io,Louiza,Brown,,,https://www.linkedin.com/in/louizabrown,,example.io,,,https://www.example.com/event-registration,?name=Louiza\u0026email=louiza@example.io,https://www.example.com/event-registration?name=Louiza\u0026email=louiza@example.io,,,emailsInterested,interested,lea_tLAI7Fr2gR5hVxAIc,ctc_jYIbhslpVgwxyxarD\n,benjamin@example.co,Benjamin,Williams,,,https://www.linkedin.com/in/benjaminwilliams,,example.co,,,https://www.example.com/event-registration,?name=Benjamin\u0026email=benjamin@example.co,https://www.example.com/event-registration?name=Benjamin\u0026email=benjamin@example.co,,,emailsUnsubscribed,unsubscribed,lea_oznzWQKKZGXrBdqXb,ctc_9H4ZlpcuN2KXOVFGH\n,roxanne@example.net,Roxanne,Davis,,,https://www.linkedin.com/in/roxannedavis,,example.net,,,https://www.example.com/event-registration,?name=Roxanne\u0026email=roxanne@example.net,https://www.example.com/event-registration?name=Roxanne\u0026email=roxanne@example.net,,,emailsClicked,done,lea_M22nl3gUwvAiNl6Ks,ctc_ldmFJYNcYinIBX3Zo\n,thomas@example.fr,Thomas,Miller,,,https://www.linkedin.com/in/thomasmiller,,example.fr,,,https://www.example.com/event-registration,?name=Thomas\u0026email=thomas@example.fr,https://www.example.com/event-registration?name=Thomas\u0026email=thomas@example.fr,,,emailsSent,done,lea_z3DydraGgNBnLdV7o,ctc_ZeTEcL4Dt4GJSoxbH"
     },
     "GetCampaignsByCampaignIdExportLeads200Response": {
       "type": "array",
@@ -69200,11 +69218,11 @@
     },
     "GetV2CampaignsByCampaignIdExportLeads200CsvResponseSchema": {
       "type": "string",
-      "example": "emailStatus,email,firstName,lastName,picture,phone,linkedinUrl,timezone,companyName,companyDomain,icebreaker,customField,lastState,status,_id,hubspotId\ndeliverable,john@example.com,John,Doe,,,https://www.linkedin.com/in/johndoe,Europe/Paris,Acme Inc,acme.com,Saw your post on outbound,value one,emailsReplied,done,lea_6xvnr7DQXKOZ78obX,12345678901\nrisky,jane@example.com,Jane,Smith,,,https://www.linkedin.com/in/janesmith,America/New_York,Example Corp,example.com,Congrats on the new role,value two,emailsInterested,interested,lea_Z5FryxKh6L8IfW7Ln,\ndeliverable,alex@example.com,Alex,Johnson,,,https://www.linkedin.com/in/alexjohnson,Europe/London,Acme Inc,acme.com,Loved your talk,value three,emailsSent,done,lea_0KRgNBYxpRqsT9UQk,11111111111"
+      "example": "emailStatus,email,firstName,lastName,picture,phone,linkedinUrl,timezone,companyName,companyDomain,icebreaker,customField,lastState,status,_id,lemlistContactId,hubspotId\ndeliverable,john@example.com,John,Doe,,,https://www.linkedin.com/in/johndoe,Europe/Paris,Acme Inc,acme.com,Saw your post on outbound,value one,emailsReplied,done,lea_6xvnr7DQXKOZ78obX,ctc_GGs72DXDZu9mJxL8K,12345678901\nrisky,jane@example.com,Jane,Smith,,,https://www.linkedin.com/in/janesmith,America/New_York,Example Corp,example.com,Congrats on the new role,value two,emailsInterested,interested,lea_Z5FryxKh6L8IfW7Ln,ctc_yj2PZgcVm8Cwd6OzL,\ndeliverable,alex@example.com,Alex,Johnson,,,https://www.linkedin.com/in/alexjohnson,Europe/London,Acme Inc,acme.com,Loved your talk,value three,emailsSent,done,lea_0KRgNBYxpRqsT9UQk,ctc_Sx8HHuWiQsuxocLtM,11111111111"
     },
     "GetCampaignsByCampaignIdExportLeads200CsvResponseSchema": {
       "type": "string",
-      "example": "emailStatus,email,firstName,lastName,picture,phone,linkedinUrl,timezone,companyName,companyDomain,icebreaker,Original event page,url extension,event_link_to_send,testFieldToDelete,naissance,lastState,status,_id\n,jeremy@example.com,Jeremy,Smith,,,https://www.linkedin.com/in/jeremysmith,,example.com,,,https://www.example.com/event-registration,?name=Jeremy\u0026email=jeremy@example.com,https://www.example.com/event-registration?name=Jeremy\u0026email=jeremy@example.com,,,linkedinReplied,done,lea_s2cXajAHahdDKmDw8\n,frankie@example.org,Frankie,Johnson,,,https://www.linkedin.com/in/frankiejohnson,,example.org,,,https://www.example.com/event-registration,?name=Frankie\u0026email=frankie@example.org,https://www.example.com/event-registration?name=Frankie\u0026email=frankie@example.org,,,linkedinReplied,done,lea_E8hdds5NryDRXpGJa\n,louiza@example.io,Louiza,Brown,,,https://www.linkedin.com/in/louizabrown,,example.io,,,https://www.example.com/event-registration,?name=Louiza\u0026email=louiza@example.io,https://www.example.com/event-registration?name=Louiza\u0026email=louiza@example.io,,,emailsInterested,interested,lea_tLAI7Fr2gR5hVxAIc\n,benjamin@example.co,Benjamin,Williams,,,https://www.linkedin.com/in/benjaminwilliams,,example.co,,,https://www.example.com/event-registration,?name=Benjamin\u0026email=benjamin@example.co,https://www.example.com/event-registration?name=Benjamin\u0026email=benjamin@example.co,,,emailsUnsubscribed,unsubscribed,lea_oznzWQKKZGXrBdqXb\n,roxanne@example.net,Roxanne,Davis,,,https://www.linkedin.com/in/roxannedavis,,example.net,,,https://www.example.com/event-registration,?name=Roxanne\u0026email=roxanne@example.net,https://www.example.com/event-registration?name=Roxanne\u0026email=roxanne@example.net,,,emailsClicked,done,lea_M22nl3gUwvAiNl6Ks\n,thomas@example.fr,Thomas,Miller,,,https://www.linkedin.com/in/thomasmiller,,example.fr,,,https://www.example.com/event-registration,?name=Thomas\u0026email=thomas@example.fr,https://www.example.com/event-registration?name=Thomas\u0026email=thomas@example.fr,,,emailsSent,done,lea_z3DydraGgNBnLdV7o"
+      "example": "emailStatus,email,firstName,lastName,picture,phone,linkedinUrl,timezone,companyName,companyDomain,icebreaker,Original event page,url extension,event_link_to_send,testFieldToDelete,naissance,lastState,status,_id,lemlistContactId\n,jeremy@example.com,Jeremy,Smith,,,https://www.linkedin.com/in/jeremysmith,,example.com,,,https://www.example.com/event-registration,?name=Jeremy\u0026email=jeremy@example.com,https://www.example.com/event-registration?name=Jeremy\u0026email=jeremy@example.com,,,linkedinReplied,done,lea_s2cXajAHahdDKmDw8,ctc_0uKrndX21vqZLkTLa\n,frankie@example.org,Frankie,Johnson,,,https://www.linkedin.com/in/frankiejohnson,,example.org,,,https://www.example.com/event-registration,?name=Frankie\u0026email=frankie@example.org,https://www.example.com/event-registration?name=Frankie\u0026email=frankie@example.org,,,linkedinReplied,done,lea_E8hdds5NryDRXpGJa,ctc_a4C9vLV7GOQiFZdof\n,louiza@example.io,Louiza,Brown,,,https://www.linkedin.com/in/louizabrown,,example.io,,,https://www.example.com/event-registration,?name=Louiza\u0026email=louiza@example.io,https://www.example.com/event-registration?name=Louiza\u0026email=louiza@example.io,,,emailsInterested,interested,lea_tLAI7Fr2gR5hVxAIc,ctc_jYIbhslpVgwxyxarD\n,benjamin@example.co,Benjamin,Williams,,,https://www.linkedin.com/in/benjaminwilliams,,example.co,,,https://www.example.com/event-registration,?name=Benjamin\u0026email=benjamin@example.co,https://www.example.com/event-registration?name=Benjamin\u0026email=benjamin@example.co,,,emailsUnsubscribed,unsubscribed,lea_oznzWQKKZGXrBdqXb,ctc_9H4ZlpcuN2KXOVFGH\n,roxanne@example.net,Roxanne,Davis,,,https://www.linkedin.com/in/roxannedavis,,example.net,,,https://www.example.com/event-registration,?name=Roxanne\u0026email=roxanne@example.net,https://www.example.com/event-registration?name=Roxanne\u0026email=roxanne@example.net,,,emailsClicked,done,lea_M22nl3gUwvAiNl6Ks,ctc_ldmFJYNcYinIBX3Zo\n,thomas@example.fr,Thomas,Miller,,,https://www.linkedin.com/in/thomasmiller,,example.fr,,,https://www.example.com/event-registration,?name=Thomas\u0026email=thomas@example.fr,https://www.example.com/event-registration?name=Thomas\u0026email=thomas@example.fr,,,emailsSent,done,lea_z3DydraGgNBnLdV7o,ctc_ZeTEcL4Dt4GJSoxbH"
     },
     "PostCampaignsByCampaignIdLeads200ResponseWarningsItemParamsAdditionalProperties": {
       "anyOf": [
@@ -69389,6 +69407,10 @@
         "_id": {
           "type": "string"
         },
+        "lemlistContactId": {
+          "type": "string",
+          "description": "The lemlist ID of the lead\u0027s contact (ctc_...)."
+        },
         "salesforceId": {
           "type": "string",
           "description": "Salesforce id of the lead: its Lead id, or its Contact id when synced as a Contact. Only on leads synced with Salesforce."
@@ -69455,6 +69477,10 @@
         },
         "_id": {
           "type": "string"
+        },
+        "lemlistContactId": {
+          "type": "string",
+          "description": "The lemlist ID of the lead\u0027s contact (ctc_...)."
         }
       }
     },
