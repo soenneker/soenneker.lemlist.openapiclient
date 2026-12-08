@@ -110,6 +110,14 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("expansionTargetMarket") is { } nullNodeExpansionTargetMarket && nullNodeExpansionTargetMarket.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpansionTargetMarket = null;
             if (parseNode.GetChildNode("externalSignalCustomFields") is null) { _explicitNullValueExternalSignalCustomFields = default!; _explicitNullProperties?.Remove("externalSignalCustomFields"); }
             else if (parseNode.GetChildNode("externalSignalCustomFields") is { } nullNodeExternalSignalCustomFields && nullNodeExternalSignalCustomFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExternalSignalCustomFields = null;
+            if (parseNode.GetChildNode("forecastCompanyCity") is null) { _explicitNullValueForecastCompanyCity = default!; _explicitNullProperties?.Remove("forecastCompanyCity"); }
+            else if (parseNode.GetChildNode("forecastCompanyCity") is { } nullNodeForecastCompanyCity && nullNodeForecastCompanyCity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForecastCompanyCity = null;
+            if (parseNode.GetChildNode("forecastCompanyCountry") is null) { _explicitNullValueForecastCompanyCountry = default!; _explicitNullProperties?.Remove("forecastCompanyCountry"); }
+            else if (parseNode.GetChildNode("forecastCompanyCountry") is { } nullNodeForecastCompanyCountry && nullNodeForecastCompanyCountry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForecastCompanyCountry = null;
+            if (parseNode.GetChildNode("forecastCompanyIndustry") is null) { _explicitNullValueForecastCompanyIndustry = default!; _explicitNullProperties?.Remove("forecastCompanyIndustry"); }
+            else if (parseNode.GetChildNode("forecastCompanyIndustry") is { } nullNodeForecastCompanyIndustry && nullNodeForecastCompanyIndustry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForecastCompanyIndustry = null;
+            if (parseNode.GetChildNode("forecastCompanySize") is null) { _explicitNullValueForecastCompanySize = default!; _explicitNullProperties?.Remove("forecastCompanySize"); }
+            else if (parseNode.GetChildNode("forecastCompanySize") is { } nullNodeForecastCompanySize && nullNodeForecastCompanySize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ForecastCompanySize = null;
             if (parseNode.GetChildNode("fundingAmountNative") is null) { _explicitNullValueFundingAmountNative = default!; _explicitNullProperties?.Remove("fundingAmountNative"); }
             else if (parseNode.GetChildNode("fundingAmountNative") is { } nullNodeFundingAmountNative && nullNodeFundingAmountNative.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FundingAmountNative = null;
             if (parseNode.GetChildNode("fundingAmountUsd") is null) { _explicitNullValueFundingAmountUsd = default!; _explicitNullProperties?.Remove("fundingAmountUsd"); }
@@ -674,6 +682,46 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
 #else
         public global::Soenneker.Lemlist.OpenApiClient.Models.SignalSchemaSignalDataExternalSignalCustomFieldsProperty ExternalSignalCustomFields { get => _explicitNullValueExternalSignalCustomFields; set { _explicitNullValueExternalSignalCustomFields = value; AdditionalData?.Remove("externalSignalCustomFields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalSignalCustomFields"); else _explicitNullProperties?.Remove("externalSignalCustomFields"); } }
         private global::Soenneker.Lemlist.OpenApiClient.Models.SignalSchemaSignalDataExternalSignalCustomFieldsProperty _explicitNullValueExternalSignalCustomFields = default!;
+#endif
+        /// <summary>[forecastedIpo/forecastedAcquisition/forecastedFunding] City of the company&apos;s headquarters. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ForecastCompanyCity { get => _explicitNullValueForecastCompanyCity; set { _explicitNullValueForecastCompanyCity = value; AdditionalData?.Remove("forecastCompanyCity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forecastCompanyCity"); else _explicitNullProperties?.Remove("forecastCompanyCity"); } }
+        private string? _explicitNullValueForecastCompanyCity = default!;
+#nullable restore
+#else
+        public string ForecastCompanyCity { get => _explicitNullValueForecastCompanyCity; set { _explicitNullValueForecastCompanyCity = value; AdditionalData?.Remove("forecastCompanyCity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forecastCompanyCity"); else _explicitNullProperties?.Remove("forecastCompanyCity"); } }
+        private string _explicitNullValueForecastCompanyCity = default!;
+#endif
+        /// <summary>[forecastedIpo/forecastedAcquisition/forecastedFunding] Country code of the company&apos;s headquarters. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ForecastCompanyCountry { get => _explicitNullValueForecastCompanyCountry; set { _explicitNullValueForecastCompanyCountry = value; AdditionalData?.Remove("forecastCompanyCountry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forecastCompanyCountry"); else _explicitNullProperties?.Remove("forecastCompanyCountry"); } }
+        private string? _explicitNullValueForecastCompanyCountry = default!;
+#nullable restore
+#else
+        public string ForecastCompanyCountry { get => _explicitNullValueForecastCompanyCountry; set { _explicitNullValueForecastCompanyCountry = value; AdditionalData?.Remove("forecastCompanyCountry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forecastCompanyCountry"); else _explicitNullProperties?.Remove("forecastCompanyCountry"); } }
+        private string _explicitNullValueForecastCompanyCountry = default!;
+#endif
+        /// <summary>[forecastedIpo/forecastedAcquisition/forecastedFunding] Industry of the company. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ForecastCompanyIndustry { get => _explicitNullValueForecastCompanyIndustry; set { _explicitNullValueForecastCompanyIndustry = value; AdditionalData?.Remove("forecastCompanyIndustry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forecastCompanyIndustry"); else _explicitNullProperties?.Remove("forecastCompanyIndustry"); } }
+        private string? _explicitNullValueForecastCompanyIndustry = default!;
+#nullable restore
+#else
+        public string ForecastCompanyIndustry { get => _explicitNullValueForecastCompanyIndustry; set { _explicitNullValueForecastCompanyIndustry = value; AdditionalData?.Remove("forecastCompanyIndustry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forecastCompanyIndustry"); else _explicitNullProperties?.Remove("forecastCompanyIndustry"); } }
+        private string _explicitNullValueForecastCompanyIndustry = default!;
+#endif
+        /// <summary>[forecastedIpo/forecastedAcquisition/forecastedFunding] Employee range of the company. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ForecastCompanySize { get => _explicitNullValueForecastCompanySize; set { _explicitNullValueForecastCompanySize = value; AdditionalData?.Remove("forecastCompanySize"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forecastCompanySize"); else _explicitNullProperties?.Remove("forecastCompanySize"); } }
+        private string? _explicitNullValueForecastCompanySize = default!;
+#nullable restore
+#else
+        public string ForecastCompanySize { get => _explicitNullValueForecastCompanySize; set { _explicitNullValueForecastCompanySize = value; AdditionalData?.Remove("forecastCompanySize"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forecastCompanySize"); else _explicitNullProperties?.Remove("forecastCompanySize"); } }
+        private string _explicitNullValueForecastCompanySize = default!;
 #endif
         /// <summary>[companyRaisedFunds] Amount raised (native currency)</summary>
         public double? FundingAmountNative { get => _explicitNullValueFundingAmountNative; set { _explicitNullValueFundingAmountNative = value; AdditionalData?.Remove("fundingAmountNative"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fundingAmountNative"); else _explicitNullProperties?.Remove("fundingAmountNative"); } }
@@ -1511,7 +1559,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(135)
+            return new Dictionary<string, Action<IParseNode>>(139)
             {
                 { "acquireeCrunchbaseUrl", n => { AcquireeCrunchbaseUrl = n.GetStringValue(); } },
                 { "acquireeName", n => { AcquireeName = n.GetStringValue(); } },
@@ -1559,6 +1607,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
                 { "expansionStage", n => { var parsed = n.GetEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.SignalSchemaSignalDataExpansionStage>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueExpansionStage = default; _explicitNullProperties?.Remove("expansionStage"); AdditionalData["expansionStage"] = unknown; } else { ExpansionStage = parsed; AdditionalData.Remove("expansionStage"); } } },
                 { "expansionTargetMarket", n => { ExpansionTargetMarket = n.GetStringValue(); } },
                 { "externalSignalCustomFields", n => { ExternalSignalCustomFields = n.GetObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.SignalSchemaSignalDataExternalSignalCustomFieldsProperty>(global::Soenneker.Lemlist.OpenApiClient.Models.SignalSchemaSignalDataExternalSignalCustomFieldsProperty.CreateFromDiscriminatorValue); } },
+                { "forecastCompanyCity", n => { ForecastCompanyCity = n.GetStringValue(); } },
+                { "forecastCompanyCountry", n => { ForecastCompanyCountry = n.GetStringValue(); } },
+                { "forecastCompanyIndustry", n => { ForecastCompanyIndustry = n.GetStringValue(); } },
+                { "forecastCompanySize", n => { ForecastCompanySize = n.GetStringValue(); } },
                 { "fundingAmountNative", n => { FundingAmountNative = n.GetDoubleValue(); } },
                 { "fundingAmountUsd", n => { FundingAmountUsd = n.GetDoubleValue(); } },
                 { "fundingCurrency", n => { FundingCurrency = n.GetStringValue(); } },
@@ -1703,6 +1755,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.SignalSchemaSignalDataExpansionStage>("expansionStage", ExpansionStage);
             writer.WriteStringValue("expansionTargetMarket", ExpansionTargetMarket);
             writer.WriteObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.SignalSchemaSignalDataExternalSignalCustomFieldsProperty>("externalSignalCustomFields", ExternalSignalCustomFields);
+            writer.WriteStringValue("forecastCompanyCity", ForecastCompanyCity);
+            writer.WriteStringValue("forecastCompanyCountry", ForecastCompanyCountry);
+            writer.WriteStringValue("forecastCompanyIndustry", ForecastCompanyIndustry);
+            writer.WriteStringValue("forecastCompanySize", ForecastCompanySize);
             writer.WriteDoubleValue("fundingAmountNative", FundingAmountNative);
             writer.WriteDoubleValue("fundingAmountUsd", FundingAmountUsd);
             writer.WriteStringValue("fundingCurrency", FundingCurrency);

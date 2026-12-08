@@ -39404,6 +39404,22 @@
             "description": "[marketExpansion] Date of the last stage change",
             "format": "date-time"
           },
+          "forecastCompanySize": {
+            "type": "string",
+            "description": "[forecastedIpo/forecastedAcquisition/forecastedFunding] Employee range of the company. Absent when unknown"
+          },
+          "forecastCompanyIndustry": {
+            "type": "string",
+            "description": "[forecastedIpo/forecastedAcquisition/forecastedFunding] Industry of the company. Absent when unknown"
+          },
+          "forecastCompanyCity": {
+            "type": "string",
+            "description": "[forecastedIpo/forecastedAcquisition/forecastedFunding] City of the company\u0027s headquarters. Absent when unknown"
+          },
+          "forecastCompanyCountry": {
+            "type": "string",
+            "description": "[forecastedIpo/forecastedAcquisition/forecastedFunding] Country code of the company\u0027s headquarters. Absent when unknown"
+          },
           "externalSignalCustomFields": {
             "$ref": "#/components/schemas/SignalSchemaSignalDataExternalSignalCustomFieldsProperty"
           },
@@ -56633,7 +56649,10 @@
           "linkedinProfileViews",
           "companyRunningAds",
           "marketExpansion",
-          "personBuyingIntent"
+          "personBuyingIntent",
+          "forecastedIpo",
+          "forecastedAcquisition",
+          "forecastedFunding"
         ],
         "type": "string",
         "description": "Signal type",
@@ -56772,6 +56791,18 @@
             {
               "value": "personBuyingIntent",
               "name": "PersonBuyingIntent"
+            },
+            {
+              "value": "forecastedIpo",
+              "name": "ForecastedIpo"
+            },
+            {
+              "value": "forecastedAcquisition",
+              "name": "ForecastedAcquisition"
+            },
+            {
+              "value": "forecastedFunding",
+              "name": "ForecastedFunding"
             }
           ]
         }
@@ -56842,7 +56873,10 @@
           "linkedinProfileViews",
           "companyRunningAds",
           "marketExpansion",
-          "personBuyingIntent"
+          "personBuyingIntent",
+          "forecastedIpo",
+          "forecastedAcquisition",
+          "forecastedFunding"
         ],
         "type": "string",
         "description": "Signal type monitored by this Signal Agent",
@@ -56981,6 +57015,18 @@
             {
               "value": "personBuyingIntent",
               "name": "PersonBuyingIntent"
+            },
+            {
+              "value": "forecastedIpo",
+              "name": "ForecastedIpo"
+            },
+            {
+              "value": "forecastedAcquisition",
+              "name": "ForecastedAcquisition"
+            },
+            {
+              "value": "forecastedFunding",
+              "name": "ForecastedFunding"
             }
           ]
         }
@@ -57459,7 +57505,10 @@
           "linkedinProfileViews",
           "companyRunningAds",
           "marketExpansion",
-          "personBuyingIntent"
+          "personBuyingIntent",
+          "forecastedIpo",
+          "forecastedAcquisition",
+          "forecastedFunding"
         ],
         "type": "string",
         "description": "Signal type",
@@ -57598,6 +57647,18 @@
             {
               "value": "personBuyingIntent",
               "name": "PersonBuyingIntent"
+            },
+            {
+              "value": "forecastedIpo",
+              "name": "ForecastedIpo"
+            },
+            {
+              "value": "forecastedAcquisition",
+              "name": "ForecastedAcquisition"
+            },
+            {
+              "value": "forecastedFunding",
+              "name": "ForecastedFunding"
             }
           ]
         }
@@ -57753,7 +57814,10 @@
           "linkedinProfileViews",
           "companyRunningAds",
           "marketExpansion",
-          "personBuyingIntent"
+          "personBuyingIntent",
+          "forecastedIpo",
+          "forecastedAcquisition",
+          "forecastedFunding"
         ],
         "type": "string",
         "description": "Signal type identifier",
@@ -57888,6 +57952,18 @@
             {
               "value": "personBuyingIntent",
               "name": "PersonBuyingIntent"
+            },
+            {
+              "value": "forecastedIpo",
+              "name": "ForecastedIpo"
+            },
+            {
+              "value": "forecastedAcquisition",
+              "name": "ForecastedAcquisition"
+            },
+            {
+              "value": "forecastedFunding",
+              "name": "ForecastedFunding"
             }
           ]
         }
@@ -63129,7 +63205,10 @@
           "linkedinProfileViews",
           "companyRunningAds",
           "marketExpansion",
-          "personBuyingIntent"
+          "personBuyingIntent",
+          "forecastedIpo",
+          "forecastedAcquisition",
+          "forecastedFunding"
         ],
         "type": "string",
         "description": "Signal type to monitor",
@@ -63264,6 +63343,18 @@
             {
               "value": "personBuyingIntent",
               "name": "PersonBuyingIntent"
+            },
+            {
+              "value": "forecastedIpo",
+              "name": "ForecastedIpo"
+            },
+            {
+              "value": "forecastedAcquisition",
+              "name": "ForecastedAcquisition"
+            },
+            {
+              "value": "forecastedFunding",
+              "name": "ForecastedFunding"
             }
           ]
         }
@@ -67474,7 +67565,10 @@
           "linkedinProfileViews",
           "companyRunningAds",
           "marketExpansion",
-          "personBuyingIntent"
+          "personBuyingIntent",
+          "forecastedIpo",
+          "forecastedAcquisition",
+          "forecastedFunding"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -67608,6 +67702,18 @@
             {
               "value": "personBuyingIntent",
               "name": "PersonBuyingIntent"
+            },
+            {
+              "value": "forecastedIpo",
+              "name": "ForecastedIpo"
+            },
+            {
+              "value": "forecastedAcquisition",
+              "name": "ForecastedAcquisition"
+            },
+            {
+              "value": "forecastedFunding",
+              "name": "ForecastedFunding"
             }
           ]
         }

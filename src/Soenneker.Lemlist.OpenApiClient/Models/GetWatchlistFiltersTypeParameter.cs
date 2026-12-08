@@ -136,5 +136,17 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         #pragma warning disable CS1591
         PersonBuyingIntent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "forecastedIpo")]
+        #pragma warning disable CS1591
+        ForecastedIpo,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "forecastedAcquisition")]
+        #pragma warning disable CS1591
+        ForecastedAcquisition,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "forecastedFunding")]
+        #pragma warning disable CS1591
+        ForecastedFunding,
+        #pragma warning restore CS1591
     }
 }
