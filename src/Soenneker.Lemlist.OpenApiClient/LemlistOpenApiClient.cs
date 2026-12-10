@@ -39,6 +39,9 @@ using Soenneker.Lemlist.OpenApiClient.V2;
 using Soenneker.Lemlist.OpenApiClient.Views;
 using Soenneker.Lemlist.OpenApiClient.Warmup;
 using Soenneker.Lemlist.OpenApiClient.Watchlist;
+using Soenneker.Lemlist.OpenApiClient.WorkflowBlocks;
+using Soenneker.Lemlist.OpenApiClient.WorkflowRuns;
+using Soenneker.Lemlist.OpenApiClient.Workflows;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -215,6 +218,21 @@ namespace Soenneker.Lemlist.OpenApiClient
         public global::Soenneker.Lemlist.OpenApiClient.Watchlist.WatchlistRequestBuilder Watchlist
         {
             get => new global::Soenneker.Lemlist.OpenApiClient.Watchlist.WatchlistRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The workflowBlocks property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.WorkflowBlocks.WorkflowBlocksRequestBuilder WorkflowBlocks
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.WorkflowBlocks.WorkflowBlocksRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The workflowRuns property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.WorkflowRuns.WorkflowRunsRequestBuilder WorkflowRuns
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.WorkflowRuns.WorkflowRunsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The workflows property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.Workflows.WorkflowsRequestBuilder Workflows
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.Workflows.WorkflowsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Lemlist.OpenApiClient.LemlistOpenApiClient"/> and sets the default values.

@@ -20598,6 +20598,7 @@
                     "endedAt": "2026-10-21T09:31:30.000Z",
                     "duration": 90,
                     "callStatus": "demo-booked",
+                    "callAnswer": null,
                     "note": "Asked for a demo next week.",
                     "phoneProvider": "api",
                     "provider": "trellus",
@@ -20879,6 +20880,7 @@
                     "endedAt": "2026-10-21T09:30:45.000Z",
                     "duration": 45,
                     "callStatus": "left-voicemail",
+                    "callAnswer": null,
                     "note": "Left a voicemail, call back Thursday.",
                     "phoneProvider": "api",
                     "provider": "trellus",
@@ -21041,6 +21043,7 @@
                     "endedAt": "2026-10-21T09:30:45.000Z",
                     "duration": 45,
                     "callStatus": "left-voicemail",
+                    "callAnswer": null,
                     "note": "Left a voicemail, call back Thursday.",
                     "phoneProvider": "api",
                     "provider": "trellus",
@@ -31244,6 +31247,1243 @@
           "example": "evw_A1B2C3ExAmPlE9xYz"
         }
       ]
+    },
+    "/workflows": {
+      "post": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Create a workflow",
+        "description": "Creates a draft workflow and applies the operations to it, all or none: nothing is created if one fails. Requires the Workflows beta.",
+        "operationId": "PostWorkflows",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostWorkflowsRequest"
+              },
+              "example": {
+                "operations": [
+                  {
+                    "op": "setTrigger",
+                    "type": "leadReplied"
+                  },
+                  {
+                    "op": "addStep",
+                    "type": "classifyReply"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflows201Response"
+                },
+                "example": {
+                  "data": {
+                    "workflow": {
+                      "_id": "wfl_Example000000001",
+                      "name": "Tag replies",
+                      "status": "draft",
+                      "trigger": {
+                        "type": "leadReplied",
+                        "config": {}
+                      },
+                      "steps": [
+                        {
+                          "id": "wfs_Example000000001",
+                          "type": "classifyReply",
+                          "config": {}
+                        }
+                      ]
+                    },
+                    "issues": [
+                      {
+                        "code": "stepIncomplete",
+                        "stepId": "wfs_Example000000001",
+                        "message": "Fill the step\u0027s required settings."
+                      }
+                    ],
+                    "addedStepIds": [
+                      "wfs_Example000000001"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, or an operation that cannot apply (nothing saved)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflows400Response"
+                },
+                "example": {
+                  "error": "Operation 2 cannot apply, nothing was saved: no step wfs_x in the draft"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflows401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflows403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "200": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflows201Response"
+                },
+                "example": {
+                  "data": {
+                    "workflow": {
+                      "_id": "wfl_Example000000001",
+                      "name": "Tag replies",
+                      "status": "draft",
+                      "trigger": {
+                        "type": "leadReplied",
+                        "config": {}
+                      },
+                      "steps": [
+                        {
+                          "id": "wfs_Example000000001",
+                          "type": "classifyReply",
+                          "config": {}
+                        }
+                      ]
+                    },
+                    "issues": [
+                      {
+                        "code": "stepIncomplete",
+                        "stepId": "wfs_Example000000001",
+                        "message": "Fill the step\u0027s required settings."
+                      }
+                    ],
+                    "addedStepIds": [
+                      "wfs_Example000000001"
+                    ]
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "List workflows",
+        "description": "The team\u0027s workflows, newest first. Requires the Workflows beta.",
+        "operationId": "GetWorkflows",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflows200Response"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "_id": "wfl_Example000000001",
+                      "name": "Tag replies",
+                      "status": "live"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflows401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflows403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflows/{workflowId}": {
+      "patch": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Edit a workflow",
+        "description": "Applies the operations to the workflow\u0027s draft, all or none, and renames it if \u0060name\u0060 is given. The live version keeps running until the next publish. Pass the \u0060updatedAt\u0060 you read: an edit made on a draft changed since is refused.",
+        "operationId": "PatchWorkflowsByWorkflowId",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "in": "path",
+            "description": "The workflow id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "wfl_Example000000001"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchWorkflowsByWorkflowIdRequest"
+              },
+              "example": {
+                "updatedAt": "2026-12-08T10:00:00.000Z",
+                "operations": [
+                  {
+                    "op": "setTrigger",
+                    "type": "leadReplied"
+                  },
+                  {
+                    "op": "addStep",
+                    "type": "classifyReply"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200Response"
+                },
+                "example": {
+                  "data": {
+                    "workflow": {
+                      "_id": "wfl_Example000000001",
+                      "name": "Tag replies",
+                      "status": "draft",
+                      "trigger": {
+                        "type": "leadReplied",
+                        "config": {}
+                      },
+                      "steps": [
+                        {
+                          "id": "wfs_Example000000001",
+                          "type": "classifyReply",
+                          "config": {}
+                        }
+                      ]
+                    },
+                    "issues": [
+                      {
+                        "code": "stepIncomplete",
+                        "stepId": "wfs_Example000000001",
+                        "message": "Fill the step\u0027s required settings."
+                      }
+                    ],
+                    "addedStepIds": [
+                      "wfs_Example000000001"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, or an operation that cannot apply (nothing saved)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId400Response"
+                },
+                "example": {
+                  "error": "Operation 2 cannot apply, nothing was saved: no step wfs_x in the draft"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "404": {
+            "description": "Workflow not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId404Response"
+                },
+                "example": {
+                  "error": "Workflow not found"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "409": {
+            "description": "The draft changed since it was read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId409Response"
+                },
+                "example": {
+                  "error": "Draft outdated"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Get a workflow",
+        "description": "A workflow (its draft trigger and steps tree, status and live version) and the issues its draft has before it can be published, each on its block (\u0060stepId\u0060 absent: the trigger).",
+        "operationId": "GetWorkflowsByWorkflowId",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "in": "path",
+            "description": "The workflow id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "wfl_Example000000001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200Response"
+                },
+                "example": {
+                  "data": {
+                    "workflow": {
+                      "_id": "wfl_Example000000001",
+                      "name": "Tag replies",
+                      "status": "draft",
+                      "trigger": {
+                        "type": "leadReplied",
+                        "config": {
+                          "channel": [
+                            "email"
+                          ]
+                        }
+                      },
+                      "steps": []
+                    },
+                    "issues": [
+                      {
+                        "code": "noSteps",
+                        "message": "Add at least one step."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowId401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowId403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "404": {
+            "description": "Workflow not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowId404Response"
+                },
+                "example": {
+                  "error": "Workflow not found"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflows/{workflowId}/variables": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "List the variables of a workflow step",
+        "description": "The \u0060{{\u2026}}\u0060 variables a step can read in its settings: the trigger\u0027s records and values, then the outputs of the steps before it on its path.",
+        "operationId": "GetWorkflowsByWorkflowIdVariables",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "in": "path",
+            "description": "The workflow id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "wfl_Example000000001"
+          },
+          {
+            "name": "stepId",
+            "in": "query",
+            "description": "The step being set; absent, a step added at the end of the workflow\u0027s main path",
+            "schema": {
+              "type": "string"
+            },
+            "example": "wfs_Example000000001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables200Response"
+                },
+                "example": {
+                  "data": {
+                    "variables": [
+                      {
+                        "variable": "{{trigger.message.lead.email}}",
+                        "label": "Message \u203A Lead \u203A Email"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "404": {
+            "description": "Workflow or step not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables404Response"
+                },
+                "example": {
+                  "error": "Step not found"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflow-blocks": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "List workflow triggers and steps",
+        "description": "The triggers and steps the team can use in a workflow. With \u0060triggerType\u0060, each step says whether it can follow that trigger.",
+        "operationId": "GetWorkflowBlocks",
+        "parameters": [
+          {
+            "name": "triggerType",
+            "in": "query",
+            "description": "A trigger type, to check each step against",
+            "schema": {
+              "type": "string"
+            },
+            "example": "leadReplied"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowBlocks200Response"
+                },
+                "example": {
+                  "data": {
+                    "triggers": [
+                      {
+                        "type": "leadReplied",
+                        "kind": "trigger",
+                        "category": "campaign",
+                        "label": "New lead replied",
+                        "description": "Starts a run each time a lead replies to a campaign."
+                      }
+                    ],
+                    "steps": [
+                      {
+                        "type": "classifyReply",
+                        "kind": "step",
+                        "category": "inbox",
+                        "label": "Classify message",
+                        "description": "Tags the reply with the inbox tags that fit, by AI.",
+                        "consumesCredits": true,
+                        "usable": true
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown trigger type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowBlocks400Response"
+                },
+                "example": {
+                  "error": "Bad request"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowBlocks401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowBlocks403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflow-blocks/{type}": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Describe a workflow trigger or step",
+        "description": "A trigger\u0027s or a step\u0027s config JSON Schema and the variables it hands on. A step\u0027s variables read \u0060{{\u003CstepId\u003E.\u2026}}\u0060: replace \u0060\u003CstepId\u003E\u0060 with the step\u0027s id.",
+        "operationId": "GetWorkflowBlocksByType",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "description": "A trigger or a step type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "ifCondition"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowBlocksByType200Response"
+                },
+                "example": {
+                  "data": {
+                    "type": "ifCondition",
+                    "kind": "step",
+                    "category": "conditions",
+                    "label": "If",
+                    "description": "Splits the run in two branches, yes and no.",
+                    "configSchema": {
+                      "type": "object"
+                    },
+                    "outputs": [
+                      {
+                        "variable": "{{\u003CstepId\u003E.path}}",
+                        "label": "If \u203A Branch"
+                      }
+                    ],
+                    "branches": [
+                      "yes",
+                      "no"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown trigger or step type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowBlocksByType400Response"
+                },
+                "example": {
+                  "error": "Bad request"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowBlocksByType401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowBlocksByType403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflows/{workflowId}/publish": {
+      "post": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Publish a workflow",
+        "description": "The workflow\u0027s draft becomes its live version. \u0060updatedAt\u0060 is the draft\u0027s date as last read: a draft saved since is refused.",
+        "operationId": "PostWorkflowsByWorkflowIdPublish",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "in": "path",
+            "description": "The workflow id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "wfl_Example000000001"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublishRequest"
+              },
+              "example": {
+                "updatedAt": "2026-12-08T10:00:00.000Z"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish200Response"
+                },
+                "example": {
+                  "data": {
+                    "status": "live",
+                    "publishedVersion": {
+                      "_id": "wfv_Example000000001"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The draft cannot be published: the error names why",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish400Response"
+                },
+                "example": {
+                  "error": "Bad request"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "404": {
+            "description": "Workflow not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish404Response"
+                },
+                "example": {
+                  "error": "Workflow not found"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "409": {
+            "description": "The draft changed since it was read, or another publish is running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish409Response"
+                },
+                "example": {
+                  "error": "Draft outdated"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflows/{workflowId}/pause": {
+      "post": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Pause a workflow",
+        "description": "No new run starts; runs in progress stop once their current step ends. Test runs go on.",
+        "operationId": "PostWorkflowsByWorkflowIdPause",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "in": "path",
+            "description": "The workflow id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "wfl_Example000000001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause200Response"
+                },
+                "example": {
+                  "data": {
+                    "statuses": {
+                      "wfl_Example000000001": "paused"
+                    },
+                    "failed": []
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflows/{workflowId}/resume": {
+      "post": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Resume a workflow",
+        "description": "A paused workflow runs again, with the live version it had. Draft changes are not published.",
+        "operationId": "PostWorkflowsByWorkflowIdResume",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "in": "path",
+            "description": "The workflow id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "wfl_Example000000001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume200Response"
+                },
+                "example": {
+                  "data": {
+                    "statuses": {
+                      "wfl_Example000000001": "live"
+                    },
+                    "failed": []
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflows/{workflowId}/test": {
+      "post": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Test a workflow",
+        "description": "Runs the workflow\u0027s draft once, as its trigger would on the record given, without publishing it. Its steps act for real.",
+        "operationId": "PostWorkflowsByWorkflowIdTest",
+        "parameters": [
+          {
+            "name": "workflowId",
+            "in": "path",
+            "description": "The workflow id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "wfl_Example000000001"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTestRequest"
+              },
+              "example": {
+                "contactId": "ctc_Example000000001"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest200Response"
+                },
+                "example": {
+                  "data": {
+                    "runId": "wfr_Example000000001"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Nothing to test, or a malformed id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest400Response"
+                },
+                "example": {
+                  "error": "Bad request"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "404": {
+            "description": "Workflow not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest404Response"
+                },
+                "example": {
+                  "error": "Workflow not found"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "409": {
+            "description": "A test of the workflow is already running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest409Response"
+                },
+                "example": {
+                  "error": "Test in progress"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workflow-runs/{runId}": {
+      "get": {
+        "tags": [
+          "Workflows"
+        ],
+        "summary": "Get a workflow run",
+        "description": "A run, the version it ran and each step\u0027s activity, oldest first.",
+        "operationId": "GetWorkflowRunsByRunId",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "description": "The run id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "wfr_Example000000001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowRunsByRunId200Response"
+                },
+                "example": {
+                  "data": {
+                    "run": {
+                      "_id": "wfr_Example000000001",
+                      "status": "done"
+                    },
+                    "version": {
+                      "trigger": {},
+                      "steps": []
+                    },
+                    "activities": [],
+                    "records": {}
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowRunsByRunId401Response"
+                },
+                "example": {
+                  "error": "Unauthorized"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "403": {
+            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowRunsByRunId403Response"
+                },
+                "example": {
+                  "error": "Beta not enabled"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "404": {
+            "description": "Run not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWorkflowRunsByRunId404Response"
+                },
+                "example": {
+                  "error": "Run not found"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -33070,6 +34310,9 @@
             "description": "The key of the call status set on the call.",
             "nullable": true,
             "example": "connected-positive"
+          },
+          "callAnswer": {
+            "$ref": "#/components/schemas/CallCallAnswer"
           },
           "note": {
             "type": "string",
@@ -48852,6 +50095,485 @@
           }
         }
       },
+      "PostWorkflowsRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The workflow\u0027s new name"
+          },
+          "operations": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostWorkflowsRequestOperationsItem"
+            },
+            "description": "Applied in order, all or none"
+          }
+        }
+      },
+      "PostWorkflows201Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PostWorkflows201ResponseData"
+          }
+        }
+      },
+      "PostWorkflows400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflows401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflows403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflows200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetWorkflows200ResponseDataItem"
+            }
+          }
+        }
+      },
+      "GetWorkflows401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflows403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchWorkflowsByWorkflowIdRequest": {
+        "required": [
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "updatedAt": {
+            "type": "string",
+            "description": "The draft\u0027s \u0060workflow.updatedAt\u0060, as the last read or edit returned it. A draft changed since is refused with a 409: read it again, then redo the edit.",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string",
+            "description": "The workflow\u0027s new name"
+          },
+          "operations": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchWorkflowsByWorkflowIdRequestOperationsItem"
+            },
+            "description": "Applied in order, all or none"
+          }
+        }
+      },
+      "PatchWorkflowsByWorkflowId200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200ResponseData"
+          }
+        }
+      },
+      "PatchWorkflowsByWorkflowId400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchWorkflowsByWorkflowId401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchWorkflowsByWorkflowId403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchWorkflowsByWorkflowId404Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchWorkflowsByWorkflowId409Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowId200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseData"
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowId401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowId403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowId404Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowIdVariables200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables200ResponseData"
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowIdVariables401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowIdVariables403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowIdVariables404Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowBlocks200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GetWorkflowBlocks200ResponseData"
+          }
+        }
+      },
+      "GetWorkflowBlocks400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowBlocks401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowBlocks403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowBlocksByType200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GetWorkflowBlocksByType200ResponseData"
+          }
+        }
+      },
+      "GetWorkflowBlocksByType400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowBlocksByType401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowBlocksByType403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPublishRequest": {
+        "required": [
+          "updatedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPublish200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish200ResponseData"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPublish400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPublish401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPublish403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPublish404Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPublish409Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPause200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause200ResponseData"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPause401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPause403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdResume200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume200ResponseData"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdResume401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdResume403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdTestRequest": {
+        "type": "object",
+        "properties": {
+          "contactId": {
+            "type": "string"
+          },
+          "companyId": {
+            "type": "string"
+          },
+          "leadId": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdTest200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest200ResponseData"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdTest400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdTest401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdTest403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdTest404Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdTest409Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowRunsByRunId200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GetWorkflowRunsByRunId200ResponseData"
+          }
+        }
+      },
+      "GetWorkflowRunsByRunId401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowRunsByRunId403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowRunsByRunId404Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
       "PatchSelfRecoveryConfig200Response": {
         "type": "object",
         "properties": {
@@ -52906,6 +54628,321 @@
           }
         }
       },
+      "PostWorkflowsRequestOperationsItem": {
+        "required": [
+          "op"
+        ],
+        "type": "object",
+        "properties": {
+          "op": {
+            "$ref": "#/components/schemas/PostWorkflowsRequestOperationsItemOp"
+          },
+          "type": {
+            "type": "string",
+            "description": "setTrigger, addStep: the trigger or step type"
+          },
+          "stepId": {
+            "type": "string",
+            "description": "updateStep, removeStep: the step\u0027s id"
+          },
+          "name": {
+            "type": "string",
+            "description": "addStep, updateStep: the step\u0027s name"
+          },
+          "config": {
+            "$ref": "#/components/schemas/PostWorkflowsRequestOperationsItemConfig"
+          },
+          "afterStepId": {
+            "type": "string",
+            "description": "addStep: the step the new one follows"
+          },
+          "branch": {
+            "$ref": "#/components/schemas/PostWorkflowsRequestOperationsItemBranch"
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "updateStep: skip the step in runs"
+          }
+        }
+      },
+      "PostWorkflows201ResponseData": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "$ref": "#/components/schemas/PostWorkflows201ResponseDataWorkflow"
+          },
+          "estimatedCreditsPerRun": {
+            "type": "integer",
+            "description": "Credits one run of the draft costs at most: its costliest path through the If and Switch branches. Free agent runs and empty answers cost less."
+          },
+          "unpublishedChanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostWorkflows201ResponseDataUnpublishedChangesItem"
+            },
+            "description": "What publishing would change, the trigger first and removed steps last; empty when the live version is the draft."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostWorkflows201ResponseDataIssuesItem"
+            }
+          },
+          "addedStepIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "GetWorkflows200ResponseDataItem": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/GetWorkflows200ResponseDataItemStatus"
+          }
+        }
+      },
+      "PatchWorkflowsByWorkflowIdRequestOperationsItem": {
+        "required": [
+          "op"
+        ],
+        "type": "object",
+        "properties": {
+          "op": {
+            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowIdRequestOperationsItemOp"
+          },
+          "type": {
+            "type": "string",
+            "description": "setTrigger, addStep: the trigger or step type"
+          },
+          "stepId": {
+            "type": "string",
+            "description": "updateStep, removeStep: the step\u0027s id"
+          },
+          "name": {
+            "type": "string",
+            "description": "addStep, updateStep: the step\u0027s name"
+          },
+          "config": {
+            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowIdRequestOperationsItemConfig"
+          },
+          "afterStepId": {
+            "type": "string",
+            "description": "addStep: the step the new one follows"
+          },
+          "branch": {
+            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowIdRequestOperationsItemBranch"
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "updateStep: skip the step in runs"
+          }
+        }
+      },
+      "PatchWorkflowsByWorkflowId200ResponseData": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200ResponseDataWorkflow"
+          },
+          "estimatedCreditsPerRun": {
+            "type": "integer",
+            "description": "Credits one run of the draft costs at most: its costliest path through the If and Switch branches. Free agent runs and empty answers cost less."
+          },
+          "unpublishedChanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItem"
+            },
+            "description": "What publishing would change, the trigger first and removed steps last; empty when the live version is the draft."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200ResponseDataIssuesItem"
+            }
+          },
+          "addedStepIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowId200ResponseData": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseDataWorkflow"
+          },
+          "estimatedCreditsPerRun": {
+            "type": "integer",
+            "description": "Credits one run of the draft costs at most: its costliest path through the If and Switch branches. Free agent runs and empty answers cost less."
+          },
+          "unpublishedChanges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItem"
+            },
+            "description": "What publishing would change, the trigger first and removed steps last; empty when the live version is the draft."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseDataIssuesItem"
+            }
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowIdVariables200ResponseData": {
+        "type": "object",
+        "properties": {
+          "variables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables200ResponseDataVariablesItem"
+            }
+          }
+        }
+      },
+      "GetWorkflowBlocks200ResponseData": {
+        "type": "object",
+        "properties": {
+          "triggers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetWorkflowBlocks200ResponseDataTriggersItem"
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetWorkflowBlocks200ResponseDataStepsItem"
+            }
+          }
+        }
+      },
+      "GetWorkflowBlocksByType200ResponseData": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/GetWorkflowBlocksByType200ResponseDataKind"
+          },
+          "category": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "consumesCredits": {
+            "type": "boolean"
+          },
+          "creditsPerRun": {
+            "type": "integer",
+            "description": "Credits one run of a paid step costs at most with its default settings; an agent\u0027s depend on its model and paid tools. Absent when free."
+          },
+          "configSchema": {
+            "$ref": "#/components/schemas/GetWorkflowBlocksByType200ResponseDataConfigSchema"
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetWorkflowBlocksByType200ResponseDataOutputsItem"
+            }
+          },
+          "requiredTriggerObject": {
+            "type": "string"
+          },
+          "branches": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPublish200ResponseData": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "publishedVersion": {
+            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish200ResponseDataPublishedVersion"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPause200ResponseData": {
+        "type": "object",
+        "properties": {
+          "statuses": {
+            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause200ResponseDataStatuses"
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause200ResponseDataFailedItem"
+            }
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdResume200ResponseData": {
+        "type": "object",
+        "properties": {
+          "statuses": {
+            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume200ResponseDataStatuses"
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume200ResponseDataFailedItem"
+            }
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdTest200ResponseData": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowRunsByRunId200ResponseData": {
+        "type": "object",
+        "properties": {
+          "run": {
+            "$ref": "#/components/schemas/GetWorkflowRunsByRunId200ResponseDataRun"
+          },
+          "version": {
+            "$ref": "#/components/schemas/GetWorkflowRunsByRunId200ResponseDataVersion"
+          },
+          "activities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetWorkflowRunsByRunId200ResponseDataActivitiesItem"
+            }
+          },
+          "records": {
+            "$ref": "#/components/schemas/GetWorkflowRunsByRunId200ResponseDataRecords"
+          }
+        }
+      },
       "GetTeamSenders200ResponseSchemaItem": {
         "type": "object",
         "properties": {
@@ -54247,6 +56284,244 @@
           }
         }
       },
+      "PostWorkflowsRequestOperationsItemConfig": {
+        "type": "object",
+        "description": "The block\u0027s settings, merged over its defaults (addStep, setTrigger) or its current ones (updateStep); a key set to null is removed"
+      },
+      "PostWorkflowsRequestOperationsItemBranch": {
+        "type": "object",
+        "properties": {
+          "stepId": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "description": "yes, no, a Switch case id or default"
+          }
+        },
+        "description": "addStep: the If or Switch branch the new step starts"
+      },
+      "PostWorkflows201ResponseDataWorkflow": {
+        "type": "object"
+      },
+      "PostWorkflows201ResponseDataUnpublishedChangesItem": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/PostWorkflows201ResponseDataUnpublishedChangesItemKind"
+          },
+          "block": {
+            "type": "string",
+            "description": "\u0060trigger\u0060, or the step id"
+          },
+          "type": {
+            "type": "string",
+            "description": "The trigger or step type"
+          }
+        }
+      },
+      "PostWorkflows201ResponseDataIssuesItem": {
+        "type": "object"
+      },
+      "PatchWorkflowsByWorkflowIdRequestOperationsItemConfig": {
+        "type": "object",
+        "description": "The block\u0027s settings, merged over its defaults (addStep, setTrigger) or its current ones (updateStep); a key set to null is removed"
+      },
+      "PatchWorkflowsByWorkflowIdRequestOperationsItemBranch": {
+        "type": "object",
+        "properties": {
+          "stepId": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "description": "yes, no, a Switch case id or default"
+          }
+        },
+        "description": "addStep: the If or Switch branch the new step starts"
+      },
+      "PatchWorkflowsByWorkflowId200ResponseDataWorkflow": {
+        "type": "object"
+      },
+      "PatchWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItem": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind"
+          },
+          "block": {
+            "type": "string",
+            "description": "\u0060trigger\u0060, or the step id"
+          },
+          "type": {
+            "type": "string",
+            "description": "The trigger or step type"
+          }
+        }
+      },
+      "PatchWorkflowsByWorkflowId200ResponseDataIssuesItem": {
+        "type": "object"
+      },
+      "GetWorkflowsByWorkflowId200ResponseDataWorkflow": {
+        "type": "object"
+      },
+      "GetWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItem": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind"
+          },
+          "block": {
+            "type": "string",
+            "description": "\u0060trigger\u0060, or the step id"
+          },
+          "type": {
+            "type": "string",
+            "description": "The trigger or step type"
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowId200ResponseDataIssuesItem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseDataIssuesItemCode"
+          },
+          "stepId": {
+            "type": "string"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowsByWorkflowIdVariables200ResponseDataVariablesItem": {
+        "type": "object",
+        "properties": {
+          "variable": {
+            "type": "string",
+            "description": "The variable, ready to paste in a text setting"
+          },
+          "label": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string",
+            "description": "Set on a record: the object it is"
+          }
+        }
+      },
+      "GetWorkflowBlocks200ResponseDataTriggersItem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/GetWorkflowBlocks200ResponseDataTriggersItemKind"
+          },
+          "category": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "consumesCredits": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GetWorkflowBlocks200ResponseDataStepsItem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/GetWorkflowBlocks200ResponseDataStepsItemKind"
+          },
+          "category": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "consumesCredits": {
+            "type": "boolean"
+          },
+          "usable": {
+            "type": "boolean"
+          },
+          "unusableReason": {
+            "type": "string"
+          }
+        }
+      },
+      "GetWorkflowBlocksByType200ResponseDataConfigSchema": {
+        "type": "object",
+        "nullable": true
+      },
+      "GetWorkflowBlocksByType200ResponseDataOutputsItem": {
+        "type": "object",
+        "properties": {
+          "variable": {
+            "type": "string",
+            "description": "The variable, ready to paste in a text setting"
+          },
+          "label": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string",
+            "description": "Set on a record: the object it is"
+          }
+        }
+      },
+      "PostWorkflowsByWorkflowIdPublish200ResponseDataPublishedVersion": {
+        "type": "object"
+      },
+      "PostWorkflowsByWorkflowIdPause200ResponseDataStatuses": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause200ResponseDataStatusesAdditionalProperties"
+        }
+      },
+      "PostWorkflowsByWorkflowIdPause200ResponseDataFailedItem": {
+        "type": "object"
+      },
+      "PostWorkflowsByWorkflowIdResume200ResponseDataStatuses": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume200ResponseDataStatusesAdditionalProperties"
+        }
+      },
+      "PostWorkflowsByWorkflowIdResume200ResponseDataFailedItem": {
+        "type": "object"
+      },
+      "GetWorkflowRunsByRunId200ResponseDataRun": {
+        "type": "object"
+      },
+      "GetWorkflowRunsByRunId200ResponseDataVersion": {
+        "type": "object"
+      },
+      "GetWorkflowRunsByRunId200ResponseDataActivitiesItem": {
+        "type": "object"
+      },
+      "GetWorkflowRunsByRunId200ResponseDataRecords": {
+        "type": "object"
+      },
       "PostV2EnrichmentsBulkRequestRequestBodyItemInput": {
         "type": "object",
         "properties": {
@@ -54898,6 +57173,60 @@
             {
               "value": "outbound",
               "name": "Outbound"
+            }
+          ]
+        }
+      },
+      "CallCallAnswer": {
+        "enum": [
+          "answered",
+          "missed",
+          "voice-mail",
+          "voicemail-left",
+          "screened",
+          "busy",
+          "failed",
+          "cancelled"
+        ],
+        "type": "string",
+        "description": "The outcome the lemlist dialer recorded: \u0060answered\u0060, \u0060missed\u0060 (nobody picked up), \u0060voice-mail\u0060 (a voicemail picked up), \u0060voicemail-left\u0060 (a message was left on it), \u0060screened\u0060 (the contact\u0027s call screening picked up), \u0060busy\u0060, \u0060failed\u0060 (the call did not go through) or \u0060cancelled\u0060 (the rep hung up before an answer). \u0060null\u0060 on a call made with Aircall or Ringover, or logged through this API.",
+        "nullable": true,
+        "example": "answered",
+        "x-ms-enum": {
+          "name": "CallCallAnswer",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "answered",
+              "name": "Answered"
+            },
+            {
+              "value": "missed",
+              "name": "Missed"
+            },
+            {
+              "value": "voice-mail",
+              "name": "VoiceMail"
+            },
+            {
+              "value": "voicemail-left",
+              "name": "VoicemailLeft"
+            },
+            {
+              "value": "screened",
+              "name": "Screened"
+            },
+            {
+              "value": "busy",
+              "name": "Busy"
+            },
+            {
+              "value": "failed",
+              "name": "Failed"
+            },
+            {
+              "value": "cancelled",
+              "name": "Cancelled"
             }
           ]
         }
@@ -64880,6 +67209,115 @@
         ],
         "type": "boolean"
       },
+      "PostWorkflowsRequestOperationsItemOp": {
+        "enum": [
+          "setTrigger",
+          "addStep",
+          "updateStep",
+          "removeStep"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostWorkflowsRequestOperationsItemOp",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "setTrigger",
+              "name": "SetTrigger"
+            },
+            {
+              "value": "addStep",
+              "name": "AddStep"
+            },
+            {
+              "value": "updateStep",
+              "name": "UpdateStep"
+            },
+            {
+              "value": "removeStep",
+              "name": "RemoveStep"
+            }
+          ]
+        }
+      },
+      "GetWorkflows200ResponseDataItemStatus": {
+        "enum": [
+          "draft",
+          "live",
+          "paused"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetWorkflows200ResponseDataItemStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "draft",
+              "name": "Draft"
+            },
+            {
+              "value": "live",
+              "name": "Live"
+            },
+            {
+              "value": "paused",
+              "name": "Paused"
+            }
+          ]
+        }
+      },
+      "PatchWorkflowsByWorkflowIdRequestOperationsItemOp": {
+        "enum": [
+          "setTrigger",
+          "addStep",
+          "updateStep",
+          "removeStep"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PatchWorkflowsByWorkflowIdRequestOperationsItemOp",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "setTrigger",
+              "name": "SetTrigger"
+            },
+            {
+              "value": "addStep",
+              "name": "AddStep"
+            },
+            {
+              "value": "updateStep",
+              "name": "UpdateStep"
+            },
+            {
+              "value": "removeStep",
+              "name": "RemoveStep"
+            }
+          ]
+        }
+      },
+      "GetWorkflowBlocksByType200ResponseDataKind": {
+        "enum": [
+          "trigger",
+          "step"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetWorkflowBlocksByType200ResponseDataKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "trigger",
+              "name": "Trigger"
+            },
+            {
+              "value": "step",
+              "name": "Step"
+            }
+          ]
+        }
+      },
       "GetV2CampaignsByCampaignIdStats200ResponseStepsItemTaskType": {
         "enum": [
           "email",
@@ -65343,6 +67781,224 @@
             {
               "value": "companies",
               "name": "Companies"
+            }
+          ]
+        }
+      },
+      "PostWorkflows201ResponseDataUnpublishedChangesItemKind": {
+        "enum": [
+          "added",
+          "edited",
+          "removed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostWorkflows201ResponseDataUnpublishedChangesItemKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "added",
+              "name": "Added"
+            },
+            {
+              "value": "edited",
+              "name": "Edited"
+            },
+            {
+              "value": "removed",
+              "name": "Removed"
+            }
+          ]
+        }
+      },
+      "PatchWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind": {
+        "enum": [
+          "added",
+          "edited",
+          "removed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PatchWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "added",
+              "name": "Added"
+            },
+            {
+              "value": "edited",
+              "name": "Edited"
+            },
+            {
+              "value": "removed",
+              "name": "Removed"
+            }
+          ]
+        }
+      },
+      "GetWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind": {
+        "enum": [
+          "added",
+          "edited",
+          "removed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "added",
+              "name": "Added"
+            },
+            {
+              "value": "edited",
+              "name": "Edited"
+            },
+            {
+              "value": "removed",
+              "name": "Removed"
+            }
+          ]
+        }
+      },
+      "GetWorkflowsByWorkflowId200ResponseDataIssuesItemCode": {
+        "enum": [
+          "noTrigger",
+          "triggerIncomplete",
+          "noSteps",
+          "blockNotReleased",
+          "stepIncomplete",
+          "stepNeedsTriggerObject",
+          "unreadableVariables"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetWorkflowsByWorkflowId200ResponseDataIssuesItemCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "noTrigger",
+              "name": "NoTrigger"
+            },
+            {
+              "value": "triggerIncomplete",
+              "name": "TriggerIncomplete"
+            },
+            {
+              "value": "noSteps",
+              "name": "NoSteps"
+            },
+            {
+              "value": "blockNotReleased",
+              "name": "BlockNotReleased"
+            },
+            {
+              "value": "stepIncomplete",
+              "name": "StepIncomplete"
+            },
+            {
+              "value": "stepNeedsTriggerObject",
+              "name": "StepNeedsTriggerObject"
+            },
+            {
+              "value": "unreadableVariables",
+              "name": "UnreadableVariables"
+            }
+          ]
+        }
+      },
+      "GetWorkflowBlocks200ResponseDataTriggersItemKind": {
+        "enum": [
+          "trigger",
+          "step"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetWorkflowBlocks200ResponseDataTriggersItemKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "trigger",
+              "name": "Trigger"
+            },
+            {
+              "value": "step",
+              "name": "Step"
+            }
+          ]
+        }
+      },
+      "GetWorkflowBlocks200ResponseDataStepsItemKind": {
+        "enum": [
+          "trigger",
+          "step"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetWorkflowBlocks200ResponseDataStepsItemKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "trigger",
+              "name": "Trigger"
+            },
+            {
+              "value": "step",
+              "name": "Step"
+            }
+          ]
+        }
+      },
+      "PostWorkflowsByWorkflowIdPause200ResponseDataStatusesAdditionalProperties": {
+        "enum": [
+          "draft",
+          "live",
+          "paused"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostWorkflowsByWorkflowIdPause200ResponseDataStatusesAdditionalProperties",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "draft",
+              "name": "Draft"
+            },
+            {
+              "value": "live",
+              "name": "Live"
+            },
+            {
+              "value": "paused",
+              "name": "Paused"
+            }
+          ]
+        }
+      },
+      "PostWorkflowsByWorkflowIdResume200ResponseDataStatusesAdditionalProperties": {
+        "enum": [
+          "draft",
+          "live",
+          "paused"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostWorkflowsByWorkflowIdResume200ResponseDataStatusesAdditionalProperties",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "draft",
+              "name": "Draft"
+            },
+            {
+              "value": "live",
+              "name": "Live"
+            },
+            {
+              "value": "paused",
+              "name": "Paused"
             }
           ]
         }

@@ -18,6 +18,8 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("callAnswer") is null) { _explicitNullValueCallAnswer = default!; _explicitNullProperties?.Remove("callAnswer"); }
+            else if (parseNode.GetChildNode("callAnswer") is { } nullNodeCallAnswer && nullNodeCallAnswer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CallAnswer = null;
             if (parseNode.GetChildNode("callStatus") is null) { _explicitNullValueCallStatus = default!; _explicitNullProperties?.Remove("callStatus"); }
             else if (parseNode.GetChildNode("callStatus") is { } nullNodeCallStatus && nullNodeCallStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CallStatus = null;
             if (parseNode.GetChildNode("campaignId") is null) { _explicitNullValueCampaignId = default!; _explicitNullProperties?.Remove("campaignId"); }
@@ -66,6 +68,9 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The outcome the lemlist dialer recorded: `answered`, `missed` (nobody picked up), `voice-mail` (a voicemail picked up), `voicemail-left` (a message was left on it), `screened` (the contact&apos;s call screening picked up), `busy`, `failed` (the call did not go through) or `cancelled` (the rep hung up before an answer). `null` on a call made with Aircall or Ringover, or logged through this API.</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.Models.CallCallAnswer? CallAnswer { get => _explicitNullValueCallAnswer; set { _explicitNullValueCallAnswer = value; AdditionalData?.Remove("callAnswer"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("callAnswer"); else _explicitNullProperties?.Remove("callAnswer"); } }
+        private global::Soenneker.Lemlist.OpenApiClient.Models.CallCallAnswer? _explicitNullValueCallAnswer = default!;
         /// <summary>The key of the call status set on the call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -260,8 +265,9 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
+                { "callAnswer", n => { var parsed = n.GetEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.CallCallAnswer>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCallAnswer = default; _explicitNullProperties?.Remove("callAnswer"); AdditionalData["callAnswer"] = unknown; } else { CallAnswer = parsed; AdditionalData.Remove("callAnswer"); } } },
                 { "callStatus", n => { CallStatus = n.GetStringValue(); } },
                 { "campaignId", n => { CampaignId = n.GetStringValue(); } },
                 { "contactId", n => { ContactId = n.GetStringValue(); } },
@@ -293,6 +299,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.CallCallAnswer>("callAnswer", CallAnswer);
             writer.WriteStringValue("callStatus", CallStatus);
             writer.WriteStringValue("campaignId", CampaignId);
             writer.WriteStringValue("contactId", ContactId);
