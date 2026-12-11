@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Lemlist.OpenApiClient.Models
 {
     /// <summary>
-    /// Select fields only, on an update: `{ &quot;current value&quot;: &quot;new value&quot; }`. The option keeps its identity, so the contacts or companies holding the current value are rewritten to the new one.
+    /// Select fields only, on an update: `{ &quot;current value&quot;: &quot;new value&quot; }`. The option keeps its identity, so the contacts or companies holding the current value are rewritten to the new one. At most 5,000 per call.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PostFieldsRequestRenameOptions : IAdditionalDataHolder, IParsable

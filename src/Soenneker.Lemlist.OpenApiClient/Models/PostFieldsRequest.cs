@@ -70,7 +70,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>Select fields only, on an update: options to drop. The contacts or companies holding one are cleared. At least one option must remain.</summary>
+        /// <summary>Select fields only, on an update: options to drop. The contacts or companies holding one are cleared. At least one option must remain. At most 5,000 per call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? RemoveOptions { get => _explicitNullValueRemoveOptions; set { _explicitNullValueRemoveOptions = value; AdditionalData?.Remove("removeOptions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("removeOptions"); else _explicitNullProperties?.Remove("removeOptions"); } }
@@ -80,7 +80,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         public List<string> RemoveOptions { get => _explicitNullValueRemoveOptions; set { _explicitNullValueRemoveOptions = value; AdditionalData?.Remove("removeOptions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("removeOptions"); else _explicitNullProperties?.Remove("removeOptions"); } }
         private List<string> _explicitNullValueRemoveOptions = default!;
 #endif
-        /// <summary>Select fields only, on an update: `{ &quot;current value&quot;: &quot;new value&quot; }`. The option keeps its identity, so the contacts or companies holding the current value are rewritten to the new one.</summary>
+        /// <summary>Select fields only, on an update: `{ &quot;current value&quot;: &quot;new value&quot; }`. The option keeps its identity, so the contacts or companies holding the current value are rewritten to the new one. At most 5,000 per call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Lemlist.OpenApiClient.Models.PostFieldsRequestRenameOptions? RenameOptions { get => _explicitNullValueRenameOptions; set { _explicitNullValueRenameOptions = value; AdditionalData?.Remove("renameOptions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("renameOptions"); else _explicitNullProperties?.Remove("renameOptions"); } }
@@ -93,7 +93,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <summary>Field data type. On an existing field, only `text` or `multilineText` may differ from the stored type (a conversion), and a `phone` or `user` field keeps its type.</summary>
         public global::Soenneker.Lemlist.OpenApiClient.Models.PostFieldsRequestType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.Lemlist.OpenApiClient.Models.PostFieldsRequestType? _explicitNullValueType = default!;
-        /// <summary>Select fields only. On creation, the options (at least one). On an update, options to add when missing; the present ones and the others are kept, so the same list replays. Distinct and non-empty; compared as in the app, regardless of case and surrounding spaces (`gold` matches an existing `Gold`), and stored without surrounding spaces.</summary>
+        /// <summary>Select fields only. On creation, the options (at least one). On an update, options to add when missing; the present ones and the others are kept, so the same list replays. Distinct and non-empty; compared as in the app, regardless of case and surrounding spaces (`gold` matches an existing `Gold`), and stored without surrounding spaces. At most 5,000 per call. A select holds at most 5,000 options: a call that would leave it with more answers `400 INVALID_OPTIONS` and changes nothing.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? UpsertOptions { get => _explicitNullValueUpsertOptions; set { _explicitNullValueUpsertOptions = value; AdditionalData?.Remove("upsertOptions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upsertOptions"); else _explicitNullProperties?.Remove("upsertOptions"); } }

@@ -18642,7 +18642,7 @@
             "description": "Method not allowed"
           },
           "504": {
-            "description": "\u0060READ_TOO_SLOW\u0060: a \u0060crmSyncStatus\u0060 read took more than 10 seconds. Without a \u0060listId\u0060, that filter reads every company of the team: pass a \u0060listId\u0060 to narrow it; the same request will time out again.",
+            "description": "\u0060READ_TOO_SLOW\u0060: the search took more than 10 seconds. A \u0060search\u0060 on the name and a \u0060crmSyncStatus\u0060 filter both read every company of the team unless a \u0060listId\u0060 narrows them: pass a \u0060listId\u0060, or a more specific \u0060search\u0060; the same request will time out again.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18652,7 +18652,7 @@
                   "success": false,
                   "error": {
                     "code": "READ_TOO_SLOW",
-                    "message": "The read took too long: pass a listId to narrow crmSyncStatus"
+                    "message": "The read took too long: pass a listId, or narrow search or crmSyncStatus"
                   }
                 }
               }
@@ -25347,12 +25347,12 @@
                     }
                   },
                   "invalid-options": {
-                    "summary": "option operations malformed, or no option left",
+                    "summary": "option operations malformed, over 5,000, or no option left",
                     "value": {
                       "success": false,
                       "error": {
                         "code": "INVALID_OPTIONS",
-                        "message": "Invalid options. Expected non-empty strings of at most 400 characters, without a \u0022\u003C...\u003E\u0022 tag, distinct regardless of case and surrounding spaces; a select keeps at least one option"
+                        "message": "Invalid options. Expected non-empty strings of at most 400 characters, without a \u0022\u003C...\u003E\u0022 tag, distinct regardless of case and surrounding spaces, at most 5000 per operation; a select keeps from 1 to 5000 options"
                       }
                     }
                   },
@@ -48846,21 +48846,23 @@
             "description": "Display name of the field, as shown in lemlist. Cannot contain an HTML tag (\u0060\u003C...\u003E\u0060). Optional: defaults to \u0060name\u0060 on creation, unchanged when omitted on an update."
           },
           "upsertOptions": {
+            "maxItems": 5000,
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Select fields only. On creation, the options (at least one). On an update, options to add when missing; the present ones and the others are kept, so the same list replays. Distinct and non-empty; compared as in the app, regardless of case and surrounding spaces (\u0060gold\u0060 matches an existing \u0060Gold\u0060), and stored without surrounding spaces."
+            "description": "Select fields only. On creation, the options (at least one). On an update, options to add when missing; the present ones and the others are kept, so the same list replays. Distinct and non-empty; compared as in the app, regardless of case and surrounding spaces (\u0060gold\u0060 matches an existing \u0060Gold\u0060), and stored without surrounding spaces. At most 5,000 per call. A select holds at most 5,000 options: a call that would leave it with more answers \u0060400 INVALID_OPTIONS\u0060 and changes nothing."
           },
           "renameOptions": {
             "$ref": "#/components/schemas/PostFieldsRequestRenameOptions"
           },
           "removeOptions": {
+            "maxItems": 5000,
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Select fields only, on an update: options to drop. The contacts or companies holding one are cleared. At least one option must remain."
+            "description": "Select fields only, on an update: options to drop. The contacts or companies holding one are cleared. At least one option must remain. At most 5,000 per call."
           },
           "crmPicklist": {
             "$ref": "#/components/schemas/PostFieldsRequestCrmPicklist"
@@ -54037,11 +54039,12 @@
         }
       },
       "PostFieldsRequestRenameOptions": {
+        "maxProperties": 5000,
         "type": "object",
         "additionalProperties": {
           "type": "string"
         },
-        "description": "Select fields only, on an update: \u0060{ \u0022current value\u0022: \u0022new value\u0022 }\u0060. The option keeps its identity, so the contacts or companies holding the current value are rewritten to the new one."
+        "description": "Select fields only, on an update: \u0060{ \u0022current value\u0022: \u0022new value\u0022 }\u0060. The option keeps its identity, so the contacts or companies holding the current value are rewritten to the new one. At most 5,000 per call."
       },
       "PostFieldsRequestCrmPicklist": {
         "required": [
