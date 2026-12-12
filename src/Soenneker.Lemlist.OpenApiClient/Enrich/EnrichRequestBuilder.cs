@@ -35,7 +35,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Enrich
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EnrichRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/enrich{?companyDomain*,companyName*,email*,findEmail*,findPhone*,firstName*,jobTitle*,lastName*,linkedinEnrichment*,linkedinUrl*,verifyEmail*,webhookUrl*}", pathParameters)
+        public EnrichRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/enrich{?companyDomain*,companyName*,email*,findEmail*,findPhone*,firstName*,jobTitle*,lastName*,linkedinEnrichment*,linkedinUrl*,location*,verifyEmail*,webhookUrl*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Enrich
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public EnrichRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/enrich{?companyDomain*,companyName*,email*,findEmail*,findPhone*,firstName*,jobTitle*,lastName*,linkedinEnrichment*,linkedinUrl*,verifyEmail*,webhookUrl*}", rawUrl)
+        public EnrichRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/enrich{?companyDomain*,companyName*,email*,findEmail*,findPhone*,firstName*,jobTitle*,lastName*,linkedinEnrichment*,linkedinUrl*,location*,verifyEmail*,webhookUrl*}", rawUrl)
         {
         }
         /// <summary>
@@ -191,6 +191,16 @@ namespace Soenneker.Lemlist.OpenApiClient.Enrich
 #else
             [QueryParameter("linkedinUrl")]
             public string LinkedinUrl { get; set; }
+#endif
+            /// <summary>Free-text location of the person, e.g. `Paris, France`. Its country picks the enrichment waterfall of `findEmail` and `findPhone`: a custom waterfall listing that country, or the default one. Not sent to providers.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("location")]
+            public string? Location { get; set; }
+#nullable restore
+#else
+            [QueryParameter("location")]
+            public string Location { get; set; }
 #endif
             /// <summary>Verify the deliverability of `email`. On when set to `true`.</summary>
             [QueryParameter("verifyEmail")]

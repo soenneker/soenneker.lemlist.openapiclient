@@ -40,6 +40,37 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Enrichments.Waterfalls.Item
         {
         }
         /// <summary>
+        /// Deletes a custom waterfall. The contacts of its countries are served by the default waterfall of the type from then on. Enrichments already requested keep the path they were given.Default waterfalls cannot be deleted; use the reset endpoint to hand one back to lemlist.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.DeleteEnrichmentWaterfall200Response"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 500 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.Lemlist.OpenApiClient.Models.DeleteEnrichmentWaterfall200Response?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.Lemlist.OpenApiClient.Models.DeleteEnrichmentWaterfall200Response> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToDeleteRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
+                { "404", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
+                { "500", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.DeleteEnrichmentWaterfall200Response>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.DeleteEnrichmentWaterfall200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Returns one waterfall of your team, default or custom.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse"/></returns>
@@ -69,7 +100,7 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Enrichments.Waterfalls.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the `name` or `providers` of a waterfall. Only the fields present in the body change; `type` and `isDefault` cannot change, and `conditions` is rejected with a `400`.When `providers` is sent it replaces the whole order; providers you leave out are appended, disabled. On a default waterfall this takes over from the lemlist order: `editor` becomes your user id and the list is followed as is; use the reset endpoint to hand it back to lemlist.The full stored waterfall is returned.
+        /// Updates the `name`, `providers` or `conditions` of a waterfall. Only the fields present in the body change; `type` and `isDefault` cannot change.When `providers` is sent it replaces the whole order; providers you leave out are appended, disabled. On a default waterfall this takes over from the lemlist order: `editor` becomes your user id and the list is followed as is; use the reset endpoint to hand it back to lemlist.`conditions` is accepted on custom waterfalls only and replaces the whole country list; a default waterfall answers `400 ENRICHMENT_WATERFALL_DEFAULT_HAS_NO_CONDITION`.The full stored waterfall is returned.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse"/></returns>
         /// <param name="body">At least one property is required.</param>
@@ -78,6 +109,7 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Enrichments.Waterfalls.Item
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 409 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -95,11 +127,31 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Enrichments.Waterfalls.Item
                 { "400", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
+                { "409", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Deletes a custom waterfall. The contacts of its countries are served by the default waterfall of the type from then on. Enrichments already requested keep the path they were given.Default waterfalls cannot be deleted; use the reset endpoint to hand one back to lemlist.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
         }
         /// <summary>
         /// Returns one waterfall of your team, default or custom.
@@ -121,7 +173,7 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Enrichments.Waterfalls.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates the `name` or `providers` of a waterfall. Only the fields present in the body change; `type` and `isDefault` cannot change, and `conditions` is rejected with a `400`.When `providers` is sent it replaces the whole order; providers you leave out are appended, disabled. On a default waterfall this takes over from the lemlist order: `editor` becomes your user id and the list is followed as is; use the reset endpoint to hand it back to lemlist.The full stored waterfall is returned.
+        /// Updates the `name`, `providers` or `conditions` of a waterfall. Only the fields present in the body change; `type` and `isDefault` cannot change.When `providers` is sent it replaces the whole order; providers you leave out are appended, disabled. On a default waterfall this takes over from the lemlist order: `editor` becomes your user id and the list is followed as is; use the reset endpoint to hand it back to lemlist.`conditions` is accepted on custom waterfalls only and replaces the whole country list; a default waterfall answers `400 ENRICHMENT_WATERFALL_DEFAULT_HAS_NO_CONDITION`.The full stored waterfall is returned.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">At least one property is required.</param>

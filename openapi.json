@@ -22,7 +22,7 @@
     },
     {
       "name": "Enrichment Waterfalls",
-      "description": "Control which data providers lemlist calls when enriching a contact, and in which order.\n\nA waterfall is an ordered list of providers for one enrichment `type` (`email` or `phone`). Providers are tried one after the other until one returns a result.\n\nEvery team has exactly one default waterfall per type (`isDefault: true`). While its `editor` is `lemlist` it follows the lemlist behaviour: providers you connected with your own API key are tried first, then internal providers in a random order. Once a team member edits its provider list, `editor` becomes that user's id and the list is followed as is; resetting it hands it back to `lemlist`.\n\nCustom waterfalls (`isDefault: false`) carry `conditions` on the contact being enriched, keyed by contact property; every key present must match. When a contact is enriched, lemlist runs a single waterfall: the custom waterfall of the requested type whose conditions match the contact, or the default waterfall when none does. If several match, the one with the most condition keys wins, then the most recently updated. Only that waterfall runs; when it finds nothing, the enrichment ends without falling back to another one."
+      "description": "Control which data providers lemlist calls when enriching a contact, and in which order.\n\nA waterfall is an ordered list of providers for one enrichment `type` (`email` or `phone`). Providers are tried one after the other until one returns a result.\n\nEvery team has exactly one default waterfall per type (`isDefault: true`). While its `editor` is `lemlist` it follows the lemlist behaviour: providers you connected with your own API key are tried first, then internal providers in a random order. Once a team member edits its provider list, `editor` becomes that user's id and the list is followed as is; resetting it hands it back to `lemlist`.\n\nCustom waterfalls (`isDefault: false`) target a set of countries through `conditions.country.in`. A country belongs to at most one custom waterfall per type, and a type holds at most 20 waterfalls, the default included. When a contact is enriched, lemlist resolves its country from its `location` — free text such as `Paris, France` or `Berlin Area, Germany`, sent as `input.location` on the bulk enrichment endpoint or read from the `location` field of a contact — and runs a single waterfall: the custom waterfall of the requested type listing that country, or the default waterfall when there is no location, no recognizable country, or no custom waterfall for it. The choice is made once, when the enrichment is requested; data found during the enrichment does not change it. Only that waterfall runs; when it finds nothing, the enrichment ends without falling back to another one."
     },
     {
       "name": "User Groups",
@@ -3119,7 +3119,7 @@
       },
       "ContactNote": {
         "type": "object",
-        "description": "A text note attached to a contact record, as returned by `GET` and `POST /contacts/{idOrEmail}/notes`.",
+        "description": "A note attached to a contact record, as returned by `GET` and `POST /contacts/{idOrEmail}/notes`. A rich text note (beta) carries its HTML in `noteHtml` and its text in `note`.",
         "properties": {
           "_id": {
             "type": "string",
@@ -3135,7 +3135,11 @@
           },
           "note": {
             "type": "string",
-            "description": "Note text content"
+            "description": "Note text content. For a rich text note, the text of `noteHtml`, one line per paragraph"
+          },
+          "noteHtml": {
+            "type": "string",
+            "description": "Beta. The HTML of a rich text note, sanitized: only the tags listed on `POST /contacts/{idOrEmail}/notes` are kept, without any `style` attribute nor image. Absent on a plain text note, and dropped when the note is later edited as plain text"
           },
           "userId": {
             "type": "string",
@@ -9149,29 +9153,24 @@
       },
       "EnrichmentWaterfallConditions": {
         "type": "object",
-        "description": "Conditions on the contact being enriched, keyed by contact property. Every key present must match for the waterfall to run. New keys will be added over time; unknown keys are rejected.",
+        "description": "Which contacts a custom waterfall serves. Only `country` is supported for now; unknown keys are rejected.",
         "additionalProperties": false,
+        "required": ["country"],
         "properties": {
           "country": {
             "type": "object",
-            "description": "The contact's resolved country (from its `location`, `country` or company data), as ISO 3166-1 alpha-2 codes.",
+            "description": "The contact's country, resolved from its free-text `location` at request time.",
+            "required": ["in"],
             "properties": {
               "in": {
                 "type": "array",
-                "description": "Countries that match. Unique.",
+                "description": "ISO 3166-1 alpha-2 codes the waterfall serves. At least one; lower-case codes are accepted and stored upper-case. A country may belong to only one custom waterfall per type.",
+                "minItems": 1,
                 "items": {
                   "type": "string",
-                  "pattern": "^[A-Z]{2}$"
+                  "pattern": "^[A-Za-z]{2}$"
                 },
                 "example": ["FR", "DE"]
-              },
-              "out": {
-                "type": "array",
-                "description": "Countries that exclude the contact. Unique, disjoint from `in`. At least one of `in` or `out` must be non-empty.",
-                "items": {
-                  "type": "string",
-                  "pattern": "^[A-Z]{2}$"
-                }
               }
             }
           }
@@ -9246,7 +9245,7 @@
           },
           "isDefault": {
             "type": "boolean",
-            "description": "`true` for the team's default waterfall of this type (one per type, cannot be created or deleted). `false` for a custom waterfall."
+            "description": "`true` for the team's default waterfall of this type (one per type, cannot be created or deleted, only reset). `false` for a custom waterfall, which you create and delete."
           },
           "editor": {
             "type": "string",
@@ -9254,7 +9253,7 @@
             "example": "lemlist"
           },
           "conditions": {
-            "description": "Only on custom waterfalls; a default waterfall applies to every contact not matched by a custom one.",
+            "description": "Only on custom waterfalls: the countries it serves. A default waterfall has no conditions and applies to every contact not served by a custom one.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/EnrichmentWaterfallConditions"
@@ -9282,6 +9281,32 @@
           }
         }
       },
+      "EnrichmentWaterfallCreateRequest": {
+        "type": "object",
+        "required": ["type", "name", "conditions", "providers"],
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/EnrichmentWaterfallType"
+          },
+          "name": {
+            "type": "string",
+            "description": "1 to 100 characters, unique within the type (case-insensitive). The default waterfall names are reserved.",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "conditions": {
+            "$ref": "#/components/schemas/EnrichmentWaterfallConditions"
+          },
+          "providers": {
+            "type": "array",
+            "description": "Execution order, may be partial; providers left out are appended, disabled. At least one must be enabled.",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/EnrichmentWaterfallProvider"
+            }
+          }
+        }
+      },
       "EnrichmentWaterfallUpdateRequest": {
         "type": "object",
         "description": "At least one property is required.",
@@ -9294,11 +9319,19 @@
           },
           "providers": {
             "type": "array",
-            "description": "Replaces the whole order, may be partial; left-out providers are appended, disabled.",
+            "description": "Replaces the whole order, may be partial; left-out providers are appended, disabled. At least one must be enabled.",
             "minItems": 1,
             "items": {
               "$ref": "#/components/schemas/EnrichmentWaterfallProvider"
             }
+          },
+          "conditions": {
+            "description": "Custom waterfalls only; replaces the whole country list. Rejected on a default waterfall.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EnrichmentWaterfallConditions"
+              }
+            ]
           }
         }
       },
@@ -32518,7 +32551,7 @@
       },
       "post": {
         "summary": "Create Contact Note",
-        "description": "Writes a note on a contact resolved by its id (`ctc_xxx`) or email, exactly as a note written in the lemlist app: it is stored as a note of the contact, **pushed to your connected CRM** (HubSpot, Salesforce, Pipedrive, Attio) like an in-app note, and logged in the team activity feed. The author is the user of the API key. The note is plain text, stored as sent, at most 10000 characters, and cannot contain a `<` followed by a `>` (the app's guard against markup). A lone `<` is stored HTML-escaped as `&lt;`, as in the app. A missing, empty or non-text `note` creates an empty note, as on `POST /companies/{companyId}/notes`.",
+        "description": "Writes a note on a contact resolved by its id (`ctc_xxx`) or email, exactly as a note written in the lemlist app: it is stored as a note of the contact, **pushed to your connected CRM** (HubSpot, Salesforce, Pipedrive, Attio) like an in-app note, and logged in the team activity feed. The author is the user of the API key. The note is plain text, stored as sent, at most 10000 characters, and cannot contain a `<` followed by a `>` (the app's guard against markup). A lone `<` or `&` is stored as sent. A missing, empty or blank `note` (spaces only) is refused with a `400`, as in the app.\n\n**Rich text (beta).** Send `noteHtml` instead of `note` to write a formatted note. Beta, on request: ask lemlist support to enable rich text on your team. Without the beta, a call with `noteHtml` answers `403` and writes nothing: send `note` instead. lemlist sanitizes the HTML and stores it in `noteHtml`, and stores its text in `note`, which every other reader keeps using (CRMs that take text, webhooks, exports). `note` is ignored when `noteHtml` is sent. Kept tags: `p`, `div`, `br`, `hr`, `b`, `strong`, `i`, `em`, `u`, `s`, `h1` to `h6`, `ul`, `ol`, `li`, `blockquote`, `table`, `thead`, `tbody`, `tr`, `td`, `th`, `a` (with `href`). Any other tag is removed and its text kept; `style` attributes and images are dropped. Limits: `noteHtml` at most 200000 characters as sent, at most 50000 characters once sanitized, and at most 10000 characters of text. A note over a limit is refused whole, never cut. A note with no visible text (`<p></p>`, an image alone) is refused as empty. The note is pushed as HTML to HubSpot and Pipedrive, and as its text to Salesforce (a Task) and the other CRMs.",
         "tags": [
           "Contacts"
         ],
@@ -32532,7 +32565,13 @@
                   "note": {
                     "type": "string",
                     "maxLength": 10000,
-                    "description": "The note content. Plain text, at most 10000 characters; a `<` followed by a `>` is refused, a lone `<` is stored as `&lt;`."
+                    "description": "The note content. Plain text, at most 10000 characters, not blank; a `<` followed by a `>` is refused, a lone `<` is stored as sent. Required unless `noteHtml` is sent."
+                  },
+                  "noteHtml": {
+                    "type": "string",
+                    "maxLength": 200000,
+                    "description": "Beta. A rich text note, as HTML: sanitized, then stored with its text in `note`. Replaces `note`. At most 200000 characters as sent, 50000 once sanitized, 10000 characters of text. Answers `403` on a team without the rich text beta.",
+                    "example": "<p>Asked for a <b>demo</b> next week</p><ul><li>Pricing</li><li>CRM sync</li></ul>"
                   }
                 }
               },
@@ -32562,7 +32601,7 @@
             }
           },
           "400": {
-            "description": "The note is refused. The body is `{ error }`, with one message per case: the note exceeds 10000 characters; the note contains a `<` followed by a `>` (the app's guard against markup). A request without an API key answers `400` with the plain-text message `no api key provided`.",
+            "description": "The note is refused. The body is `{ error }`, with one message per case: the note is missing, empty or blank (spaces only), or a `noteHtml` has no visible text; the note exceeds 10000 characters, or a `noteHtml` exceeds 50000 characters once sanitized or 10000 characters of text; the note contains a `<` followed by a `>` (the app's guard against markup); `noteHtml` is not a string, or exceeds 200000 characters. A request without an API key answers `400` with the plain-text message `no api key provided`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -32570,7 +32609,7 @@
                   "properties": {
                     "error": {
                       "type": "string",
-                      "description": "One of the two note messages below"
+                      "description": "One of the note messages below"
                     }
                   },
                   "required": [
@@ -32589,6 +32628,18 @@
                     "value": {
                       "error": "note cannot contain the characters < or >"
                     }
+                  },
+                  "note-empty": {
+                    "summary": "note missing, empty or blank, or noteHtml with no visible text",
+                    "value": {
+                      "error": "note cannot be empty"
+                    }
+                  },
+                  "note-html-invalid": {
+                    "summary": "noteHtml not a string, or over 200000 characters",
+                    "value": {
+                      "error": "noteHtml must be a string of at most 200000 characters"
+                    }
                   }
                 }
               }
@@ -32599,6 +32650,24 @@
             "content": {
               "text/plain": {
                 "example": "The authentication you supplied is incorrect"
+              }
+            }
+          },
+          "403": {
+            "description": "`noteHtml` sent by a team without the rich text beta. Nothing is written: send `note` instead, or ask lemlist support to enable the beta.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "error": "Rich text notes are in beta: ask lemlist support to enable them on your team, or send note instead"
+                }
               }
             }
           },
@@ -36260,6 +36329,7 @@
       },
       "post": {
         "summary": "Create Company Note",
+        "description": "Writes a plain text note on a company, as a note written in the lemlist app. A missing, empty or blank `note` (spaces only) is refused with a `400`, as in the app. Rich text notes (`noteHtml`) are not accepted here yet: only `note` is read.",
         "tags": [
           "Companies"
         ],
@@ -36307,7 +36377,7 @@
             }
           },
           "400": {
-            "description": "The note is refused. The body is `{ error }`, with one message per case: the note exceeds 10000 characters; the note contains a `<` followed by a `>` (markup is refused, as when writing a note in the lemlist app; a lone `<` or `>` is accepted). A request without an API key answers `400` with the plain-text message `no api key provided`.",
+            "description": "The note is refused. The body is `{ error }`, with one message per case: the note is missing, empty or blank (spaces only); the note exceeds 10000 characters; the note contains a `<` followed by a `>` (markup is refused, as when writing a note in the lemlist app; a lone `<` or `>` is accepted). A request without an API key answers `400` with the plain-text message `no api key provided`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -36315,7 +36385,7 @@
                   "properties": {
                     "error": {
                       "type": "string",
-                      "description": "One of the two note messages below"
+                      "description": "One of the note messages below"
                     }
                   },
                   "required": [
@@ -36333,6 +36403,12 @@
                     "summary": "note contains a < followed by a >",
                     "value": {
                       "error": "note cannot contain the characters < or >"
+                    }
+                  },
+                  "note-empty": {
+                    "summary": "note missing, empty or blank",
+                    "value": {
+                      "error": "note cannot be empty"
                     }
                   }
                 }
@@ -40183,6 +40259,16 @@
             }
           },
           {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "description": "Free-text location of the person, e.g. `Paris, France`. Its country picks the enrichment waterfall of `findEmail` and `findPhone`: a custom waterfall listing that country, or the default one. Not sent to providers.",
+            "example": "Paris, France",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "findPhone",
             "in": "query",
             "required": false,
@@ -40480,6 +40566,11 @@
                           "type": "string",
                           "description": "The job title of the person. Optional hint that improves the find rate when matching the right person.",
                           "example": "Marketing Manager"
+                        },
+                        "location": {
+                          "type": "string",
+                          "description": "Free-text location of the person, e.g. `Paris, France`. Its country picks the enrichment waterfall: a custom waterfall listing that country, or the default one. Not sent to providers.",
+                          "example": "Paris, France"
                         }
                       }
                     },
@@ -40608,7 +40699,8 @@
                         "companyDomain": "example.com",
                         "firstName": "John",
                         "lastName": "Doe",
-                        "jobTitle": "Marketing Manager"
+                        "jobTitle": "Marketing Manager",
+                        "location": "Paris, France"
                       },
                       "enrichmentRequests": [
                         "find_email",
@@ -42962,6 +43054,7 @@
                                 "enum": [
                                   "text",
                                   "multilineText",
+                                  "richText",
                                   "number",
                                   "boolean",
                                   "datetime",
@@ -43055,6 +43148,7 @@
                                 "enum": [
                                   "text",
                                   "multilineText",
+                                  "richText",
                                   "number",
                                   "boolean",
                                   "datetime",
@@ -43286,7 +43380,7 @@
       },
       "post": {
         "summary": "Create or Update Field",
-        "description": "Creates a custom field on contacts or companies, or updates the one the entity already has under that `name`, under the rules of the lemlist app: the same reserved names, the same type conversions, the same permission.\n\n**Create.** No field of that `name` on the entity: it is created, as the **New field** button does in the app. Any API key may create a field. The field is created on behalf of the user of the API key and logged in the team activity feed. Once created, write it through `POST /contacts` or `POST /companies` with its `name` as the key. A new contact field is then filled in the background from data lemlist already holds (the LinkedIn data of enriched contacts, the lead variable of the same name in your campaigns).\n\n**Update.** A field of that `name` exists: the call updates it, and the API key user needs the **Update contact & companies fields** permission, as in the app (`403` otherwise, even when nothing would change). What can change:\n\n- `label`, when sent and different;\n- `type`, only to `text` or `multilineText`, from any type but `phone` and `user`: the conversions the app offers. The stored values are converted, as in the app. Any other `type` than the stored one answers `400 TYPE_CHANGE_NOT_ALLOWED`. Note that the app promotes a `text` field to `multilineText` on its own when a value with a line break reaches it (import, CRM, API), and `GET /fields` then lists it as `multilineText`: replaying a body with `type: \"text\"` converts it back and flattens the line breaks, as the app's **Change type** menu does;\n- the options of a `select`, through `upsertOptions` (added when missing, never removed), `renameOptions` (the contacts or companies holding the old value are rewritten to the new one) and `removeOptions` (the contacts or companies holding the option are cleared). Applied in that order: renames, removals, additions. A select keeps at least one option. Options are matched as in the app, regardless of case and surrounding spaces: `gold` matches an existing `Gold`, renaming `Gold` to `GOLD` only changes its case, and values are stored without surrounding spaces, so a value written on a contact or company matches them. An operation already applied reads as done (a rename whose source is gone while its target exists, a removal of an absent option).\n\nSending the same body again changes nothing and answers `200` with empty `changes`.\n\nTwo calls changing the options of the same field at the same time: the one planned from a list that changed meanwhile answers `409 FIELD_CHANGED_RETRY` and writes nothing (the options are written first, before any `label` change); read the field again and replay the call.\n\n**Name.** `name` is the key your integrations write to, and never changes afterwards: it must start with a lowercase letter, followed by letters and digits only. `label` is optional and defaults to `name` on creation.\n\n**Synced with a CRM picklist (beta).** With `crmPicklist`, the call creates a `select` that mirrors a single-select picklist of your connected CRM, as the **Sync this picklist** switch does in the app: its options are the picklist's active options, kept in sync from then on, and the field is mapped to the CRM property both ways. Send `type: \"select\"` without option operations: the options come from the CRM. The team needs the beta (`403 BETA_NOT_ENABLED` otherwise), and the API key user the **Manage CRM settings** and **Edit integrations** permissions (`403 CRM_SYNC_PICKLIST_NOT_ALLOWED`). It only creates a field: a `name` already held by a field not synced with that very property answers `409 CRM_PICKLIST_FIELD_EXISTS` and changes nothing (an existing list is synced from the app, in your CRM settings > Field mapping, where you decide what each of its values becomes), while the same body sent again reads as an update of the field it created. The options of a synced field cannot be edited through the API (`409 FIELD_SYNCED_WITH_CRM`), and `GET /fields` lists it with its `crmPicklist`.\n\n**Types.** `select` is created with its `upsertOptions` (at least one), or from a CRM picklist with `crmPicklist`. A `user` field takes a team member on `POST /contacts` or `POST /companies` (email or `usr_` id), as in the app.\n\n**Read it back.** The response carries the field. A `GET /fields` sent right after may take a moment to list it. Renaming or removing an option, and converting a type, rewrite every contact or company of the team holding a value, within the call.",
+        "description": "Creates a custom field on contacts or companies, or updates the one the entity already has under that `name`, under the rules of the lemlist app: the same reserved names, the same type conversions, the same permission.\n\n**Create.** No field of that `name` on the entity: it is created, as the **New field** button does in the app. Any API key may create a field. The field is created on behalf of the user of the API key and logged in the team activity feed. Once created, write it through `POST /contacts` or `POST /companies` with its `name` as the key. A new contact field is then filled in the background from data lemlist already holds (the LinkedIn data of enriched contacts, the lead variable of the same name in your campaigns). A team has at most 200 new contact fields being filled in at a time: past that, creating another contact field answers `429 FIELD_BACKFILL_QUEUE_FULL` and writes nothing; retry in a few minutes.\n\n**Update.** A field of that `name` exists: the call updates it, and the API key user needs the **Update contact & companies fields** permission, as in the app (`403` otherwise, even when nothing would change). What can change:\n\n- `label`, when sent and different;\n- `type`, only to `text`, `multilineText` or `richText` (beta), from any type but `phone` and `user`: the conversions the app offers. The stored values are converted, as in the app. Any other `type` than the stored one answers `400 TYPE_CHANGE_NOT_ALLOWED`. Note that the app promotes a `text` field to `multilineText` on its own when a value with a line break reaches it (import, CRM, API), and `GET /fields` then lists it as `multilineText`: replaying a body with `type: \"text\"` converts it back and flattens the line breaks, as the app's **Change type** menu does;\n- the options of a `select`, through `upsertOptions` (added when missing, never removed), `renameOptions` (the contacts or companies holding the old value are rewritten to the new one) and `removeOptions` (the contacts or companies holding the option are cleared). Applied in that order: renames, removals, additions. A select keeps at least one option. Options are matched as in the app, regardless of case and surrounding spaces: `gold` matches an existing `Gold`, renaming `Gold` to `GOLD` only changes its case, and values are stored without surrounding spaces, so a value written on a contact or company matches them. An operation already applied reads as done (a rename whose source is gone while its target exists, a removal of an absent option).\n\nSending the same body again changes nothing and answers `200` with empty `changes`.\n\nTwo calls changing the options of the same field at the same time: the one planned from a list that changed meanwhile answers `409 FIELD_CHANGED_RETRY` and writes nothing (the options are written first, before any `label` change); read the field again and replay the call.\n\n**Name.** `name` is the key your integrations write to, and never changes afterwards: it must start with a lowercase letter, followed by letters and digits only. `label` is optional and defaults to `name` on creation.\n\n**Synced with a CRM picklist (beta).** With `crmPicklist`, the call creates a `select` that mirrors a single-select picklist of your connected CRM, as the **Sync this picklist** switch does in the app: its options are the picklist's active options, kept in sync from then on, and the field is mapped to the CRM property both ways. Send `type: \"select\"` without option operations: the options come from the CRM. The team needs the beta (`403 BETA_NOT_ENABLED` otherwise), and the API key user the **Manage CRM settings** and **Edit integrations** permissions (`403 CRM_SYNC_PICKLIST_NOT_ALLOWED`). It only creates a field: a `name` already held by a field not synced with that very property answers `409 CRM_PICKLIST_FIELD_EXISTS` and changes nothing (an existing list is synced from the app, in your CRM settings > Field mapping, where you decide what each of its values becomes), while the same body sent again reads as an update of the field it created. The options of a synced field cannot be edited through the API (`409 FIELD_SYNCED_WITH_CRM`), and `GET /fields` lists it with its `crmPicklist`.\n\n**Rich text (beta).** A `richText` field holds formatted text, stored as sanitized HTML. Beta, on request: ask lemlist support to enable rich text on your team. Creating a `richText` field, or converting a field to it, answers `403 RICH_TEXT_NOT_ENABLED` on a team without the beta, and changes nothing. Write its value through `POST /contacts` or `POST /companies` as HTML: tags outside the rich text allow-list are removed (their text kept), plain text is stored with its line breaks. A value is at most 131072 characters once sanitized, the size of a Salesforce Rich Text Area: a longer one is not written, and the field keeps its previous value. Lists and filters search the beginning of a long value only. Mapped to a CRM field, it syncs as HTML.\n\n**Types.** `select` is created with its `upsertOptions` (at least one), or from a CRM picklist with `crmPicklist`. A `user` field takes a team member on `POST /contacts` or `POST /companies` (email or `usr_` id), as in the app.\n\n**Read it back.** The response carries the field. A `GET /fields` sent right after may take a moment to list it. Renaming or removing an option, and converting a type, rewrite every contact or company of the team holding a value, within the call.",
         "tags": [
           "Fields"
         ],
@@ -43321,6 +43415,7 @@
                     "enum": [
                       "text",
                       "multilineText",
+                      "richText",
                       "number",
                       "date",
                       "select",
@@ -43329,7 +43424,7 @@
                       "user",
                       "url"
                     ],
-                    "description": "Field data type. On an existing field, only `text` or `multilineText` may differ from the stored type (a conversion), and a `phone` or `user` field keeps its type."
+                    "description": "Field data type. On an existing field, only `text`, `multilineText` or `richText` may differ from the stored type (a conversion), and a `phone` or `user` field keeps its type. `richText` is in beta: `403 RICH_TEXT_NOT_ENABLED` without it."
                   },
                   "label": {
                     "type": "string",
@@ -43484,6 +43579,7 @@
                           "enum": [
                             "text",
                             "multilineText",
+                            "richText",
                             "number",
                             "date",
                             "select",
@@ -43634,6 +43730,7 @@
                           "enum": [
                             "text",
                             "multilineText",
+                            "richText",
                             "number",
                             "date",
                             "select",
@@ -43784,7 +43881,7 @@
                       "success": false,
                       "error": {
                         "code": "INVALID_TYPE_PARAM",
-                        "message": "Invalid type parameter. Must be one of: text, multilineText, number, date, select, boolean, phone, user, url"
+                        "message": "Invalid type parameter. Must be one of: text, multilineText, richText, number, date, select, boolean, phone, user, url"
                       }
                     }
                   },
@@ -43884,7 +43981,7 @@
                       "success": false,
                       "error": {
                         "code": "TYPE_CHANGE_NOT_ALLOWED",
-                        "message": "A field can only be converted to text or multilineText, and a phone or user field keeps its type"
+                        "message": "A field can only be converted to text or multilineText or richText, a phone or user field keeps its type, and an AI column switches between text and rich text from its AI settings only"
                       }
                     }
                   },
@@ -43951,7 +44048,7 @@
             }
           },
           "403": {
-            "description": "The API key user lacks the \"Update contact & companies fields\" permission, needed to update or delete a field (creating one needs none, as in the app). With `crmPicklist`, the team is out of the beta, or the API key user lacks the \"Manage CRM settings\" and \"Edit integrations\" permissions.",
+            "description": "The API key user lacks the \"Update contact & companies fields\" permission, needed to update or delete a field (creating one needs none, as in the app). With `crmPicklist`, the team is out of the beta, or the API key user lacks the \"Manage CRM settings\" and \"Edit integrations\" permissions. With `type: \"richText\"` (a creation or a conversion), the team is out of the rich text beta.",
             "content": {
               "application/json": {
                 "schema": {
@@ -43965,7 +44062,7 @@
                       "properties": {
                         "code": {
                           "type": "string",
-                          "description": "Error code: `FIELD_PERMISSION_DENIED`, `BETA_NOT_ENABLED`, `CRM_SYNC_PICKLIST_NOT_ALLOWED`."
+                          "description": "Error code: `FIELD_PERMISSION_DENIED`, `BETA_NOT_ENABLED`, `CRM_SYNC_PICKLIST_NOT_ALLOWED`, `RICH_TEXT_NOT_ENABLED`."
                         },
                         "message": {
                           "type": "string"
@@ -44002,6 +44099,16 @@
                       "error": {
                         "code": "CRM_SYNC_PICKLIST_NOT_ALLOWED",
                         "message": "The API key user is not allowed to sync a field with a CRM picklist (permissions \"Manage CRM settings\" and \"Edit integrations\")"
+                      }
+                    }
+                  },
+                  "rich-text-not-enabled": {
+                    "summary": "`type: \"richText\"` on a team out of the rich text beta",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "RICH_TEXT_NOT_ENABLED",
+                        "message": "Rich text fields are in beta: ask lemlist support to enable them on your team, or pick another type"
                       }
                     }
                   }
@@ -44120,6 +44227,45 @@
                       "error": {
                         "code": "CRM_SYNC_PICKLIST_DUPLICATE_LABELS",
                         "message": "This CRM picklist has two options with the same label"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A new contact field while 200 new contact fields of the team are still being filled in from its contacts' data; nothing was written. Retry in a few minutes, once some are filled in. The rate limit also answers `429`, with `{ \"error\": \"Too Many Requests\" }`: `error.code` tells the two apart.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "error": {
+                      "type": "object",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Error code: `FIELD_BACKFILL_QUEUE_FULL`."
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "field-backfill-queue-full": {
+                    "summary": "200 new contact fields still being filled in",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "FIELD_BACKFILL_QUEUE_FULL",
+                        "message": "200 new contact fields of this team are still being filled in from its contacts' data: retry in a few minutes"
                       }
                     }
                   }
@@ -48186,6 +48332,129 @@
             "$ref": "#/components/responses/EnrichmentWaterfallInternalError"
           }
         }
+      },
+      "post": {
+        "summary": "Create Enrichment Waterfall",
+        "description": "Creates a custom waterfall serving the contacts whose country is in `conditions.country.in`. A country may belong to only one custom waterfall per `type`, names are unique within a type, and a type holds at most 20 waterfalls (default included).\n\n`providers` is the execution order; providers you leave out are appended, disabled. Provider ids come from `GET /enrichments/providers`; an external provider must be connected before it can be enabled.\n\nThe stored waterfall is returned.",
+        "operationId": "createEnrichmentWaterfall",
+        "tags": ["Enrichment Waterfalls"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnrichmentWaterfallCreateRequest"
+              },
+              "example": {
+                "type": "email",
+                "name": "Europe email waterfall",
+                "conditions": {
+                  "country": {
+                    "in": ["FR", "DE", "ES", "IT", "GB"]
+                  }
+                },
+                "providers": [
+                  {
+                    "id": "prospeo",
+                    "enabled": true
+                  },
+                  {
+                    "id": "lusha",
+                    "enabled": true
+                  },
+                  {
+                    "id": "findymail",
+                    "enabled": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrichmentWaterfallResponse"
+                },
+                "example": {
+                  "data": {
+                    "id": "ecw_ExAmPlE1234567890a",
+                    "type": "email",
+                    "name": "Europe email waterfall",
+                    "isDefault": false,
+                    "editor": "usr_ExAmPlE1234567890a",
+                    "conditions": {
+                      "country": {
+                        "in": ["FR", "DE", "ES", "IT", "GB"]
+                      }
+                    },
+                    "providers": [
+                      {
+                        "id": "prospeo",
+                        "order": 1,
+                        "enabled": true
+                      },
+                      {
+                        "id": "lusha",
+                        "order": 2,
+                        "enabled": true
+                      },
+                      {
+                        "id": "findymail",
+                        "order": 3,
+                        "enabled": true
+                      },
+                      {
+                        "id": "datagma",
+                        "order": 4,
+                        "enabled": false
+                      }
+                    ],
+                    "createdAt": "2026-09-10T14:03:00.000Z",
+                    "updatedAt": "2026-09-10T14:03:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error. `code` is one of `ROUTE_BAD_REQUEST` (malformed body), `ENRICHMENT_WATERFALL_INVALID_TYPE`, `ENRICHMENT_WATERFALL_INVALID_COUNTRY`, `ENRICHMENT_WATERFALL_CUSTOM_WITHOUT_CONDITION`, `ENRICHMENT_WATERFALL_NO_ENABLED_PROVIDER`, `ENRICHMENT_WATERFALL_UNKNOWN_PROVIDER`, `ENRICHMENT_WATERFALL_DUPLICATE_PROVIDER`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrichmentWaterfallError"
+                },
+                "example": {
+                  "error": "Unknown country \"XX\"",
+                  "code": "ENRICHMENT_WATERFALL_INVALID_COUNTRY"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/EnrichmentWaterfallUnauthorized"
+          },
+          "409": {
+            "description": "Conflict with another waterfall of the type. `code` is one of `ENRICHMENT_WATERFALL_COUNTRY_CONFLICT` (a country already belongs to another custom waterfall), `ENRICHMENT_WATERFALL_DUPLICATE_NAME`, `ENRICHMENT_WATERFALL_LIMIT_REACHED`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrichmentWaterfallError"
+                },
+                "example": {
+                  "error": "France is already served by \"Europe email waterfall\"",
+                  "code": "ENRICHMENT_WATERFALL_COUNTRY_CONFLICT"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/EnrichmentWaterfallInternalError"
+          }
+        }
       }
     },
     "/v2/enrichments/waterfalls/{waterfallId}": {
@@ -48268,7 +48537,7 @@
       },
       "patch": {
         "summary": "Update Enrichment Waterfall",
-        "description": "Updates the `name` or `providers` of a waterfall. Only the fields present in the body change; `type` and `isDefault` cannot change, and `conditions` is rejected with a `400`.\n\nWhen `providers` is sent it replaces the whole order; providers you leave out are appended, disabled. On a default waterfall this takes over from the lemlist order: `editor` becomes your user id and the list is followed as is; use the reset endpoint to hand it back to lemlist.\n\nThe full stored waterfall is returned.",
+        "description": "Updates the `name`, `providers` or `conditions` of a waterfall. Only the fields present in the body change; `type` and `isDefault` cannot change.\n\nWhen `providers` is sent it replaces the whole order; providers you leave out are appended, disabled. On a default waterfall this takes over from the lemlist order: `editor` becomes your user id and the list is followed as is; use the reset endpoint to hand it back to lemlist.\n\n`conditions` is accepted on custom waterfalls only and replaces the whole country list; a default waterfall answers `400 ENRICHMENT_WATERFALL_DEFAULT_HAS_NO_CONDITION`.\n\nThe full stored waterfall is returned.",
         "operationId": "updateEnrichmentWaterfall",
         "tags": ["Enrichment Waterfalls"],
         "requestBody": {
@@ -48347,7 +48616,7 @@
             }
           },
           "400": {
-              "description": "Validation error. `code` is one of `ENRICHMENT_WATERFALL_INVALID_NAME`, `ENRICHMENT_WATERFALL_UNKNOWN_PROVIDER`, `ENRICHMENT_WATERFALL_DUPLICATE_PROVIDER`, `ENRICHMENT_WATERFALL_PROVIDER_NOT_CONNECTED`, `ENRICHMENT_WATERFALL_EMPTY_UPDATE`.",
+            "description": "Validation error. `code` is one of `ROUTE_BAD_REQUEST` (malformed body or invalid `name`), `ENRICHMENT_WATERFALL_EMPTY_UPDATE`, `ENRICHMENT_WATERFALL_UNKNOWN_PROVIDER`, `ENRICHMENT_WATERFALL_DUPLICATE_PROVIDER`, `ENRICHMENT_WATERFALL_NO_ENABLED_PROVIDER`, `ENRICHMENT_WATERFALL_INVALID_COUNTRY`, `ENRICHMENT_WATERFALL_CUSTOM_WITHOUT_CONDITION`, `ENRICHMENT_WATERFALL_DEFAULT_HAS_NO_CONDITION`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -48356,6 +48625,82 @@
                 "example": {
                   "error": "Unknown provider \"hunter\" for type \"email\"",
                   "code": "ENRICHMENT_WATERFALL_UNKNOWN_PROVIDER"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict with another waterfall of the type. `code` is `ENRICHMENT_WATERFALL_COUNTRY_CONFLICT` (a country already belongs to another custom waterfall) or `ENRICHMENT_WATERFALL_DUPLICATE_NAME`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrichmentWaterfallError"
+                },
+                "example": {
+                  "error": "France is already served by \"Europe email waterfall\"",
+                  "code": "ENRICHMENT_WATERFALL_COUNTRY_CONFLICT"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/EnrichmentWaterfallUnauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/EnrichmentWaterfallNotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/EnrichmentWaterfallInternalError"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Enrichment Waterfall",
+        "description": "Deletes a custom waterfall. The contacts of its countries are served by the default waterfall of the type from then on. Enrichments already requested keep the path they were given.\n\nDefault waterfalls cannot be deleted; use the reset endpoint to hand one back to lemlist.",
+        "operationId": "deleteEnrichmentWaterfall",
+        "tags": ["Enrichment Waterfalls"],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "ecw_ExAmPlE1234567890a"
+                        },
+                        "deleted": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "data": {
+                    "id": "ecw_ExAmPlE1234567890a",
+                    "deleted": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The waterfall is a default one",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrichmentWaterfallError"
+                },
+                "example": {
+                  "error": "Default waterfalls cannot be deleted",
+                  "code": "ENRICHMENT_WATERFALL_CANNOT_DELETE_DEFAULT"
                 }
               }
             }

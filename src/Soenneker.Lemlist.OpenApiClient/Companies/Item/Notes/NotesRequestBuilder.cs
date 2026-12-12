@@ -63,7 +63,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Companies.Item.Notes
             return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.GetCompaniesByCompanyIdNotes200Response>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.GetCompaniesByCompanyIdNotes200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create Company Note
+        /// Writes a plain text note on a company, as a note written in the lemlist app. A missing, empty or blank `note` (spaces only) is refused with a `400`, as in the app. Rich text notes (`noteHtml`) are not accepted here yet: only `note` is read.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.CompanyNote"/></returns>
         /// <param name="body">The request body</param>
@@ -113,7 +113,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Companies.Item.Notes
             return requestInfo;
         }
         /// <summary>
-        /// Create Company Note
+        /// Writes a plain text note on a company, as a note written in the lemlist app. A missing, empty or blank `note` (spaces only) is refused with a `400`, as in the app. Rich text notes (`noteHtml`) are not accepted here yet: only `note` is read.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -76,6 +76,39 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Enrichments.Waterfalls
             return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallListResponse>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
+        /// Creates a custom waterfall serving the contacts whose country is in `conditions.country.in`. A country may belong to only one custom waterfall per `type`, names are unique within a type, and a type holds at most 20 waterfalls (default included).`providers` is the execution order; providers you leave out are appended, disabled. Provider ids come from `GET /enrichments/providers`; an external provider must be connected before it can be enabled.The stored waterfall is returned.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 400 status code</exception>
+        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 409 status code</exception>
+        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError">When receiving a 500 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse?> PostAsync(global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallCreateRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse> PostAsync(global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallCreateRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
+                { "401", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
+                { "409", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
+                { "500", global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallError.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Lists the waterfalls of your team: the default waterfall of each type, plus every custom waterfall. Default waterfalls come first, then custom waterfalls by creation date, most recent first.Waterfalls are team-shared: every member sees the same list.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -92,6 +125,28 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Enrichments.Waterfalls
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Creates a custom waterfall serving the contacts whose country is in `conditions.country.in`. A country may belong to only one custom waterfall per `type`, names are unique within a type, and a type holds at most 20 waterfalls (default included).`providers` is the execution order; providers you leave out are appended, disabled. Provider ids come from `GET /enrichments/providers`; an external provider must be connected before it can be enabled.The stored waterfall is returned.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallCreateRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Lemlist.OpenApiClient.Models.EnrichmentWaterfallCreateRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>

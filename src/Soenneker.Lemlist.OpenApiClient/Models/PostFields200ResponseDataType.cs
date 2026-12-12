@@ -15,6 +15,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         #pragma warning disable CS1591
         MultilineText,
         #pragma warning restore CS1591
+        [EnumMember(Value = "richText")]
+        #pragma warning disable CS1591
+        RichText,
+        #pragma warning restore CS1591
         [EnumMember(Value = "number")]
         #pragma warning disable CS1591
         Number,

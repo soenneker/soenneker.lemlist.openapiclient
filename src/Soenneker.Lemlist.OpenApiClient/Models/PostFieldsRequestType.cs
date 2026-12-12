@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Lemlist.OpenApiClient.Models
 {
-    /// <summary>Field data type. On an existing field, only `text` or `multilineText` may differ from the stored type (a conversion), and a `phone` or `user` field keeps its type.</summary>
+    /// <summary>Field data type. On an existing field, only `text`, `multilineText` or `richText` may differ from the stored type (a conversion), and a `phone` or `user` field keeps its type. `richText` is in beta: `403 RICH_TEXT_NOT_ENABLED` without it.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PostFieldsRequestType
     {
@@ -14,6 +14,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         [EnumMember(Value = "multilineText")]
         #pragma warning disable CS1591
         MultilineText,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "richText")]
+        #pragma warning disable CS1591
+        RichText,
         #pragma warning restore CS1591
         [EnumMember(Value = "number")]
         #pragma warning disable CS1591
