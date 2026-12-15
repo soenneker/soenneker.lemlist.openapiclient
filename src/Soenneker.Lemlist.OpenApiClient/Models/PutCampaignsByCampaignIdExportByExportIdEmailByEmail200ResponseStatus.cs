@@ -152,7 +152,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <summary>The total property</summary>
         public int? Total { get => _explicitNullValueTotal; set { _explicitNullValueTotal = value; AdditionalData?.Remove("total"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total"); else _explicitNullProperties?.Remove("total"); } }
         private int? _explicitNullValueTotal = default!;
-        /// <summary>Download URL for the CSV file</summary>
+        /// <summary>Download URL for the CSV file. It carries a `token` valid 15 minutes: download it right away, or call the status endpoint again for a fresh URL. Without the token, the URL downloads only with your API key.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get => _explicitNullValueUrl; set { _explicitNullValueUrl = value; AdditionalData?.Remove("url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url"); else _explicitNullProperties?.Remove("url"); } }

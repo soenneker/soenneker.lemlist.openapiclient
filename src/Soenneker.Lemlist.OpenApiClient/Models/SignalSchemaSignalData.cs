@@ -148,6 +148,20 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("jobDescription") is { } nullNodeJobDescription && nullNodeJobDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobDescription = null;
             if (parseNode.GetChildNode("jobLocation") is null) { _explicitNullValueJobLocation = default!; _explicitNullProperties?.Remove("jobLocation"); }
             else if (parseNode.GetChildNode("jobLocation") is { } nullNodeJobLocation && nullNodeJobLocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobLocation = null;
+            if (parseNode.GetChildNode("jobPostBuyerIntentJobPostedAt") is null) { _explicitNullValueJobPostBuyerIntentJobPostedAt = default!; _explicitNullProperties?.Remove("jobPostBuyerIntentJobPostedAt"); }
+            else if (parseNode.GetChildNode("jobPostBuyerIntentJobPostedAt") is { } nullNodeJobPostBuyerIntentJobPostedAt && nullNodeJobPostBuyerIntentJobPostedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobPostBuyerIntentJobPostedAt = null;
+            if (parseNode.GetChildNode("jobPostBuyerIntentJobsCount") is null) { _explicitNullValueJobPostBuyerIntentJobsCount = default!; _explicitNullProperties?.Remove("jobPostBuyerIntentJobsCount"); }
+            else if (parseNode.GetChildNode("jobPostBuyerIntentJobsCount") is { } nullNodeJobPostBuyerIntentJobsCount && nullNodeJobPostBuyerIntentJobsCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobPostBuyerIntentJobsCount = null;
+            if (parseNode.GetChildNode("jobPostBuyerIntentJobTitle") is null) { _explicitNullValueJobPostBuyerIntentJobTitle = default!; _explicitNullProperties?.Remove("jobPostBuyerIntentJobTitle"); }
+            else if (parseNode.GetChildNode("jobPostBuyerIntentJobTitle") is { } nullNodeJobPostBuyerIntentJobTitle && nullNodeJobPostBuyerIntentJobTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobPostBuyerIntentJobTitle = null;
+            if (parseNode.GetChildNode("jobPostBuyerIntentJobUrl") is null) { _explicitNullValueJobPostBuyerIntentJobUrl = default!; _explicitNullProperties?.Remove("jobPostBuyerIntentJobUrl"); }
+            else if (parseNode.GetChildNode("jobPostBuyerIntentJobUrl") is { } nullNodeJobPostBuyerIntentJobUrl && nullNodeJobPostBuyerIntentJobUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobPostBuyerIntentJobUrl = null;
+            if (parseNode.GetChildNode("jobPostBuyerIntentTopConfidence") is null) { _explicitNullValueJobPostBuyerIntentTopConfidence = default!; _explicitNullProperties?.Remove("jobPostBuyerIntentTopConfidence"); }
+            else if (parseNode.GetChildNode("jobPostBuyerIntentTopConfidence") is { } nullNodeJobPostBuyerIntentTopConfidence && nullNodeJobPostBuyerIntentTopConfidence.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobPostBuyerIntentTopConfidence = null;
+            if (parseNode.GetChildNode("jobPostBuyerIntentTopics") is null) { _explicitNullValueJobPostBuyerIntentTopics = default!; _explicitNullProperties?.Remove("jobPostBuyerIntentTopics"); }
+            else if (parseNode.GetChildNode("jobPostBuyerIntentTopics") is { } nullNodeJobPostBuyerIntentTopics && nullNodeJobPostBuyerIntentTopics.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobPostBuyerIntentTopics = null;
+            if (parseNode.GetChildNode("jobPostBuyerIntentTopicsCount") is null) { _explicitNullValueJobPostBuyerIntentTopicsCount = default!; _explicitNullProperties?.Remove("jobPostBuyerIntentTopicsCount"); }
+            else if (parseNode.GetChildNode("jobPostBuyerIntentTopicsCount") is { } nullNodeJobPostBuyerIntentTopicsCount && nullNodeJobPostBuyerIntentTopicsCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobPostBuyerIntentTopicsCount = null;
             if (parseNode.GetChildNode("jobStatus") is null) { _explicitNullValueJobStatus = default!; _explicitNullProperties?.Remove("jobStatus"); }
             else if (parseNode.GetChildNode("jobStatus") is { } nullNodeJobStatus && nullNodeJobStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobStatus = null;
             if (parseNode.GetChildNode("jobTitle") is null) { _explicitNullValueJobTitle = default!; _explicitNullProperties?.Remove("jobTitle"); }
@@ -845,6 +859,55 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         public string JobLocation { get => _explicitNullValueJobLocation; set { _explicitNullValueJobLocation = value; AdditionalData?.Remove("jobLocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobLocation"); else _explicitNullProperties?.Remove("jobLocation"); } }
         private string _explicitNullValueJobLocation = default!;
 #endif
+        /// <summary>[jobPostBuyerIntent] Date the most recent matching job post was published. Absent when unknown</summary>
+        public DateTimeOffset? JobPostBuyerIntentJobPostedAt { get => _explicitNullValueJobPostBuyerIntentJobPostedAt; set { _explicitNullValueJobPostBuyerIntentJobPostedAt = value; AdditionalData?.Remove("jobPostBuyerIntentJobPostedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentJobPostedAt"); else _explicitNullProperties?.Remove("jobPostBuyerIntentJobPostedAt"); } }
+        private DateTimeOffset? _explicitNullValueJobPostBuyerIntentJobPostedAt = default!;
+        /// <summary>[jobPostBuyerIntent] Number of the company&apos;s job posts that match the agent&apos;s search. Absent when unknown</summary>
+        public int? JobPostBuyerIntentJobsCount { get => _explicitNullValueJobPostBuyerIntentJobsCount; set { _explicitNullValueJobPostBuyerIntentJobsCount = value; AdditionalData?.Remove("jobPostBuyerIntentJobsCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentJobsCount"); else _explicitNullProperties?.Remove("jobPostBuyerIntentJobsCount"); } }
+        private int? _explicitNullValueJobPostBuyerIntentJobsCount = default!;
+        /// <summary>[jobPostBuyerIntent] Title of the most recent matching job post. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobPostBuyerIntentJobTitle { get => _explicitNullValueJobPostBuyerIntentJobTitle; set { _explicitNullValueJobPostBuyerIntentJobTitle = value; AdditionalData?.Remove("jobPostBuyerIntentJobTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentJobTitle"); else _explicitNullProperties?.Remove("jobPostBuyerIntentJobTitle"); } }
+        private string? _explicitNullValueJobPostBuyerIntentJobTitle = default!;
+#nullable restore
+#else
+        public string JobPostBuyerIntentJobTitle { get => _explicitNullValueJobPostBuyerIntentJobTitle; set { _explicitNullValueJobPostBuyerIntentJobTitle = value; AdditionalData?.Remove("jobPostBuyerIntentJobTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentJobTitle"); else _explicitNullProperties?.Remove("jobPostBuyerIntentJobTitle"); } }
+        private string _explicitNullValueJobPostBuyerIntentJobTitle = default!;
+#endif
+        /// <summary>[jobPostBuyerIntent] URL of the most recent matching job post. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobPostBuyerIntentJobUrl { get => _explicitNullValueJobPostBuyerIntentJobUrl; set { _explicitNullValueJobPostBuyerIntentJobUrl = value; AdditionalData?.Remove("jobPostBuyerIntentJobUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentJobUrl"); else _explicitNullProperties?.Remove("jobPostBuyerIntentJobUrl"); } }
+        private string? _explicitNullValueJobPostBuyerIntentJobUrl = default!;
+#nullable restore
+#else
+        public string JobPostBuyerIntentJobUrl { get => _explicitNullValueJobPostBuyerIntentJobUrl; set { _explicitNullValueJobPostBuyerIntentJobUrl = value; AdditionalData?.Remove("jobPostBuyerIntentJobUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentJobUrl"); else _explicitNullProperties?.Remove("jobPostBuyerIntentJobUrl"); } }
+        private string _explicitNullValueJobPostBuyerIntentJobUrl = default!;
+#endif
+        /// <summary>[jobPostBuyerIntent] TheirStack&apos;s confidence on the first topic: `high`, `medium` or `low`. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobPostBuyerIntentTopConfidence { get => _explicitNullValueJobPostBuyerIntentTopConfidence; set { _explicitNullValueJobPostBuyerIntentTopConfidence = value; AdditionalData?.Remove("jobPostBuyerIntentTopConfidence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentTopConfidence"); else _explicitNullProperties?.Remove("jobPostBuyerIntentTopConfidence"); } }
+        private string? _explicitNullValueJobPostBuyerIntentTopConfidence = default!;
+#nullable restore
+#else
+        public string JobPostBuyerIntentTopConfidence { get => _explicitNullValueJobPostBuyerIntentTopConfidence; set { _explicitNullValueJobPostBuyerIntentTopConfidence = value; AdditionalData?.Remove("jobPostBuyerIntentTopConfidence"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentTopConfidence"); else _explicitNullProperties?.Remove("jobPostBuyerIntentTopConfidence"); } }
+        private string _explicitNullValueJobPostBuyerIntentTopConfidence = default!;
+#endif
+        /// <summary>[jobPostBuyerIntent] Buying-intent topics found in the company&apos;s job posts, comma-separated, the most confident first (20 at most). Absent when there is none</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobPostBuyerIntentTopics { get => _explicitNullValueJobPostBuyerIntentTopics; set { _explicitNullValueJobPostBuyerIntentTopics = value; AdditionalData?.Remove("jobPostBuyerIntentTopics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentTopics"); else _explicitNullProperties?.Remove("jobPostBuyerIntentTopics"); } }
+        private string? _explicitNullValueJobPostBuyerIntentTopics = default!;
+#nullable restore
+#else
+        public string JobPostBuyerIntentTopics { get => _explicitNullValueJobPostBuyerIntentTopics; set { _explicitNullValueJobPostBuyerIntentTopics = value; AdditionalData?.Remove("jobPostBuyerIntentTopics"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentTopics"); else _explicitNullProperties?.Remove("jobPostBuyerIntentTopics"); } }
+        private string _explicitNullValueJobPostBuyerIntentTopics = default!;
+#endif
+        /// <summary>[jobPostBuyerIntent] Number of topics found, those past the 20 of `jobPostBuyerIntentTopics` included. Absent when unknown</summary>
+        public int? JobPostBuyerIntentTopicsCount { get => _explicitNullValueJobPostBuyerIntentTopicsCount; set { _explicitNullValueJobPostBuyerIntentTopicsCount = value; AdditionalData?.Remove("jobPostBuyerIntentTopicsCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobPostBuyerIntentTopicsCount"); else _explicitNullProperties?.Remove("jobPostBuyerIntentTopicsCount"); } }
+        private int? _explicitNullValueJobPostBuyerIntentTopicsCount = default!;
         /// <summary>[companyIsHiring] Job posting status</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1559,7 +1622,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(139)
+            return new Dictionary<string, Action<IParseNode>>(146)
             {
                 { "acquireeCrunchbaseUrl", n => { AcquireeCrunchbaseUrl = n.GetStringValue(); } },
                 { "acquireeName", n => { AcquireeName = n.GetStringValue(); } },
@@ -1626,6 +1689,13 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
                 { "githubRepoUrl", n => { GithubRepoUrl = n.GetStringValue(); } },
                 { "jobDescription", n => { JobDescription = n.GetStringValue(); } },
                 { "jobLocation", n => { JobLocation = n.GetStringValue(); } },
+                { "jobPostBuyerIntentJobPostedAt", n => { JobPostBuyerIntentJobPostedAt = n.GetDateTimeOffsetValue(); } },
+                { "jobPostBuyerIntentJobTitle", n => { JobPostBuyerIntentJobTitle = n.GetStringValue(); } },
+                { "jobPostBuyerIntentJobUrl", n => { JobPostBuyerIntentJobUrl = n.GetStringValue(); } },
+                { "jobPostBuyerIntentJobsCount", n => { JobPostBuyerIntentJobsCount = n.GetIntValue(); } },
+                { "jobPostBuyerIntentTopConfidence", n => { JobPostBuyerIntentTopConfidence = n.GetStringValue(); } },
+                { "jobPostBuyerIntentTopics", n => { JobPostBuyerIntentTopics = n.GetStringValue(); } },
+                { "jobPostBuyerIntentTopicsCount", n => { JobPostBuyerIntentTopicsCount = n.GetIntValue(); } },
                 { "jobStatus", n => { JobStatus = n.GetStringValue(); } },
                 { "jobTitle", n => { JobTitle = n.GetStringValue(); } },
                 { "jobUrl", n => { JobUrl = n.GetStringValue(); } },
@@ -1774,6 +1844,13 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteStringValue("githubRepoUrl", GithubRepoUrl);
             writer.WriteStringValue("jobDescription", JobDescription);
             writer.WriteStringValue("jobLocation", JobLocation);
+            writer.WriteDateTimeOffsetValue("jobPostBuyerIntentJobPostedAt", JobPostBuyerIntentJobPostedAt);
+            writer.WriteIntValue("jobPostBuyerIntentJobsCount", JobPostBuyerIntentJobsCount);
+            writer.WriteStringValue("jobPostBuyerIntentJobTitle", JobPostBuyerIntentJobTitle);
+            writer.WriteStringValue("jobPostBuyerIntentJobUrl", JobPostBuyerIntentJobUrl);
+            writer.WriteStringValue("jobPostBuyerIntentTopConfidence", JobPostBuyerIntentTopConfidence);
+            writer.WriteStringValue("jobPostBuyerIntentTopics", JobPostBuyerIntentTopics);
+            writer.WriteIntValue("jobPostBuyerIntentTopicsCount", JobPostBuyerIntentTopicsCount);
             writer.WriteStringValue("jobStatus", JobStatus);
             writer.WriteStringValue("jobTitle", JobTitle);
             writer.WriteStringValue("jobUrl", JobUrl);

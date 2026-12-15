@@ -25,7 +25,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>`CLOSED_WON_LOOKALIKE_CRM_NOT_CONNECTED`: a `closedWonLookalike` agent on a team without a connected CRM. It stays on hold until a CRM is connected in Settings &gt; Integrations, then resumes on its own.</summary>
+        /// <summary>`CLOSED_WON_LOOKALIKE_CRM_NOT_CONNECTED`: a `closedWonLookalike` agent on a team without a connected CRM. It stays on hold until a CRM is connected in Settings &gt; Integrations, then resumes on its own. `JOB_POST_BUYER_INTENT_COMPANIES_WITHOUT_DOMAIN`: a `jobPostBuyerIntent` agent whose CRM lists, monitored or excluded, hold companies without a domain. These companies are left out, as the agent matches companies by domain.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Code { get => _explicitNullValueCode; set { _explicitNullValueCode = value; AdditionalData?.Remove("code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("code"); else _explicitNullProperties?.Remove("code"); } }

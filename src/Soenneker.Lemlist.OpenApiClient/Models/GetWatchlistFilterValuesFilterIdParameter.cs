@@ -208,5 +208,25 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         #pragma warning disable CS1591
         LookbackDays,
         #pragma warning restore CS1591
+        [EnumMember(Value = "jobPostTopics")]
+        #pragma warning disable CS1591
+        JobPostTopics,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "jobPostConfidence")]
+        #pragma warning disable CS1591
+        JobPostConfidence,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "jobPostWindowDays")]
+        #pragma warning disable CS1591
+        JobPostWindowDays,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "companyMinEmployees")]
+        #pragma warning disable CS1591
+        CompanyMinEmployees,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "companyMaxEmployees")]
+        #pragma warning disable CS1591
+        CompanyMaxEmployees,
+        #pragma warning restore CS1591
     }
 }

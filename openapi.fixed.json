@@ -11,6 +11,662 @@
     }
   ],
   "paths": {
+    "/duplicates/merge": {
+      "post": {
+        "tags": [
+          "Duplicates"
+        ],
+        "summary": "Merge Duplicate Groups",
+        "description": "Merges the duplicate groups of one record type and one reason, as the Duplicates screen\u0027s bulk merge does, in two calls. Without \u0060confirmed\u0060, the call previews the merge and writes nothing. Called again with \u0060confirmed: true\u0060 and \u0060expectedCount\u0060 set to the preview\u0027s \u0060groups\u0060, it queues the merge and returns its \u0060batchId\u0060.\n\nIn each group, the surviving record keeps its id and values and takes the empty fields of the others, which are deleted. There is no undo.\n\nThis endpoint is in closed beta and answers \u0060403\u0060 unless the beta is enabled for your team.",
+        "operationId": "MergeDuplicateGroups",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DuplicateGroupMergeRequest"
+              },
+              "examples": {
+                "preview": {
+                  "summary": "Preview",
+                  "value": {
+                    "entityType": "company",
+                    "reason": "same_domain",
+                    "strategy": "oldest_created"
+                  }
+                },
+                "confirm": {
+                  "summary": "Merge, once the preview is approved",
+                  "value": {
+                    "entityType": "company",
+                    "reason": "same_domain",
+                    "strategy": "oldest_created",
+                    "confirmed": true,
+                    "expectedCount": 12
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Preview: nothing is merged",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeDuplicateGroupsSuccessResponse"
+                },
+                "example": {
+                  "data": {
+                    "status": "awaiting_confirmation",
+                    "groups": 12,
+                    "recordsToDelete": 13,
+                    "sliced": 0,
+                    "examples": [
+                      {
+                        "_id": "dcl_ExAmPlEq7Rt2Kx9Wb",
+                        "entityType": "company",
+                        "reason": "same_domain",
+                        "field": "domain",
+                        "conflictingValues": [
+                          "acme.com"
+                        ],
+                        "sources": [
+                          "enrichment"
+                        ],
+                        "recordCount": 2,
+                        "records": [
+                          {
+                            "_id": "cpn_ExAmPlEm4Hs8Jd3Lp",
+                            "name": "Acme Inc",
+                            "domain": "acme.com",
+                            "createdAt": "2026-03-02T09:00:00.000Z"
+                          },
+                          {
+                            "_id": "cpn_ExAmPlEv6Ng1Tc5Rz",
+                            "name": "Acme",
+                            "domain": "acme.com",
+                            "createdAt": "2026-05-14T16:30:00.000Z"
+                          }
+                        ],
+                        "createdAt": "2026-11-20T10:00:00.000Z"
+                      }
+                    ]
+                  }
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupMergePreviewResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Merge queued: the groups merge in the background",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MergeDuplicateGroupsSuccessResponse"
+                },
+                "example": {
+                  "data": {
+                    "batchId": "6f1c0a52-3c2e-4a8e-9a4c-2f1f4b0e8d11",
+                    "groups": 12
+                  }
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupMergeQueuedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error - a missing record type, reason or survivor rule, an unknown value or key, \u0060confirmed\u0060 without \u0060expectedCount\u0060, or more than 1000 group ids; or \u0060synced_with_crm\u0060 without a connected CRM (\u0060DUPLICATE_CLUSTERS_BULK_MERGE_CRM_NOT_CONNECTED\u0060)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Validation error",
+                  "code": "VALIDATION_ERROR"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The duplicates beta is not enabled for your team (\u0060BETA_NOT_ENABLED\u0060), or your role may not delete the records a merge deletes (\u0060ENTITY_MERGE_DELETE_NOT_ALLOWED\u0060)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Beta is not enabled",
+                  "code": "BETA_NOT_ENABLED"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The selection no longer holds \u0060expectedCount\u0060 groups (\u0060DUPLICATE_CLUSTERS_BULK_MERGE_COUNT_CHANGED\u0060): preview again. Or another merge is being queued for your team (\u0060DUPLICATE_CLUSTERS_BULK_MERGE_ALREADY_STARTING\u0060): retry in a moment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "The selection changed since you confirmed it: check the new number and confirm again",
+                  "code": "DUPLICATE_CLUSTERS_BULK_MERGE_COUNT_CHANGED"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Route unauthorized",
+                  "code": "ROUTE_UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Internal error",
+                  "code": "INTERNAL_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/duplicates/merge/{batchId}": {
+      "get": {
+        "tags": [
+          "Duplicates"
+        ],
+        "summary": "Get Duplicate Merge Status",
+        "description": "Returns where a merge started by Merge Duplicate Groups stands: its groups per state, and \u0060done\u0060 once none is pending. A merge is forgotten 30 days after it ended.\n\nThis endpoint is in closed beta and answers \u0060403\u0060 unless the beta is enabled for your team.",
+        "operationId": "GetDuplicateMergeStatus",
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "path",
+            "description": "The \u0060batchId\u0060 the confirmed merge returned.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "6f1c0a52-3c2e-4a8e-9a4c-2f1f4b0e8d11"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupMergeStatusResponse"
+                },
+                "example": {
+                  "data": {
+                    "batchId": "6f1c0a52-3c2e-4a8e-9a4c-2f1f4b0e8d11",
+                    "groups": 12,
+                    "pending": 4,
+                    "merged": 7,
+                    "skipped": 1,
+                    "failed": 0,
+                    "done": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error - the id is not a UUID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Validation error",
+                  "code": "VALIDATION_ERROR"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The duplicates beta is not enabled for your team",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Beta is not enabled",
+                  "code": "BETA_NOT_ENABLED"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No merge of your team has this id, or it ended more than 30 days ago",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "No bulk merge has this id: it is wrong, or its merge ended more than 30 days ago",
+                  "code": "DUPLICATE_CLUSTERS_MERGE_BATCH_NOT_FOUND"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Route unauthorized",
+                  "code": "ROUTE_UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Internal error",
+                  "code": "INTERNAL_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/duplicates/dismiss": {
+      "post": {
+        "tags": [
+          "Duplicates"
+        ],
+        "summary": "Dismiss Duplicate Groups",
+        "description": "Marks the duplicate groups of one record type and one reason as not duplicates, as the Duplicates screen\u0027s Dismiss does: they are no longer proposed, and no record changes. There is no undo.\n\nThis endpoint is in closed beta and answers \u0060403\u0060 unless the beta is enabled for your team.",
+        "operationId": "DismissDuplicateGroups",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DuplicateGroupSelection"
+              },
+              "example": {
+                "entityType": "company",
+                "reason": "similar_names",
+                "clusterIds": [
+                  "dcl_ExAmPlEq7Rt2Kx9Wb"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupDismissResponse"
+                },
+                "example": {
+                  "data": {
+                    "dismissed": 1
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error - a missing record type, reason or survivor rule, an unknown value or key, \u0060confirmed\u0060 without \u0060expectedCount\u0060, or more than 1000 group ids",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Validation error",
+                  "code": "VALIDATION_ERROR"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The duplicates beta is not enabled for your team",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Beta is not enabled",
+                  "code": "BETA_NOT_ENABLED"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Route unauthorized",
+                  "code": "ROUTE_UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Internal error",
+                  "code": "INTERNAL_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/duplicates/counts": {
+      "get": {
+        "tags": [
+          "Duplicates"
+        ],
+        "summary": "Count Duplicate Groups",
+        "description": "Counts your team\u0027s open duplicate groups, per record type and per reason: the numbers of the Duplicates screen tabs, which list the contacts and the companies lemlist suspects are one record.\n\nA reason absent from \u0060byReason\u0060 has no open group.\n\nThis endpoint is in closed beta and answers \u0060403\u0060 unless the beta is enabled for your team.",
+        "operationId": "CountDuplicateGroups",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupCountsResponse"
+                },
+                "example": {
+                  "data": {
+                    "contact": {
+                      "total": 4,
+                      "byReason": {
+                        "same_email": 3,
+                        "same_linkedin_url": 1
+                      }
+                    },
+                    "company": {
+                      "total": 0,
+                      "byReason": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Route unauthorized",
+                  "code": "ROUTE_UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The duplicates beta is not enabled for your team",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Beta is not enabled",
+                  "code": "BETA_NOT_ENABLED"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Internal error",
+                  "code": "INTERNAL_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/duplicates": {
+      "get": {
+        "tags": [
+          "Duplicates"
+        ],
+        "summary": "List Duplicate Groups",
+        "description": "Lists your team\u0027s open duplicate groups of one record type, newest first, as the Duplicates screen shows them. A group holds the records of one type that collide for one reason; a record can sit in several groups of different reasons.\n\nUse \u0060query\u0060 to find the groups of a given record, by its name, email, domain, LinkedIn URL or CRM id (the CRM id whole). A search reads at most 500 matching records: when it matches more, \u0060meta.searchTruncated\u0060 is \u0060true\u0060 and some groups are missing, so narrow the search.\n\nThis endpoint is in closed beta and answers \u0060403\u0060 unless the beta is enabled for your team.",
+        "operationId": "ListDuplicateGroups",
+        "parameters": [
+          {
+            "name": "entityType",
+            "in": "query",
+            "description": "The record type of the groups.",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ListDuplicateGroupsEntityTypeParameter"
+            },
+            "example": "company"
+          },
+          {
+            "name": "reason",
+            "in": "query",
+            "description": "Only the groups of this reason.",
+            "schema": {
+              "$ref": "#/components/schemas/ListDuplicateGroupsReasonParameter"
+            }
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "description": "Only the groups this detector found.",
+            "schema": {
+              "$ref": "#/components/schemas/ListDuplicateGroupsSourceParameter"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "description": "Only the groups holding a record of this name, email, domain, LinkedIn URL or CRM id.",
+            "schema": {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number, starting at 1.",
+            "schema": {
+              "minimum": 1,
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Groups per page.",
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupListResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "_id": "dcl_ExAmPlEq7Rt2Kx9Wb",
+                      "entityType": "company",
+                      "reason": "same_domain",
+                      "field": "domain",
+                      "conflictingValues": [
+                        "acme.com"
+                      ],
+                      "sources": [
+                        "enrichment"
+                      ],
+                      "recordCount": 2,
+                      "records": [
+                        {
+                          "_id": "cpn_ExAmPlEm4Hs8Jd3Lp",
+                          "name": "Acme Inc",
+                          "domain": "acme.com",
+                          "linkedinUrl": "https://www.linkedin.com/company/acme",
+                          "crmId": "1234567890",
+                          "createdAt": "2026-03-02T09:00:00.000Z"
+                        },
+                        {
+                          "_id": "cpn_ExAmPlEv6Ng1Tc5Rz",
+                          "name": "Acme",
+                          "domain": "acme.com",
+                          "createdAt": "2026-05-14T16:30:00.000Z"
+                        }
+                      ],
+                      "createdAt": "2026-11-20T10:00:00.000Z"
+                    }
+                  ],
+                  "meta": {
+                    "pagination": {
+                      "page": 1,
+                      "limit": 50,
+                      "totalRecords": 1,
+                      "totalPages": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error - a missing record type, an unknown value, an unknown parameter, or a page out of bounds",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Validation error",
+                  "code": "VALIDATION_ERROR"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Route unauthorized",
+                  "code": "ROUTE_UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The duplicates beta is not enabled for your team",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Beta is not enabled",
+                  "code": "BETA_NOT_ENABLED"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateGroupError"
+                },
+                "example": {
+                  "error": "Internal error",
+                  "code": "INTERNAL_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/self-recovery/config": {
       "get": {
         "tags": [
@@ -3753,7 +4409,7 @@
                         "total": 0,
                         "fileSize": 23654,
                         "endedAt": "2025-10-27T07:53:17.286Z",
-                        "url": "https://api.lemlist.com/api/files/exports/fil_axp_7guBefhehehe.csv"
+                        "url": "https://api.lemlist.com/api/files/exports/fil_axp_7guBefhehehe.csv?token=eyJhbGciOiJIUzM4NCJ9..."
                       }
                     }
                   },
@@ -3877,7 +4533,7 @@
                     "total": 0,
                     "fileSize": 654,
                     "endedAt": "2024-07-11T09:49:15.497Z",
-                    "url": "https://api.lemlist.com/api/files/exports/fil_axp_Vv6lJOc8NlVVmDud5_insights_outreach_2024.csv",
+                    "url": "https://api.lemlist.com/api/files/exports/fil_axp_Vv6lJOc8NlVVmDud5_insights_outreach_2024.csv?token=eyJhbGciOiJIUzM4NCJ9...",
                     "email": "emily.johnson@example.com"
                   }
                 }
@@ -11092,7 +11748,7 @@
             }
           },
           "400": {
-            "description": "Possible errors: Parameter filters is invalid / Parameter includes or excludes is invalid. \u0060Parameter filters is invalid\u0060 answers any refused filter, including an \u0060out\u0060 value on a \u0060slider\u0060 filter or a slider range not written \u0060min|max\u0060. \u0060Parameter includes or excludes is invalid\u0060 answers an \u0060includes\u0060 or \u0060excludes\u0060 that is not an array of strings: the search does not run.",
+            "description": "Possible errors: Parameter filters is invalid / Parameter includes or excludes is invalid / Your search has too many values in total. \u0060Parameter filters is invalid\u0060 answers any refused filter, including an \u0060out\u0060 value on a \u0060slider\u0060 filter or a slider range not written \u0060min|max\u0060. \u0060Parameter includes or excludes is invalid\u0060 answers an \u0060includes\u0060 or \u0060excludes\u0060 that is not an array of strings: the search does not run. \u0060Your search has too many values in total. Remove some values from your filters, then search again.\u0060 answers a search with too many values across all its filters together, even when each filter stays under its own cap of 1,000 values in \u0060in\u0060 and 1,000 in \u0060out\u0060.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11109,6 +11765,12 @@
                     "summary": "Parameter includes or excludes is invalid",
                     "value": {
                       "error": "Parameter includes or excludes is invalid"
+                    }
+                  },
+                  "tooManyValues": {
+                    "summary": "Your search has too many values in total. Remove some values from your filters, then search again.",
+                    "value": {
+                      "error": "Your search has too many values in total. Remove some values from your filters, then search again."
                     }
                   }
                 }
@@ -11587,7 +12249,7 @@
             }
           },
           "400": {
-            "description": "Possible errors: Parameter filters is invalid / Parameter includes or excludes is invalid. \u0060Parameter filters is invalid\u0060 answers any refused filter, including an \u0060out\u0060 value on a \u0060slider\u0060 filter or a slider range not written \u0060min|max\u0060. \u0060Parameter includes or excludes is invalid\u0060 answers an \u0060includes\u0060 or \u0060excludes\u0060 that is not an array of strings: the search does not run.",
+            "description": "Possible errors: Parameter filters is invalid / Parameter includes or excludes is invalid / Your search has too many values in total. \u0060Parameter filters is invalid\u0060 answers any refused filter, including an \u0060out\u0060 value on a \u0060slider\u0060 filter or a slider range not written \u0060min|max\u0060. \u0060Parameter includes or excludes is invalid\u0060 answers an \u0060includes\u0060 or \u0060excludes\u0060 that is not an array of strings: the search does not run. \u0060Your search has too many values in total. Remove some values from your filters, then search again.\u0060 answers a search with too many values across all its filters together, even when each filter stays under its own cap of 1,000 values in \u0060in\u0060 and 1,000 in \u0060out\u0060.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11604,6 +12266,12 @@
                     "summary": "Parameter includes or excludes is invalid",
                     "value": {
                       "error": "Parameter includes or excludes is invalid"
+                    }
+                  },
+                  "tooManyValues": {
+                    "summary": "Your search has too many values in total. Remove some values from your filters, then search again.",
+                    "value": {
+                      "error": "Your search has too many values in total. Remove some values from your filters, then search again."
                     }
                   }
                 }
@@ -11682,14 +12350,25 @@
             }
           },
           "400": {
-            "description": "Invalid \u0060filters\u0060 JSON, a filter unavailable for API usage, an \u0060out\u0060 value or a range not written \u0060min|max\u0060 on a \u0060slider\u0060 filter, or a \u0060limit\u0060 above the cap",
+            "description": "Invalid \u0060filters\u0060 JSON, a filter unavailable for API usage, an \u0060out\u0060 value or a range not written \u0060min|max\u0060 on a \u0060slider\u0060 filter, a \u0060limit\u0060 above the cap, or too many values across all the filters together, even when each filter stays under its own cap of 1,000 values in \u0060in\u0060 and 1,000 in \u0060out\u0060",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetDatabasePeopleExport400Response"
                 },
-                "example": {
-                  "error": "A CSV export holds at most 1000 rows"
+                "examples": {
+                  "limitAboveCap": {
+                    "summary": "A CSV export holds at most 1000 rows",
+                    "value": {
+                      "error": "A CSV export holds at most 1000 rows"
+                    }
+                  },
+                  "tooManyValues": {
+                    "summary": "Your search has too many values in total. Remove some values from your filters, then search again.",
+                    "value": {
+                      "error": "Your search has too many values in total. Remove some values from your filters, then search again."
+                    }
+                  }
                 },
                 "x-schema-inferred-from-examples": true
               }
@@ -11759,14 +12438,25 @@
             }
           },
           "400": {
-            "description": "Invalid \u0060filters\u0060 JSON, a filter unavailable for API usage, an \u0060out\u0060 value or a range not written \u0060min|max\u0060 on a \u0060slider\u0060 filter, or a \u0060limit\u0060 above the cap",
+            "description": "Invalid \u0060filters\u0060 JSON, a filter unavailable for API usage, an \u0060out\u0060 value or a range not written \u0060min|max\u0060 on a \u0060slider\u0060 filter, a \u0060limit\u0060 above the cap, or too many values across all the filters together, even when each filter stays under its own cap of 1,000 values in \u0060in\u0060 and 1,000 in \u0060out\u0060",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GetDatabaseCompaniesExport400Response"
                 },
-                "example": {
-                  "error": "A CSV export holds at most 1000 rows"
+                "examples": {
+                  "limitAboveCap": {
+                    "summary": "A CSV export holds at most 1000 rows",
+                    "value": {
+                      "error": "A CSV export holds at most 1000 rows"
+                    }
+                  },
+                  "tooManyValues": {
+                    "summary": "Your search has too many values in total. Remove some values from your filters, then search again.",
+                    "value": {
+                      "error": "Your search has too many values in total. Remove some values from your filters, then search again."
+                    }
+                  }
                 },
                 "x-schema-inferred-from-examples": true
               }
@@ -26166,7 +26856,7 @@
             }
           },
           "400": {
-            "description": "Validation error - invalid body, filters, or activate prerequisites. \u0060WATCH_LIST_API_INVALID_CAMPAIGN_ID\u0060 when \u0060campaignId\u0060 is malformed or sent without signalProcessingType = push_to_campaign. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 when a filter is rejected: \u0060details.invalidFilters\u0060 lists each one, and a refused external-signal mapping (\u0060externalSignalFieldMapping\u0060, \u0060externalSignalCustomFieldMapping\u0060) carries a \u0060message\u0060 saying what to fix. A \u0060linkedinProfileViewsUserIds\u0060 value that is not a team member with a connected LinkedIn account is rejected there too, as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names): a value with no match is listed with reason \u0060INVALID_FILTER_VALUE\u0060. On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is activated while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a signal type that accepts \u0060crmListIds.in\u0060, a non-empty \u0060crmListIds.in\u0060 is rejected as \u0060INVALID_FILTER_VALUE\u0060: the CRM lists an agent monitors are set by \u0060POST /watchlist/crm-lists\u0060. On a signal type that accepts \u0060crmListIds.out\u0060, a value that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored, and a signal type without \u0060crmListIds\u0060 refuses the filter as \u0060UNKNOWN_FILTER_ID\u0060.",
+            "description": "Validation error - invalid body, filters, or activate prerequisites. \u0060WATCH_LIST_API_INVALID_CAMPAIGN_ID\u0060 when \u0060campaignId\u0060 is malformed or sent without signalProcessingType = push_to_campaign. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 when a filter is rejected: \u0060details.invalidFilters\u0060 lists each one, and a refused external-signal mapping (\u0060externalSignalFieldMapping\u0060, \u0060externalSignalCustomFieldMapping\u0060) carries a \u0060message\u0060 saying what to fix. A \u0060linkedinProfileViewsUserIds\u0060 value that is not a team member with a connected LinkedIn account is rejected there too, as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names; \u0060jobPostTopics\u0060 and \u0060companyIndustries\u0060 on \u0060jobPostBuyerIntent\u0060: names of TheirStack\u0027s catalog): a value with no match is listed with reason \u0060INVALID_FILTER_VALUE\u0060. On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is activated while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a \u0060jobPostBuyerIntent\u0060 agent, a missing \u0060jobPostTopics\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060. When the agent is activated, \u0060JOB_POST_BUYER_INTENT_INVALID_DAILY_LIMIT\u0060 is returned for a \u0060maxIdentificationsPerDay\u0060 outside 5 to 50, and \u0060JOB_POST_BUYER_INTENT_INVALID_EMPLOYEE_RANGE\u0060 for a \u0060companyMinEmployees\u0060 above \u0060companyMaxEmployees\u0060. On a signal type that accepts \u0060crmListIds.in\u0060, a non-empty \u0060crmListIds.in\u0060 is rejected as \u0060INVALID_FILTER_VALUE\u0060: the CRM lists an agent monitors are set by \u0060POST /watchlist/crm-lists\u0060. On a signal type that accepts \u0060crmListIds.out\u0060, a value that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored, and a signal type without \u0060crmListIds\u0060 refuses the filter as \u0060UNKNOWN_FILTER_ID\u0060.",
             "content": {
               "text/plain": {
                 "schema": {
@@ -26340,7 +27030,7 @@
             }
           },
           "400": {
-            "description": "Validation error - invalid body or filters. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 lists each rejected filter in \u0060details.invalidFilters\u0060; on a \u0060linkedinProfileViews\u0060 agent, a \u0060linkedinProfileViewsUserIds\u0060 value added that is not a team member with a connected LinkedIn account is rejected there as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the agent\u0027s signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names). On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is active (or activated) while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a signal type that accepts \u0060crmListIds.in\u0060, a \u0060crmListIds.in\u0060 that differs from the stored one is rejected as \u0060INVALID_FILTER_VALUE\u0060: send it back as read, since the CRM lists an agent monitors change through \u0060POST /watchlist/crm-lists\u0060 only. On a signal type that accepts \u0060crmListIds.out\u0060, a value added that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored.",
+            "description": "Validation error - invalid body or filters. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 lists each rejected filter in \u0060details.invalidFilters\u0060; on a \u0060linkedinProfileViews\u0060 agent, a \u0060linkedinProfileViewsUserIds\u0060 value added that is not a team member with a connected LinkedIn account is rejected there as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the agent\u0027s signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names; \u0060jobPostTopics\u0060 and \u0060companyIndustries\u0060 on \u0060jobPostBuyerIntent\u0060: names of TheirStack\u0027s catalog). On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is active (or activated) while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a \u0060jobPostBuyerIntent\u0060 agent, a missing \u0060jobPostTopics\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060. Unless the agent stays a draft, its filters are then checked as a whole: \u0060JOB_POST_BUYER_INTENT_INVALID_JOB_WINDOW\u0060 when they hold no \u0060jobPostWindowDays\u0060 (send it again on every update), \u0060JOB_POST_BUYER_INTENT_INVALID_DAILY_LIMIT\u0060 when \u0060maxIdentificationsPerDay\u0060 is outside 5 to 50, \u0060JOB_POST_BUYER_INTENT_INVALID_EMPLOYEE_RANGE\u0060 when \u0060companyMinEmployees\u0060 is above \u0060companyMaxEmployees\u0060, and \u0060JOB_POST_BUYER_INTENT_TOPICS_REQUIRED\u0060 or \u0060JOB_POST_BUYER_INTENT_INVALID_CONFIDENCE\u0060 when the stored filters break another bound (for example, a draft saved in the app without topics). On a signal type that accepts \u0060crmListIds.in\u0060, a \u0060crmListIds.in\u0060 that differs from the stored one is rejected as \u0060INVALID_FILTER_VALUE\u0060: send it back as read, since the CRM lists an agent monitors change through \u0060POST /watchlist/crm-lists\u0060 only. On a signal type that accepts \u0060crmListIds.out\u0060, a value added that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored.",
             "content": {
               "text/plain": {
                 "schema": {
@@ -26894,7 +27584,7 @@
           {
             "name": "filterId",
             "in": "query",
-            "description": "Filter to resolve values for. \u0060linkedinProfileViewsUserIds\u0060 takes no \u0060query\u0060 and resolves to the ids of the team members whose LinkedIn account is connected to lemlist, the only ids a \u0060linkedinProfileViews\u0060 Signal Agent accepts. \u0060personIntentTopics\u0060 requires a \u0060query\u0060 and returns up to 50 names of the B2B topic taxonomy, those starting with the query first: the only names a \u0060personBuyingIntent\u0060 Signal Agent accepts, stored as returned.",
+            "description": "Filter to resolve values for. \u0060linkedinProfileViewsUserIds\u0060 takes no \u0060query\u0060 and resolves to the ids of the team members whose LinkedIn account is connected to lemlist, the only ids a \u0060linkedinProfileViews\u0060 Signal Agent accepts. \u0060personIntentTopics\u0060 requires a \u0060query\u0060 and returns up to 50 names of the B2B topic taxonomy, those starting with the query first: the only names a \u0060personBuyingIntent\u0060 Signal Agent accepts, stored as returned. \u0060jobPostTopics\u0060 requires a \u0060query\u0060 and returns up to 50 names of TheirStack\u0027s buying-intent topics, those starting with the query first: the only names a \u0060jobPostBuyerIntent\u0060 Signal Agent accepts.",
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/GetWatchlistFilterValuesFilterIdParameter"
@@ -26904,7 +27594,7 @@
           {
             "name": "type",
             "in": "query",
-            "description": "Signal type the filter is resolved for. Some filters change vocabulary per type: \u0060companyIndustries\u0060 with \u0060type=companyRunningAds\u0060 or \u0060type=marketExpansion\u0060 returns Pubrio vertical names (keyword search, \u0060query\u0060 required, at most 25 matches); \u0060companySizes\u0060 with \u0060type=personBuyingIntent\u0060 returns the six employee ranges that type accepts (\u00601-10\u0060, \u006011-50\u0060, \u006051-200\u0060, \u0060201-1000\u0060, \u00601001-5000\u0060, \u00605001\u002B\u0060); without \u0060type\u0060 the filter resolves against the default taxonomy.",
+            "description": "Signal type the filter is resolved for. Some filters change vocabulary per type: \u0060companyIndustries\u0060 with \u0060type=companyRunningAds\u0060 or \u0060type=marketExpansion\u0060 returns Pubrio vertical names (keyword search, \u0060query\u0060 required, at most 25 matches); \u0060companySizes\u0060 with \u0060type=personBuyingIntent\u0060 returns the six employee ranges that type accepts (\u00601-10\u0060, \u006011-50\u0060, \u006051-200\u0060, \u0060201-1000\u0060, \u00601001-5000\u0060, \u00605001\u002B\u0060); \u0060companyIndustries\u0060 with \u0060type=jobPostBuyerIntent\u0060 returns TheirStack\u0027s industry names, the only ones that type accepts (\u0060query\u0060 optional: up to 50 names that contain it, those starting with it first; without it, the first 50 in alphabetical order); without \u0060type\u0060 the filter resolves against the default taxonomy.",
             "schema": {
               "type": "string"
             },
@@ -32762,6 +33452,293 @@
   },
   "components": {
     "schemas": {
+      "DuplicateGroupSelection": {
+        "required": [
+          "entityType",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "$ref": "#/components/schemas/DuplicateGroupSelectionEntityType"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/DuplicateGroupSelectionReason"
+          },
+          "source": {
+            "$ref": "#/components/schemas/DuplicateGroupSelectionSource"
+          },
+          "query": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string",
+            "description": "Only the groups holding a record of this name, email, domain, LinkedIn URL or CRM id."
+          },
+          "clusterIds": {
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "pattern": "^dcl_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Only these groups (their \u0060_id\u0060), among those the filters match. One group: \u0060[its _id]\u0060."
+          },
+          "excludedClusterIds": {
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "pattern": "^dcl_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Every group the filters match but these (their \u0060_id\u0060)."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The groups of one record type and one reason, narrowed by the filters, then to \u0060clusterIds\u0060 or to all but \u0060excludedClusterIds\u0060. 1000 ids at most in all."
+      },
+      "DuplicateGroupMergeRequest": {
+        "required": [
+          "entityType",
+          "reason",
+          "strategy"
+        ],
+        "type": "object",
+        "properties": {
+          "entityType": {
+            "$ref": "#/components/schemas/DuplicateGroupMergeRequestEntityType"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/DuplicateGroupMergeRequestReason"
+          },
+          "source": {
+            "$ref": "#/components/schemas/DuplicateGroupMergeRequestSource"
+          },
+          "query": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string",
+            "description": "Only the groups holding a record of this name, email, domain, LinkedIn URL or CRM id."
+          },
+          "clusterIds": {
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "pattern": "^dcl_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Only these groups (their \u0060_id\u0060), among those the filters match. One group: \u0060[its _id]\u0060."
+          },
+          "excludedClusterIds": {
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "pattern": "^dcl_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Every group the filters match but these (their \u0060_id\u0060)."
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/DuplicateGroupMergeRequestStrategy"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 to merge, with \u0060expectedCount\u0060. Omit it, or \u0060false\u0060, to get the preview."
+          },
+          "expectedCount": {
+            "minimum": 1,
+            "type": "integer",
+            "description": "Required with \u0060confirmed: true\u0060: the preview\u0027s \u0060groups\u0060. The merge is refused when the selection no longer holds that many groups."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A selection of groups to merge, the survivor rule, and the confirmation once previewed."
+      },
+      "DuplicateGroupMergePreviewResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DuplicateGroupMergePreviewResponseData"
+          }
+        }
+      },
+      "DuplicateGroupMergeQueuedResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DuplicateGroupMergeQueuedResponseData"
+          }
+        }
+      },
+      "DuplicateGroupMergeStatusResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DuplicateGroupMergeStatusResponseData"
+          }
+        }
+      },
+      "DuplicateGroupDismissResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DuplicateGroupDismissResponseData"
+          }
+        }
+      },
+      "DuplicateGroupRecord": {
+        "required": [
+          "_id",
+          "name",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "Record id: \u0060ctc_\u0060 for a contact, \u0060cpn_\u0060 for a company"
+          },
+          "name": {
+            "type": "string",
+            "description": "Full name of a contact, name of a company"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Contacts only: every email of the contact, primary first"
+          },
+          "domain": {
+            "type": "string",
+            "description": "Companies only: the domain of the company"
+          },
+          "linkedinUrl": {
+            "type": "string",
+            "description": "LinkedIn URL"
+          },
+          "linkedinUrlSalesNav": {
+            "type": "string",
+            "description": "LinkedIn Sales Navigator URL"
+          },
+          "crmId": {
+            "type": "string",
+            "description": "The record\u0027s id in your connected CRM, when it is synced"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "A record of a duplicate group. A value the record does not have is omitted."
+      },
+      "DuplicateGroup": {
+        "required": [
+          "_id",
+          "entityType",
+          "reason",
+          "field",
+          "conflictingValues",
+          "sources",
+          "recordCount",
+          "records",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "Group id (\u0060dcl_\u0060)"
+          },
+          "entityType": {
+            "$ref": "#/components/schemas/DuplicateGroupEntityType"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/DuplicateGroupReason"
+          },
+          "field": {
+            "$ref": "#/components/schemas/DuplicateGroupField"
+          },
+          "conflictingValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The values the records collide on; empty for a group of similar names"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DuplicateGroupSourcesItem"
+            },
+            "description": "The detectors that found the group"
+          },
+          "similarityScore": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number",
+            "description": "How close the names are: \u0060similar_names\u0060 groups only"
+          },
+          "recordCount": {
+            "type": "integer",
+            "description": "Records in the group"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DuplicateGroupRecord"
+            },
+            "description": "The first records of the group, oldest first"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Records of one type that lemlist suspects are one record, for one reason."
+      },
+      "DuplicateGroupCountsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DuplicateGroupCountsResponseData"
+          }
+        }
+      },
+      "DuplicateGroupListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DuplicateGroup"
+            }
+          },
+          "meta": {
+            "$ref": "#/components/schemas/DuplicateGroupListResponseMeta"
+          }
+        }
+      },
+      "DuplicateGroupError": {
+        "required": [
+          "error",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Human-readable message"
+          },
+          "code": {
+            "type": "string",
+            "description": "Machine-readable error code"
+          }
+        }
+      },
       "SelfRecoveryConfig": {
         "type": "object",
         "properties": {
@@ -38429,6 +39406,18 @@
         },
         "description": "A column a view of the list can show."
       },
+      "DuplicateGroupListResponseMeta": {
+        "type": "object",
+        "properties": {
+          "pagination": {
+            "$ref": "#/components/schemas/PageMetaPagination"
+          },
+          "searchTruncated": {
+            "type": "boolean",
+            "description": "Present and \u0060true\u0060 when the search matched more records than it reads: some groups are missing"
+          }
+        }
+      },
       "WatchListFilterInItem": {
         "oneOf": [
           {
@@ -38546,6 +39535,127 @@
           },
           "unit": {
             "$ref": "#/components/schemas/ViewConditionValueRelativeDateUnit"
+          }
+        }
+      },
+      "DuplicateGroupMergePreviewResponseData": {
+        "required": [
+          "status",
+          "groups",
+          "recordsToDelete",
+          "sliced",
+          "examples"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/AwaitingConfirmationStatus"
+          },
+          "groups": {
+            "type": "integer",
+            "description": "Groups the merge would take: send it as \u0060expectedCount\u0060"
+          },
+          "recordsToDelete": {
+            "type": "integer",
+            "description": "Records the merge would delete"
+          },
+          "sliced": {
+            "type": "integer",
+            "description": "Groups too big to merge in one pass: until they end, your team\u0027s other merges wait"
+          },
+          "searchTruncated": {
+            "type": "boolean",
+            "description": "Present and \u0060true\u0060 when \u0060query\u0060 matched more records than a search reads: the merge leaves some groups out, so narrow the search"
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DuplicateGroup"
+            },
+            "description": "The first 3 groups of the selection"
+          }
+        }
+      },
+      "DuplicateGroupMergeQueuedResponseData": {
+        "required": [
+          "batchId",
+          "groups"
+        ],
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "string",
+            "description": "Follow the merge with Get Duplicate Merge Status",
+            "format": "uuid"
+          },
+          "groups": {
+            "type": "integer",
+            "description": "Groups queued; a group already in another merge is left out"
+          }
+        }
+      },
+      "DuplicateGroupMergeStatusResponseData": {
+        "required": [
+          "batchId",
+          "groups",
+          "pending",
+          "merged",
+          "skipped",
+          "failed",
+          "done"
+        ],
+        "type": "object",
+        "properties": {
+          "batchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "groups": {
+            "type": "integer",
+            "description": "Groups of the merge"
+          },
+          "pending": {
+            "type": "integer",
+            "description": "Groups not merged yet"
+          },
+          "merged": {
+            "type": "integer",
+            "description": "Groups merged"
+          },
+          "skipped": {
+            "type": "integer",
+            "description": "Groups left as they were: gone, or no longer a duplicate, by their turn"
+          },
+          "failed": {
+            "type": "integer",
+            "description": "Groups whose merge failed"
+          },
+          "done": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 once no group is pending"
+          }
+        }
+      },
+      "DuplicateGroupDismissResponseData": {
+        "required": [
+          "dismissed"
+        ],
+        "type": "object",
+        "properties": {
+          "dismissed": {
+            "type": "integer",
+            "description": "Groups dismissed"
+          }
+        }
+      },
+      "DuplicateGroupCountsResponseData": {
+        "type": "object",
+        "properties": {
+          "contact": {
+            "$ref": "#/components/schemas/DuplicateGroupCountsResponseDataContact"
+          },
+          "company": {
+            "$ref": "#/components/schemas/DuplicateGroupCountsResponseDataCompany"
           }
         }
       },
@@ -41004,6 +42114,35 @@
             "type": "string",
             "description": "[forecastedIpo/forecastedAcquisition/forecastedFunding] Country code of the company\u0027s headquarters. Absent when unknown"
           },
+          "jobPostBuyerIntentTopics": {
+            "type": "string",
+            "description": "[jobPostBuyerIntent] Buying-intent topics found in the company\u0027s job posts, comma-separated, the most confident first (20 at most). Absent when there is none"
+          },
+          "jobPostBuyerIntentTopConfidence": {
+            "type": "string",
+            "description": "[jobPostBuyerIntent] TheirStack\u0027s confidence on the first topic: \u0060high\u0060, \u0060medium\u0060 or \u0060low\u0060. Absent when unknown"
+          },
+          "jobPostBuyerIntentTopicsCount": {
+            "type": "integer",
+            "description": "[jobPostBuyerIntent] Number of topics found, those past the 20 of \u0060jobPostBuyerIntentTopics\u0060 included. Absent when unknown"
+          },
+          "jobPostBuyerIntentJobTitle": {
+            "type": "string",
+            "description": "[jobPostBuyerIntent] Title of the most recent matching job post. Absent when unknown"
+          },
+          "jobPostBuyerIntentJobUrl": {
+            "type": "string",
+            "description": "[jobPostBuyerIntent] URL of the most recent matching job post. Absent when unknown"
+          },
+          "jobPostBuyerIntentJobPostedAt": {
+            "type": "string",
+            "description": "[jobPostBuyerIntent] Date the most recent matching job post was published. Absent when unknown",
+            "format": "date-time"
+          },
+          "jobPostBuyerIntentJobsCount": {
+            "type": "integer",
+            "description": "[jobPostBuyerIntent] Number of the company\u0027s job posts that match the agent\u0027s search. Absent when unknown"
+          },
           "externalSignalCustomFields": {
             "$ref": "#/components/schemas/SignalSchemaSignalDataExternalSignalCustomFieldsProperty"
           },
@@ -41166,7 +42305,7 @@
         "properties": {
           "code": {
             "type": "string",
-            "description": "\u0060CLOSED_WON_LOOKALIKE_CRM_NOT_CONNECTED\u0060: a \u0060closedWonLookalike\u0060 agent on a team without a connected CRM. It stays on hold until a CRM is connected in Settings \u003E Integrations, then resumes on its own."
+            "description": "\u0060CLOSED_WON_LOOKALIKE_CRM_NOT_CONNECTED\u0060: a \u0060closedWonLookalike\u0060 agent on a team without a connected CRM. It stays on hold until a CRM is connected in Settings \u003E Integrations, then resumes on its own. \u0060JOB_POST_BUYER_INTENT_COMPANIES_WITHOUT_DOMAIN\u0060: a \u0060jobPostBuyerIntent\u0060 agent whose CRM lists, monitored or excluded, hold companies without a domain. These companies are left out, as the agent matches companies by domain."
           },
           "message": {
             "type": "string",
@@ -41456,6 +42595,30 @@
             "type": "string",
             "description": "Opens the list on that view",
             "example": "https://app.lemlist.com/teams/tea_ExAmPlE4f7Kq2Wz9x/lemcrm/contacts?view=evw_A1B2C3ExAmPlE9xYz"
+          }
+        }
+      },
+      "DuplicateGroupCountsResponseDataContact": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "Open groups of this record type"
+          },
+          "byReason": {
+            "$ref": "#/components/schemas/DuplicateGroupCountsResponseDataContactByReasonProperty"
+          }
+        }
+      },
+      "DuplicateGroupCountsResponseDataCompany": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "Open groups of this record type"
+          },
+          "byReason": {
+            "$ref": "#/components/schemas/DuplicateGroupCountsResponseDataCompanyByReasonProperty"
           }
         }
       },
@@ -52079,6 +53242,20 @@
       "WatchListConfigHistoryEntryStatsCampaignsItemProperty": {
         "type": "object"
       },
+      "DuplicateGroupCountsResponseDataContactByReasonProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "description": "Open groups per reason; a reason without any is absent"
+      },
+      "DuplicateGroupCountsResponseDataCompanyByReasonProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        },
+        "description": "Open groups per reason; a reason without any is absent"
+      },
       "ContactCrmSyncErrorsItemMetadataProperty": {
         "type": "object",
         "description": "Extra context. For \u0060UNIQUE_INDEX_ERROR_COMPANY\u0060, contains \u0060alreadyExistingCompanyId\u0060 \u2014 the lemlist company that already occupies the conflicting CRM record. Use it to remap contacts onto the right lemlist company before deleting the duplicate."
@@ -52537,7 +53714,7 @@
           },
           "url": {
             "type": "string",
-            "description": "Download URL for the CSV file (only present when status is done)"
+            "description": "Download URL for the CSV file (only present when status is done). It carries a \u0060token\u0060 valid 15 minutes: download it right away, or call the status endpoint again for a fresh URL. Without the token, the URL downloads only with your API key."
           }
         }
       },
@@ -52595,7 +53772,7 @@
           },
           "url": {
             "type": "string",
-            "description": "Download URL for the CSV file"
+            "description": "Download URL for the CSV file. It carries a \u0060token\u0060 valid 15 minutes: download it right away, or call the status endpoint again for a fresh URL. Without the token, the URL downloads only with your API key."
           },
           "email": {
             "type": "string",
@@ -57044,6 +58221,466 @@
         },
         "description": "Beta. The CRM picklist a custom select is synced with (synced fields only): its options follow the CRM and cannot be edited through the API"
       },
+      "DuplicateGroupSelectionEntityType": {
+        "enum": [
+          "contact",
+          "company"
+        ],
+        "type": "string",
+        "description": "The record type of the groups.",
+        "x-ms-enum": {
+          "name": "DuplicateGroupSelectionEntityType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "contact",
+              "name": "Contact"
+            },
+            {
+              "value": "company",
+              "name": "Company"
+            }
+          ]
+        }
+      },
+      "DuplicateGroupSelectionReason": {
+        "enum": [
+          "crm_link_conflict",
+          "same_email",
+          "same_linkedin_url",
+          "same_linkedin_url_sales_nav",
+          "same_domain",
+          "similar_names",
+          "same_people_db_profile",
+          "conflicting_identifiers"
+        ],
+        "type": "string",
+        "description": "The reason of the groups: one call acts on one record type and one reason.",
+        "x-ms-enum": {
+          "name": "DuplicateGroupSelectionReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "crm_link_conflict",
+              "name": "CrmLinkConflict"
+            },
+            {
+              "value": "same_email",
+              "name": "SameEmail"
+            },
+            {
+              "value": "same_linkedin_url",
+              "name": "SameLinkedinUrl"
+            },
+            {
+              "value": "same_linkedin_url_sales_nav",
+              "name": "SameLinkedinUrlSalesNav"
+            },
+            {
+              "value": "same_domain",
+              "name": "SameDomain"
+            },
+            {
+              "value": "similar_names",
+              "name": "SimilarNames"
+            },
+            {
+              "value": "same_people_db_profile",
+              "name": "SamePeopleDbProfile"
+            },
+            {
+              "value": "conflicting_identifiers",
+              "name": "ConflictingIdentifiers"
+            }
+          ]
+        }
+      },
+      "DuplicateGroupSelectionSource": {
+        "enum": [
+          "crm_sync",
+          "enrichment",
+          "import_conflict",
+          "fuzzy_match",
+          "jev_match",
+          "linkedin_member_id",
+          "shared_domain"
+        ],
+        "type": "string",
+        "description": "Only the groups this detector found.",
+        "x-ms-enum": {
+          "name": "DuplicateGroupSelectionSource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "crm_sync",
+              "name": "CrmSync"
+            },
+            {
+              "value": "enrichment",
+              "name": "Enrichment"
+            },
+            {
+              "value": "import_conflict",
+              "name": "ImportConflict"
+            },
+            {
+              "value": "fuzzy_match",
+              "name": "FuzzyMatch"
+            },
+            {
+              "value": "jev_match",
+              "name": "JevMatch"
+            },
+            {
+              "value": "linkedin_member_id",
+              "name": "LinkedinMemberId"
+            },
+            {
+              "value": "shared_domain",
+              "name": "SharedDomain"
+            }
+          ]
+        }
+      },
+      "DuplicateGroupMergeRequestEntityType": {
+        "enum": [
+          "contact",
+          "company"
+        ],
+        "type": "string",
+        "description": "The record type of the groups.",
+        "x-ms-enum": {
+          "name": "DuplicateGroupMergeRequestEntityType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "contact",
+              "name": "Contact"
+            },
+            {
+              "value": "company",
+              "name": "Company"
+            }
+          ]
+        }
+      },
+      "DuplicateGroupMergeRequestReason": {
+        "enum": [
+          "crm_link_conflict",
+          "same_email",
+          "same_linkedin_url",
+          "same_linkedin_url_sales_nav",
+          "same_domain",
+          "similar_names",
+          "same_people_db_profile",
+          "conflicting_identifiers"
+        ],
+        "type": "string",
+        "description": "The reason of the groups: one call acts on one record type and one reason.",
+        "x-ms-enum": {
+          "name": "DuplicateGroupMergeRequestReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "crm_link_conflict",
+              "name": "CrmLinkConflict"
+            },
+            {
+              "value": "same_email",
+              "name": "SameEmail"
+            },
+            {
+              "value": "same_linkedin_url",
+              "name": "SameLinkedinUrl"
+            },
+            {
+              "value": "same_linkedin_url_sales_nav",
+              "name": "SameLinkedinUrlSalesNav"
+            },
+            {
+              "value": "same_domain",
+              "name": "SameDomain"
+            },
+            {
+              "value": "similar_names",
+              "name": "SimilarNames"
+            },
+            {
+              "value": "same_people_db_profile",
+              "name": "SamePeopleDbProfile"
+            },
+            {
+              "value": "conflicting_identifiers",
+              "name": "ConflictingIdentifiers"
+            }
+          ]
+        }
+      },
+      "DuplicateGroupMergeRequestSource": {
+        "enum": [
+          "crm_sync",
+          "enrichment",
+          "import_conflict",
+          "fuzzy_match",
+          "jev_match",
+          "linkedin_member_id",
+          "shared_domain"
+        ],
+        "type": "string",
+        "description": "Only the groups this detector found.",
+        "x-ms-enum": {
+          "name": "DuplicateGroupMergeRequestSource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "crm_sync",
+              "name": "CrmSync"
+            },
+            {
+              "value": "enrichment",
+              "name": "Enrichment"
+            },
+            {
+              "value": "import_conflict",
+              "name": "ImportConflict"
+            },
+            {
+              "value": "fuzzy_match",
+              "name": "FuzzyMatch"
+            },
+            {
+              "value": "jev_match",
+              "name": "JevMatch"
+            },
+            {
+              "value": "linkedin_member_id",
+              "name": "LinkedinMemberId"
+            },
+            {
+              "value": "shared_domain",
+              "name": "SharedDomain"
+            }
+          ]
+        }
+      },
+      "DuplicateGroupMergeRequestStrategy": {
+        "enum": [
+          "synced_with_crm",
+          "most_recent_engagement",
+          "most_recently_updated",
+          "most_recently_created",
+          "oldest_created"
+        ],
+        "type": "string",
+        "description": "Which record of each group survives, with no default. \u0060synced_with_crm\u0060: the one linked to your connected CRM (refused without a CRM). \u0060most_recent_engagement\u0060: the one contacted last. \u0060most_recently_updated\u0060, \u0060most_recently_created\u0060, \u0060oldest_created\u0060: by date.",
+        "x-ms-enum": {
+          "name": "DuplicateGroupMergeRequestStrategy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "synced_with_crm",
+              "name": "SyncedWithCrm"
+            },
+            {
+              "value": "most_recent_engagement",
+              "name": "MostRecentEngagement"
+            },
+            {
+              "value": "most_recently_updated",
+              "name": "MostRecentlyUpdated"
+            },
+            {
+              "value": "most_recently_created",
+              "name": "MostRecentlyCreated"
+            },
+            {
+              "value": "oldest_created",
+              "name": "OldestCreated"
+            }
+          ]
+        }
+      },
+      "DuplicateGroupEntityType": {
+        "enum": [
+          "contact",
+          "company"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DuplicateGroupEntityType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "contact",
+              "name": "Contact"
+            },
+            {
+              "value": "company",
+              "name": "Company"
+            }
+          ]
+        }
+      },
+      "DuplicateGroupReason": {
+        "enum": [
+          "crm_link_conflict",
+          "same_email",
+          "same_linkedin_url",
+          "same_linkedin_url_sales_nav",
+          "same_domain",
+          "similar_names",
+          "same_people_db_profile",
+          "conflicting_identifiers"
+        ],
+        "type": "string",
+        "description": "Why the records are grouped. \u0060crm_link_conflict\u0060: they claim the same CRM record. \u0060same_people_db_profile\u0060: they are one profile of the People Database. \u0060conflicting_identifiers\u0060: an imported row pointed at both, so it was not imported. \u0060similar_names\u0060: their names are close, a suggestion to check.",
+        "x-ms-enum": {
+          "name": "DuplicateGroupReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "crm_link_conflict",
+              "name": "CrmLinkConflict"
+            },
+            {
+              "value": "same_email",
+              "name": "SameEmail"
+            },
+            {
+              "value": "same_linkedin_url",
+              "name": "SameLinkedinUrl"
+            },
+            {
+              "value": "same_linkedin_url_sales_nav",
+              "name": "SameLinkedinUrlSalesNav"
+            },
+            {
+              "value": "same_domain",
+              "name": "SameDomain"
+            },
+            {
+              "value": "similar_names",
+              "name": "SimilarNames"
+            },
+            {
+              "value": "same_people_db_profile",
+              "name": "SamePeopleDbProfile"
+            },
+            {
+              "value": "conflicting_identifiers",
+              "name": "ConflictingIdentifiers"
+            }
+          ]
+        }
+      },
+      "DuplicateGroupField": {
+        "enum": [
+          "email",
+          "linkedinUrl",
+          "linkedinUrlSalesNav",
+          "domain",
+          "name",
+          "crmObjectId",
+          "coreSignalId",
+          "linkedinMemberId",
+          "sharedDomain",
+          "multiple"
+        ],
+        "type": "string",
+        "description": "The value the records collide on",
+        "x-ms-enum": {
+          "name": "DuplicateGroupField",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "email",
+              "name": "Email"
+            },
+            {
+              "value": "linkedinUrl",
+              "name": "LinkedinUrl"
+            },
+            {
+              "value": "linkedinUrlSalesNav",
+              "name": "LinkedinUrlSalesNav"
+            },
+            {
+              "value": "domain",
+              "name": "Domain"
+            },
+            {
+              "value": "name",
+              "name": "Name"
+            },
+            {
+              "value": "crmObjectId",
+              "name": "CrmObjectId"
+            },
+            {
+              "value": "coreSignalId",
+              "name": "CoreSignalId"
+            },
+            {
+              "value": "linkedinMemberId",
+              "name": "LinkedinMemberId"
+            },
+            {
+              "value": "sharedDomain",
+              "name": "SharedDomain"
+            },
+            {
+              "value": "multiple",
+              "name": "Multiple"
+            }
+          ]
+        }
+      },
+      "DuplicateGroupSourcesItem": {
+        "enum": [
+          "crm_sync",
+          "enrichment",
+          "import_conflict",
+          "fuzzy_match",
+          "jev_match",
+          "linkedin_member_id",
+          "shared_domain"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DuplicateGroupSourcesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "crm_sync",
+              "name": "CrmSync"
+            },
+            {
+              "value": "enrichment",
+              "name": "Enrichment"
+            },
+            {
+              "value": "import_conflict",
+              "name": "ImportConflict"
+            },
+            {
+              "value": "fuzzy_match",
+              "name": "FuzzyMatch"
+            },
+            {
+              "value": "jev_match",
+              "name": "JevMatch"
+            },
+            {
+              "value": "linkedin_member_id",
+              "name": "LinkedinMemberId"
+            },
+            {
+              "value": "shared_domain",
+              "name": "SharedDomain"
+            }
+          ]
+        }
+      },
       "SelfRecoveryConfigMonitoredSignalsItem": {
         "enum": [
           "bounceRate",
@@ -59384,7 +61021,8 @@
           "personBuyingIntent",
           "forecastedIpo",
           "forecastedAcquisition",
-          "forecastedFunding"
+          "forecastedFunding",
+          "jobPostBuyerIntent"
         ],
         "type": "string",
         "description": "Signal type",
@@ -59535,6 +61173,10 @@
             {
               "value": "forecastedFunding",
               "name": "ForecastedFunding"
+            },
+            {
+              "value": "jobPostBuyerIntent",
+              "name": "JobPostBuyerIntent"
             }
           ]
         }
@@ -59608,7 +61250,8 @@
           "personBuyingIntent",
           "forecastedIpo",
           "forecastedAcquisition",
-          "forecastedFunding"
+          "forecastedFunding",
+          "jobPostBuyerIntent"
         ],
         "type": "string",
         "description": "Signal type monitored by this Signal Agent",
@@ -59759,6 +61402,10 @@
             {
               "value": "forecastedFunding",
               "name": "ForecastedFunding"
+            },
+            {
+              "value": "jobPostBuyerIntent",
+              "name": "JobPostBuyerIntent"
             }
           ]
         }
@@ -59960,7 +61607,12 @@
           "minOverlapMonths",
           "includeCurrentCompanies",
           "personIntentTopics",
-          "lookbackDays"
+          "lookbackDays",
+          "jobPostTopics",
+          "jobPostConfidence",
+          "jobPostWindowDays",
+          "companyMinEmployees",
+          "companyMaxEmployees"
         ],
         "type": "string",
         "description": "Filter identifier",
@@ -60199,6 +61851,26 @@
             {
               "value": "lookbackDays",
               "name": "LookbackDays"
+            },
+            {
+              "value": "jobPostTopics",
+              "name": "JobPostTopics"
+            },
+            {
+              "value": "jobPostConfidence",
+              "name": "JobPostConfidence"
+            },
+            {
+              "value": "jobPostWindowDays",
+              "name": "JobPostWindowDays"
+            },
+            {
+              "value": "companyMinEmployees",
+              "name": "CompanyMinEmployees"
+            },
+            {
+              "value": "companyMaxEmployees",
+              "name": "CompanyMaxEmployees"
             }
           ]
         }
@@ -60240,7 +61912,8 @@
           "personBuyingIntent",
           "forecastedIpo",
           "forecastedAcquisition",
-          "forecastedFunding"
+          "forecastedFunding",
+          "jobPostBuyerIntent"
         ],
         "type": "string",
         "description": "Signal type",
@@ -60391,6 +62064,10 @@
             {
               "value": "forecastedFunding",
               "name": "ForecastedFunding"
+            },
+            {
+              "value": "jobPostBuyerIntent",
+              "name": "JobPostBuyerIntent"
             }
           ]
         }
@@ -60549,7 +62226,8 @@
           "personBuyingIntent",
           "forecastedIpo",
           "forecastedAcquisition",
-          "forecastedFunding"
+          "forecastedFunding",
+          "jobPostBuyerIntent"
         ],
         "type": "string",
         "description": "Signal type identifier",
@@ -60696,6 +62374,10 @@
             {
               "value": "forecastedFunding",
               "name": "ForecastedFunding"
+            },
+            {
+              "value": "jobPostBuyerIntent",
+              "name": "JobPostBuyerIntent"
             }
           ]
         }
@@ -61723,6 +63405,22 @@
             {
               "value": "year",
               "name": "Year"
+            }
+          ]
+        }
+      },
+      "AwaitingConfirmationStatus": {
+        "enum": [
+          "awaiting_confirmation"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "AwaitingConfirmationStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "awaiting_confirmation",
+              "name": "AwaitingConfirmation"
             }
           ]
         }
@@ -65945,7 +67643,8 @@
           "personBuyingIntent",
           "forecastedIpo",
           "forecastedAcquisition",
-          "forecastedFunding"
+          "forecastedFunding",
+          "jobPostBuyerIntent"
         ],
         "type": "string",
         "description": "Signal type to monitor",
@@ -66092,6 +67791,10 @@
             {
               "value": "forecastedFunding",
               "name": "ForecastedFunding"
+            },
+            {
+              "value": "jobPostBuyerIntent",
+              "name": "JobPostBuyerIntent"
             }
           ]
         }
@@ -68581,6 +70284,124 @@
           ]
         }
       },
+      "ListDuplicateGroupsEntityTypeParameter": {
+        "enum": [
+          "contact",
+          "company"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListDuplicateGroupsEntityTypeParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "contact",
+              "name": "Contact"
+            },
+            {
+              "value": "company",
+              "name": "Company"
+            }
+          ]
+        }
+      },
+      "ListDuplicateGroupsReasonParameter": {
+        "enum": [
+          "crm_link_conflict",
+          "same_email",
+          "same_linkedin_url",
+          "same_linkedin_url_sales_nav",
+          "same_domain",
+          "similar_names",
+          "same_people_db_profile",
+          "conflicting_identifiers"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListDuplicateGroupsReasonParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "crm_link_conflict",
+              "name": "CrmLinkConflict"
+            },
+            {
+              "value": "same_email",
+              "name": "SameEmail"
+            },
+            {
+              "value": "same_linkedin_url",
+              "name": "SameLinkedinUrl"
+            },
+            {
+              "value": "same_linkedin_url_sales_nav",
+              "name": "SameLinkedinUrlSalesNav"
+            },
+            {
+              "value": "same_domain",
+              "name": "SameDomain"
+            },
+            {
+              "value": "similar_names",
+              "name": "SimilarNames"
+            },
+            {
+              "value": "same_people_db_profile",
+              "name": "SamePeopleDbProfile"
+            },
+            {
+              "value": "conflicting_identifiers",
+              "name": "ConflictingIdentifiers"
+            }
+          ]
+        }
+      },
+      "ListDuplicateGroupsSourceParameter": {
+        "enum": [
+          "crm_sync",
+          "enrichment",
+          "import_conflict",
+          "fuzzy_match",
+          "jev_match",
+          "linkedin_member_id",
+          "shared_domain"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListDuplicateGroupsSourceParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "crm_sync",
+              "name": "CrmSync"
+            },
+            {
+              "value": "enrichment",
+              "name": "Enrichment"
+            },
+            {
+              "value": "import_conflict",
+              "name": "ImportConflict"
+            },
+            {
+              "value": "fuzzy_match",
+              "name": "FuzzyMatch"
+            },
+            {
+              "value": "jev_match",
+              "name": "JevMatch"
+            },
+            {
+              "value": "linkedin_member_id",
+              "name": "LinkedinMemberId"
+            },
+            {
+              "value": "shared_domain",
+              "name": "SharedDomain"
+            }
+          ]
+        }
+      },
       "V2Version": {
         "enum": [
           "v2"
@@ -70652,7 +72473,8 @@
           "personBuyingIntent",
           "forecastedIpo",
           "forecastedAcquisition",
-          "forecastedFunding"
+          "forecastedFunding",
+          "jobPostBuyerIntent"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -70798,6 +72620,10 @@
             {
               "value": "forecastedFunding",
               "name": "ForecastedFunding"
+            },
+            {
+              "value": "jobPostBuyerIntent",
+              "name": "JobPostBuyerIntent"
             }
           ]
         }
@@ -70853,7 +72679,12 @@
           "expansionStages",
           "expansionSignalStrengths",
           "personIntentTopics",
-          "lookbackDays"
+          "lookbackDays",
+          "jobPostTopics",
+          "jobPostConfidence",
+          "jobPostWindowDays",
+          "companyMinEmployees",
+          "companyMaxEmployees"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -71059,6 +72890,26 @@
             {
               "value": "lookbackDays",
               "name": "LookbackDays"
+            },
+            {
+              "value": "jobPostTopics",
+              "name": "JobPostTopics"
+            },
+            {
+              "value": "jobPostConfidence",
+              "name": "JobPostConfidence"
+            },
+            {
+              "value": "jobPostWindowDays",
+              "name": "JobPostWindowDays"
+            },
+            {
+              "value": "companyMinEmployees",
+              "name": "CompanyMinEmployees"
+            },
+            {
+              "value": "companyMaxEmployees",
+              "name": "CompanyMaxEmployees"
             }
           ]
         }
@@ -71292,6 +73143,16 @@
         },
         "x-client-untyped-value": true
       },
+      "MergeDuplicateGroupsSuccessResponse": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/DuplicateGroupMergePreviewResponse"
+          },
+          {
+            "$ref": "#/components/schemas/DuplicateGroupMergeQueuedResponse"
+          }
+        ]
+      },
       "PushPeopleDatabaseToContactsSuccessResponse": {
         "anyOf": [
           {
@@ -71470,6 +73331,10 @@
     }
   ],
   "tags": [
+    {
+      "name": "Duplicates",
+      "description": "The contacts and companies lemlist suspects are one record, grouped per reason, as the Duplicates screen shows them. In closed beta."
+    },
     {
       "name": "Enrichment Providers",
       "description": "The data providers lemlist can call to find an email or a phone.\n\nInternal providers are paid with lemlist credits and always available. External providers run on your own account: connect one by saving its API key, and it becomes available to your waterfalls. \u0060GET /enrichments/providers\u0060 is the catalog of provider ids accepted by the waterfall endpoints."
@@ -71828,6 +73693,15 @@
       ],
       "description": "A/B test state for this step. \u0060true\u0060 while the test runs (leads are split between variant A and B); \u0060\u0022A\u0022\u0060 or \u0060\u0022B\u0022\u0060 once a winner is selected (all remaining leads receive the winning template); absent/false when there is no A/B test."
     },
+    "DuplicateGroupListResponseMetaAllOf2": {
+      "type": "object",
+      "properties": {
+        "searchTruncated": {
+          "type": "boolean",
+          "description": "Present and \u0060true\u0060 when the search matched more records than it reads: some groups are missing"
+        }
+      }
+    },
     "LeadV2Variables": {
       "type": "object",
       "description": "Custom variables associated with the lead"
@@ -72038,6 +73912,20 @@
     },
     "WatchListConfigHistoryEntryStatsCampaignsItem": {
       "type": "object"
+    },
+    "DuplicateGroupCountsResponseDataContactByReason": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "Open groups per reason; a reason without any is absent"
+    },
+    "DuplicateGroupCountsResponseDataCompanyByReason": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "Open groups per reason; a reason without any is absent"
     },
     "ContactCrmSyncErrorsItemMetadata": {
       "type": "object",
