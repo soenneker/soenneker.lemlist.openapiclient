@@ -38,8 +38,6 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("pictureId") is null) { _explicitNullValuePictureId = default!; _explicitNullProperties?.Remove("pictureId"); }
             else if (parseNode.GetChildNode("pictureId") is { } nullNodePictureId && nullNodePictureId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PictureId = null;
-            if (parseNode.GetChildNode("slackWebhook") is null) { _explicitNullValueSlackWebhook = default!; _explicitNullProperties?.Remove("slackWebhook"); }
-            else if (parseNode.GetChildNode("slackWebhook") is { } nullNodeSlackWebhook && nullNodeSlackWebhook.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackWebhook = null;
             if (parseNode.GetChildNode("userIds") is null) { _explicitNullValueUserIds = default!; _explicitNullProperties?.Remove("userIds"); }
             else if (parseNode.GetChildNode("userIds") is { } nullNodeUserIds && nullNodeUserIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UserIds = null;
             if (parseNode.GetChildNode("users") is null) { _explicitNullValueUsers = default!; _explicitNullProperties?.Remove("users"); }
@@ -141,16 +139,6 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         public string PictureId { get => _explicitNullValuePictureId; set { _explicitNullValuePictureId = value; AdditionalData?.Remove("pictureId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pictureId"); else _explicitNullProperties?.Remove("pictureId"); } }
         private string _explicitNullValuePictureId = default!;
 #endif
-        /// <summary>Slack webhooks configured for the team</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Lemlist.OpenApiClient.Models.TeamSlackWebhook? SlackWebhook { get => _explicitNullValueSlackWebhook; set { _explicitNullValueSlackWebhook = value; AdditionalData?.Remove("slackWebhook"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slackWebhook"); else _explicitNullProperties?.Remove("slackWebhook"); } }
-        private global::Soenneker.Lemlist.OpenApiClient.Models.TeamSlackWebhook? _explicitNullValueSlackWebhook = default!;
-#nullable restore
-#else
-        public global::Soenneker.Lemlist.OpenApiClient.Models.TeamSlackWebhook SlackWebhook { get => _explicitNullValueSlackWebhook; set { _explicitNullValueSlackWebhook = value; AdditionalData?.Remove("slackWebhook"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slackWebhook"); else _explicitNullProperties?.Remove("slackWebhook"); } }
-        private global::Soenneker.Lemlist.OpenApiClient.Models.TeamSlackWebhook _explicitNullValueSlackWebhook = default!;
-#endif
         /// <summary>User IDs in this team</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -194,7 +182,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "agency", n => { Agency = n.GetStringValue(); } },
                 { "beta", n => { Beta = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -206,7 +194,6 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
                 { "invitedUsers", n => { InvitedUsers = n.GetCollectionOfObjectValues<global::Soenneker.Lemlist.OpenApiClient.Models.TeamInvitedUsersItem>(global::Soenneker.Lemlist.OpenApiClient.Models.TeamInvitedUsersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "pictureId", n => { PictureId = n.GetStringValue(); } },
-                { "slackWebhook", n => { SlackWebhook = n.GetObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.TeamSlackWebhook>(global::Soenneker.Lemlist.OpenApiClient.Models.TeamSlackWebhook.CreateFromDiscriminatorValue); } },
                 { "userIds", n => { UserIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "users", n => { Users = n.GetCollectionOfObjectValues<global::Soenneker.Lemlist.OpenApiClient.Models.TeamUsersItem>(global::Soenneker.Lemlist.OpenApiClient.Models.TeamUsersItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -228,7 +215,6 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Lemlist.OpenApiClient.Models.TeamInvitedUsersItem>("invitedUsers", InvitedUsers);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("pictureId", PictureId);
-            writer.WriteObjectValue<global::Soenneker.Lemlist.OpenApiClient.Models.TeamSlackWebhook>("slackWebhook", SlackWebhook);
             writer.WriteCollectionOfPrimitiveValues<string>("userIds", UserIds);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Lemlist.OpenApiClient.Models.TeamUsersItem>("users", Users);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

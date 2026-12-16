@@ -1551,10 +1551,6 @@
                       "campaignId": "cam_7BE8IZRaqahU44Wp6"
                     }
                   ],
-                  "slackWebhook": {
-                    "url": "https://hooks.slack.com/services/T123456789/B123456789/*some-id*",
-                    "failCounter": 1
-                  },
                   "beta": [
                     "outreachQueue",
                     "crmSyncApiSalesforce",
@@ -32629,20 +32625,6 @@
                 "example": "The authentication you supplied is incorrect"
               }
             }
-          },
-          "403": {
-            "description": "The Reports dashboards endpoints are not enabled for your team yet",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReportDashboardError"
-                },
-                "example": {
-                  "error": "Beta is not enabled",
-                  "code": "BETA_NOT_ENABLED"
-                }
-              }
-            }
           }
         }
       },
@@ -32817,25 +32799,15 @@
             }
           },
           "403": {
-            "description": "The endpoints are not enabled for your team, or \u0060visibility\u0060 is \u0060everyone\u0060 without the \u0022Create views for the team\u0022 permission",
+            "description": "\u0060visibility\u0060 is \u0060everyone\u0060 and the API key\u0027s user does not have the \u0022Create views for the team\u0022 permission. Nothing is created.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReportDashboardError"
                 },
-                "examples": {
-                  "BETA_NOT_ENABLED": {
-                    "value": {
-                      "error": "Beta is not enabled",
-                      "code": "BETA_NOT_ENABLED"
-                    }
-                  },
-                  "ENTITY_VIEW_TEAM_NOT_ALLOWED": {
-                    "value": {
-                      "error": "You do not have the permission to create or edit dashboards shared with the team",
-                      "code": "ENTITY_VIEW_TEAM_NOT_ALLOWED"
-                    }
-                  }
+                "example": {
+                  "error": "You do not have the permission to create or edit dashboards shared with the team",
+                  "code": "ENTITY_VIEW_TEAM_NOT_ALLOWED"
                 }
               }
             }
@@ -33079,20 +33051,6 @@
                   "$ref": "#/components/schemas/ResponseError"
                 },
                 "example": "The authentication you supplied is incorrect"
-              }
-            }
-          },
-          "403": {
-            "description": "The Reports dashboards endpoints are not enabled for your team yet",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReportDashboardError"
-                },
-                "example": {
-                  "error": "Beta is not enabled",
-                  "code": "BETA_NOT_ENABLED"
-                }
               }
             }
           },
@@ -35544,9 +35502,6 @@
               "type": "string"
             },
             "description": "Beta features enabled for the team"
-          },
-          "slackWebhook": {
-            "$ref": "#/components/schemas/TeamSlackWebhook"
           },
           "invitedUsers": {
             "type": "array",
@@ -41125,21 +41080,6 @@
           }
         },
         "description": "Counters that belong to no messaging channel \u2014 API-driven and manual activities, fused to mirror the single entry of the in-app channel filter."
-      },
-      "TeamSlackWebhook": {
-        "type": "object",
-        "properties": {
-          "url": {
-            "type": "string",
-            "description": "Slack webhook URL for notifications",
-            "x-client-original-format": "uri"
-          },
-          "failCounter": {
-            "type": "integer",
-            "description": "Number of consecutive failed notifications"
-          }
-        },
-        "description": "Slack webhooks configured for the team"
       },
       "TeamInvitedUsersItem": {
         "type": "object",
