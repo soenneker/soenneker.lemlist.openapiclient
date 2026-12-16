@@ -6,6 +6,7 @@ using Soenneker.Lemlist.OpenApiClient.V2.Campaigns;
 using Soenneker.Lemlist.OpenApiClient.V2.Contacts;
 using Soenneker.Lemlist.OpenApiClient.V2.Crm;
 using Soenneker.Lemlist.OpenApiClient.V2.Enrichments;
+using Soenneker.Lemlist.OpenApiClient.V2.Reports;
 using Soenneker.Lemlist.OpenApiClient.V2.Tasks;
 using Soenneker.Lemlist.OpenApiClient.V2.Unsubscribes;
 using Soenneker.Lemlist.OpenApiClient.V2.UserGroups;
@@ -40,6 +41,11 @@ namespace Soenneker.Lemlist.OpenApiClient.V2
         public global::Soenneker.Lemlist.OpenApiClient.V2.Enrichments.EnrichmentsRequestBuilder Enrichments
         {
             get => new global::Soenneker.Lemlist.OpenApiClient.V2.Enrichments.EnrichmentsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The reports property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.V2.Reports.ReportsRequestBuilder Reports
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.V2.Reports.ReportsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The tasks property</summary>
         public global::Soenneker.Lemlist.OpenApiClient.V2.Tasks.TasksRequestBuilder Tasks

@@ -16,7 +16,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Campaigns.Item.Export.Item.Email
     public partial class EmailRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Lemlist.OpenApiClient.campaigns.item.export.item.email.item collection</summary>
-        /// <param name="position">The email address to send the export URL to when the export is done</param>
+        /// <param name="position">The email address to send the export URL to when the export is done. It must be the email of a member of your team, or a sending address of one of its connected mailboxes.</param>
         /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Campaigns.Item.Export.Item.Email.Item.WithEmailItemRequestBuilder"/></returns>
         public global::Soenneker.Lemlist.OpenApiClient.Campaigns.Item.Export.Item.Email.Item.WithEmailItemRequestBuilder this[string position]
         {

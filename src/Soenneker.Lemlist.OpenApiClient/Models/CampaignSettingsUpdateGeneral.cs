@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Lemlist.OpenApiClient.Models
 {
     /// <summary>
-    /// Sequence sharing and unsubscribe link.
+    /// Labels, sequence sharing and unsubscribe link.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CampaignSettingsUpdateGeneral : IParsable
@@ -20,6 +20,8 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("addUnsubscribeLink") is null) { _explicitNullValueAddUnsubscribeLink = default!; _explicitNullProperties?.Remove("addUnsubscribeLink"); }
             else if (parseNode.GetChildNode("addUnsubscribeLink") is { } nullNodeAddUnsubscribeLink && nullNodeAddUnsubscribeLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AddUnsubscribeLink = null;
+            if (parseNode.GetChildNode("labels") is null) { _explicitNullValueLabels = default!; _explicitNullProperties?.Remove("labels"); }
+            else if (parseNode.GetChildNode("labels") is { } nullNodeLabels && nullNodeLabels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Labels = null;
             if (parseNode.GetChildNode("sequenceSharing") is null) { _explicitNullValueSequenceSharing = default!; _explicitNullProperties?.Remove("sequenceSharing"); }
             else if (parseNode.GetChildNode("sequenceSharing") is { } nullNodeSequenceSharing && nullNodeSequenceSharing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SequenceSharing = null;
             if (parseNode.GetChildNode("unsubscribeLinkText") is null) { _explicitNullValueUnsubscribeLinkText = default!; _explicitNullProperties?.Remove("unsubscribeLinkText"); }
@@ -31,6 +33,16 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <summary>Whether emails end with an unsubscribe link.</summary>
         public bool? AddUnsubscribeLink { get => _explicitNullValueAddUnsubscribeLink; set { _explicitNullValueAddUnsubscribeLink = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("addUnsubscribeLink"); else _explicitNullProperties?.Remove("addUnsubscribeLink"); } }
         private bool? _explicitNullValueAddUnsubscribeLink = default!;
+        /// <summary>The labels of the campaign. The list replaces the current labels: to add one, send the current labels plus the new one. `[]` removes them all. Each item is a label id (`lbl_…`) or a label name. A name matches a campaign label of the team, case ignored, or creates one. An id that is no campaign label of the team answers `400` `CAMPAIGN_SETTINGS_LABEL_NOT_FOUND`, and nothing is written.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Labels { get => _explicitNullValueLabels; set { _explicitNullValueLabels = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("labels"); else _explicitNullProperties?.Remove("labels"); } }
+        private List<string>? _explicitNullValueLabels = default!;
+#nullable restore
+#else
+        public List<string> Labels { get => _explicitNullValueLabels; set { _explicitNullValueLabels = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("labels"); else _explicitNullProperties?.Remove("labels"); } }
+        private List<string> _explicitNullValueLabels = default!;
+#endif
         /// <summary>Whether the sequence has a public share link.</summary>
         public bool? SequenceSharing { get => _explicitNullValueSequenceSharing; set { _explicitNullValueSequenceSharing = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sequenceSharing"); else _explicitNullProperties?.Remove("sequenceSharing"); } }
         private bool? _explicitNullValueSequenceSharing = default!;
@@ -63,9 +75,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "addUnsubscribeLink", n => { AddUnsubscribeLink = n.GetBoolValue(); } },
+                { "labels", n => { Labels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "sequenceSharing", n => { SequenceSharing = n.GetBoolValue(); } },
                 { "unsubscribeLinkText", n => { UnsubscribeLinkText = n.GetStringValue(); } },
                 { "unsubscribeMode", n => { UnsubscribeMode = n.GetEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.CampaignSettingsUpdateGeneralUnsubscribeMode>(); } },
@@ -79,6 +92,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("addUnsubscribeLink", AddUnsubscribeLink);
+            writer.WriteCollectionOfPrimitiveValues<string>("labels", Labels);
             writer.WriteBoolValue("sequenceSharing", SequenceSharing);
             writer.WriteStringValue("unsubscribeLinkText", UnsubscribeLinkText);
             writer.WriteEnumValue<global::Soenneker.Lemlist.OpenApiClient.Models.CampaignSettingsUpdateGeneralUnsubscribeMode>("unsubscribeMode", UnsubscribeMode);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -1644,6 +1644,306 @@
         }
       }
     },
+    "/team/invitations": {
+      "post": {
+        "tags": [
+          "Team"
+        ],
+        "summary": "Invite Team Members",
+        "description": "Invite up to 100 email addresses into the team in one call, each with its own role, seat and user groups. The answer holds one result per address, in the order sent: a refusal of one address stays in its result and the other addresses are still invited. An \u0060admin\u0060 role, or a custom role that grants billing, waits for the team\u0027s admins to confirm it by email (one email for the whole call); the invitee joins as \u0060member\u0060 until they do. A \u0060paying\u0060 seat takes one of the team\u0027s purchased seats; this endpoint never buys seats. A \u0060groupIds\u0060 entry joins the invitee into that user group when they accept; only a team admin may grant one, and the team must hold the user groups plan (Enterprise).",
+        "operationId": "PostTeamInvitations",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostTeamInvitationsRequest"
+              },
+              "example": {
+                "invitations": [
+                  {
+                    "email": "jane@acme.com",
+                    "seat": "free"
+                  },
+                  {
+                    "email": "john@acme.com",
+                    "role": "admin",
+                    "seat": "paying",
+                    "groupIds": [
+                      "ugr_A1B2C3D4E5F6G7H8I"
+                    ]
+                  },
+                  {
+                    "email": "sam@acme.com",
+                    "role": "rol_A1B2C3D4E5F6G7H8J",
+                    "seat": "paying"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "One result per address, in the order sent, with the \u0060seat\u0060 its invitation holds and the \u0060groupIds\u0060 it carries. \u0060invited: true\u0060 with \u0060status\u0060 \u0060active\u0060 (the invitation is sent) or \u0060pending-approval\u0060 (the role waits for the admins). \u0060invited: false\u0060 with \u0060reason\u0060 \u0060already-in-team\u0060 or \u0060already-invited\u0060 when there is nothing new to send (\u0060status: pending-approval\u0060 when the existing invitation\u0027s role still waits). \u0060invited: false\u0060 with \u0060code\u0060 and \u0060error\u0060 when that address is refused: \u0060no-email\u0060 (invalid address), \u0060USER_EMAIL_NOT_VERIFIED\u0060 (the inviter\u0027s address is not verified), \u0060invite-limit-reached\u0060 or \u0060guest-limit-reached\u0060 (the team\u0027s invitation or free-user limit), \u0060invalid-email-domain\u0060, \u0060user-locked-to-sso\u0060, \u0060sso-invite-error\u0060 or \u0060already-has-sso\u0060 (the team\u0027s SSO domain rules), \u0060invite-in-progress\u0060 (another invitation is being sent for this team), \u0060no-paid-seat-available\u0060 (another call took the last paid seat meanwhile), \u0060TEAM_INVITATIONS_EMAIL_FAILED\u0060 (the invitation is recorded but its email failed: a retry answers \u0060already-invited\u0060), or \u0060INTERNAL_ERROR\u0060 (any other failure).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostTeamInvitations200Response"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "email": "jane@acme.com",
+                      "role": "member",
+                      "invited": true,
+                      "status": "active",
+                      "seat": "free"
+                    },
+                    {
+                      "email": "john@acme.com",
+                      "role": "admin",
+                      "invited": true,
+                      "status": "pending-approval",
+                      "seat": "paying",
+                      "groupIds": [
+                        "ugr_A1B2C3D4E5F6G7H8I"
+                      ]
+                    },
+                    {
+                      "email": "sam@acme.com",
+                      "role": "rol_A1B2C3D4E5F6G7H8J",
+                      "invited": false,
+                      "code": "invalid-email-domain",
+                      "error": "The team email domain rules refuse this address: it must use a domain the team verified for its SSO"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Nothing is sent. \u0060ROUTE_BAD_REQUEST\u0060: the body has no \u0060invitations\u0060 array, an empty one, an entry is malformed (an \u0060email\u0060 or \u0060role\u0060 that is not a string, longer than 400 characters or holding \u0060\u003C\u0060/\u0060\u003E\u0060, a \u0060groupIds\u0060 id not shaped \u0060ugr_...\u0060, more than 100 \u0060groupIds\u0060) or has no \u0060seat\u0060 or one other than \u0060paying\u0060/\u0060free\u0060, or it holds more than 100 entries. \u0060invalid-role\u0060: a role is neither \u0060member\u0060, \u0060admin\u0060 nor a \u0060rol_...\u0060 id of this team; a team off Enterprise answers 403 \u0060custom-roles-plan-required\u0060 for any \u0060rol_...\u0060 id. \u0060user-groups-not-found\u0060: a well-formed \u0060groupIds\u0060 entry is not a user group of this team.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostTeamInvitations400Response"
+                },
+                "example": {
+                  "error": "This role does not belong to this team: use a built-in role (member, admin) or a role id of the team (rol_...)",
+                  "code": "invalid-role"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key (plain text), or an API key with no linked user (JSON body carrying \u0060ROUTE_UNAUTHORIZED\u0060).",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostTeamInvitations401Response"
+                },
+                "example": {
+                  "error": "No user found for this api key",
+                  "code": "ROUTE_UNAUTHORIZED"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "402": {
+            "description": "The endpoint requires at least the Email Pro plan",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "route is available starting emailPro plan"
+              }
+            }
+          },
+          "403": {
+            "description": "Nothing is sent. \u0060USER_EDIT_NOT_ALLOWED\u0060: a role other than \u0060member\u0060 needs the \u0022Edit roles\u0022 permission, which only team admins hold. \u0060custom-roles-plan-required\u0060: a custom role (\u0060rol_...\u0060) needs the team\u0027s Enterprise plan. \u0060paying-seat-not-allowed\u0060: only a team admin may invite on a \u0060paying\u0060 seat. \u0060user-groups-not-allowed\u0060: only a team admin may grant a user group. \u0060user-groups-plan-required\u0060: the team does not hold the user groups plan (Enterprise). \u0060not-member\u0060: the API key\u0027s author is not a member of the team.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostTeamInvitations403Response"
+                },
+                "example": {
+                  "error": "Granting this role needs the \u0022Edit roles\u0022 permission: ask a team admin",
+                  "code": "USER_EDIT_NOT_ALLOWED"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "404": {
+            "description": "\u0060team-not-found\u0060 - the team no longer exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostTeamInvitations404Response"
+                },
+                "example": {
+                  "error": "Team not found",
+                  "code": "team-not-found"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed - this endpoint only accepts POST",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostTeamInvitations405Response"
+                },
+                "example": {
+                  "error": "Route bad method",
+                  "code": "ROUTE_BAD_METHOD"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "409": {
+            "description": "Nothing is sent. \u0060no-paid-seat-available\u0060: the call asks more \u0060paying\u0060 seats than the team has left. This endpoint never buys seats: buy more in the billing settings, or invite some as \u0060free\u0060.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostTeamInvitations409Response"
+                },
+                "example": {
+                  "error": "Not enough paid seats left for these invitations: buy seats in the billing settings, or invite some as free users",
+                  "code": "no-paid-seat-available"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded - 20 requests per 2 seconds per API key"
+          }
+        }
+      }
+    },
+    "/team/roles": {
+      "get": {
+        "tags": [
+          "Team"
+        ],
+        "summary": "Get Team Roles",
+        "description": "List the roles an invitation may carry: the built-in \u0060admin\u0060 and \u0060member\u0060, then the team\u0027s custom roles by name, each with the \u0060id\u0060 Invite Team Members takes. Custom roles are listed whatever the plan; inviting with one needs the Enterprise plan.",
+        "operationId": "GetTeamRoles",
+        "responses": {
+          "200": {
+            "description": "Built-in roles first, then custom roles sorted by name. \u0060needsApproval\u0060 is \u0060true\u0060 when an invitation with that role waits for the team\u0027s admins to confirm it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetTeamRoles200Response"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "admin",
+                      "name": "admin",
+                      "builtIn": true,
+                      "needsApproval": true
+                    },
+                    {
+                      "id": "member",
+                      "name": "member",
+                      "builtIn": true,
+                      "needsApproval": false
+                    },
+                    {
+                      "id": "rol_A1B2C3D4E5F6G7H8J",
+                      "name": "SDR",
+                      "builtIn": false,
+                      "needsApproval": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key (plain text), or an API key with no linked user (JSON body carrying \u0060ROUTE_UNAUTHORIZED\u0060).",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetTeamRoles401Response"
+                },
+                "example": {
+                  "error": "No user found for this api key",
+                  "code": "ROUTE_UNAUTHORIZED"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "402": {
+            "description": "The endpoint requires at least the Email Pro plan",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "route is available starting emailPro plan"
+              }
+            }
+          },
+          "404": {
+            "description": "\u0060team-not-found\u0060 - the team no longer exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetTeamRoles404Response"
+                },
+                "example": {
+                  "error": "Team not found",
+                  "code": "team-not-found"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed - this endpoint only accepts GET",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetTeamRoles405Response"
+                },
+                "example": {
+                  "error": "Route bad method",
+                  "code": "ROUTE_BAD_METHOD"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded - 20 requests per 2 seconds per API key"
+          }
+        }
+      }
+    },
     "/team/senders": {
       "get": {
         "tags": [
@@ -2882,7 +3182,7 @@
                   "general": {
                     "labels": [
                       {
-                        "id": "lab_aHYwTgdfZU1GpO47A",
+                        "id": "lbl_5R7jG92q5meFzTdCY",
                         "name": "Outbound"
                       }
                     ],
@@ -3087,7 +3387,7 @@
                   "general": {
                     "labels": [
                       {
-                        "id": "lab_aHYwTgdfZU1GpO47A",
+                        "id": "lbl_5R7jG92q5meFzTdCY",
                         "name": "Outbound"
                       }
                     ],
@@ -3172,7 +3472,7 @@
             }
           },
           "400": {
-            "description": "The body is not valid: an unknown field, a read-only field, a wrong value or an empty body. \u0060details.issues\u0060 lists every refused field. Also \u0060CAMPAIGN_INVALID_SENDER_STRATEGY\u0060, \u0060WRONG_PARAM_CAMPAIGN_ID\u0060 and \u0060CAMPAIGN_SETTINGS_END_DATE_IN_PAST\u0060 (the end date must be in the future, unless left unchanged).",
+            "description": "The body is not valid: an unknown field, a read-only field, a wrong value or an empty body. \u0060details.issues\u0060 lists every refused field. Also \u0060CAMPAIGN_INVALID_SENDER_STRATEGY\u0060, \u0060WRONG_PARAM_CAMPAIGN_ID\u0060, \u0060CAMPAIGN_SETTINGS_END_DATE_IN_PAST\u0060 (the end date must be in the future, unless left unchanged) and \u0060CAMPAIGN_SETTINGS_LABEL_NOT_FOUND\u0060 (a label id that is no campaign label of the team).",
             "content": {
               "application/json": {
                 "schema": {
@@ -3184,7 +3484,7 @@
                   "details": {
                     "issues": [
                       {
-                        "field": "general.labels",
+                        "field": "general.sequenceId",
                         "code": "CAMPAIGN_SETTINGS_READ_ONLY_FIELD",
                         "message": "Read-only: returned by GET, not writable with PATCH"
                       },
@@ -3250,7 +3550,7 @@
             }
           },
           "409": {
-            "description": "The campaign cannot take the change. \u0060CAMPAIGN_SETTINGS_ESP_MATCHING_UNAVAILABLE\u0060: ESP matching needs at least one active mailbox in the team. \u0060CAMPAIGN_SETTINGS_AUTO_REVIEW_REQUIRES_CTD\u0060: auto-review needs a custom tracking domain, or open and click tracking off. \u0060CAMPAIGN_AI_DISCONTINUED\u0060: the campaign is an AI campaign that is no longer supported. Nothing is written.",
+            "description": "The campaign cannot take the change. \u0060CAMPAIGN_SETTINGS_ESP_MATCHING_UNAVAILABLE\u0060: ESP matching needs at least one active mailbox in the team. \u0060CAMPAIGN_SETTINGS_AUTO_REVIEW_REQUIRES_CTD\u0060: auto-review needs a custom tracking domain, or open and click tracking off. \u0060CAMPAIGN_AI_DISCONTINUED\u0060: the campaign is an AI campaign that is no longer supported. \u0060CAMPAIGN_SETTINGS_LABELS_BUSY\u0060: labels of the team are being created at the same time, try again. Nothing is written.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4505,7 +4805,7 @@
           "Campaigns"
         ],
         "summary": "Set Email for Campaign Export Notification",
-        "description": "Set an email address for a given export. When the export is done, an email with the download URL will be sent to the address provided.",
+        "description": "Set an email address for a given export. When the export is done, an email with the download URL will be sent to the address provided.\n\nThe address must belong to your team: the email of one of its members, or a sending address of one of its connected mailboxes, whatever its case. Any other address is refused with a \u0060400\u0060 and nothing is stored.",
         "operationId": "PutCampaignsByCampaignIdExportByExportIdEmailByEmail",
         "responses": {
           "200": {
@@ -4541,13 +4841,32 @@
             }
           },
           "400": {
-            "description": "Bad team",
+            "description": "Invalid campaign id, invalid email, or an email that belongs to no member and no mailbox of your team",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ResponseError"
+                  "$ref": "#/components/schemas/PutCampaignsByCampaignIdExportByExportIdEmailByEmail400Response"
                 },
-                "example": "Bad team"
+                "examples": {
+                  "invalidCampaignId": {
+                    "summary": "Invalid campaign id",
+                    "value": {
+                      "error": "Invalid campaign id"
+                    }
+                  },
+                  "invalidEmail": {
+                    "summary": "Invalid email",
+                    "value": {
+                      "error": "Invalid email"
+                    }
+                  },
+                  "emailOutsideTeam": {
+                    "summary": "Email outside the team",
+                    "value": {
+                      "error": "The email must belong to a member or a mailbox of your team"
+                    }
+                  }
+                }
               }
             }
           },
@@ -4600,7 +4919,7 @@
         {
           "name": "email",
           "in": "path",
-          "description": "The email address to send the export URL to when the export is done",
+          "description": "The email address to send the export URL to when the export is done. It must be the email of a member of your team, or a sending address of one of its connected mailboxes.",
           "required": true,
           "schema": {
             "type": "string",
@@ -32212,6 +32531,588 @@
         }
       ]
     },
+    "/v2/reports/dashboards": {
+      "get": {
+        "tags": [
+          "Reports dashboards"
+        ],
+        "summary": "List Report Dashboards",
+        "description": "Lists the API key user\u0027s Reports dashboards in their team: the tabs of their Reports bar, in order, then the rest of their library (the dashboards they can open but have not pinned).\n\nThe five built-in lemlist tabs (\u0060isSystem\u0060) come first and keep their place. A team that never opened Reports gets them on its first call, as on its first visit of the page. The bar is personal: each member orders their own tabs.",
+        "operationId": "ListReportDashboards",
+        "responses": {
+          "200": {
+            "description": "The dashboards",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListReportDashboards200Response"
+                },
+                "example": {
+                  "data": {
+                    "dashboards": [
+                      {
+                        "id": "rpd_ExAmPlE0Ov5Gt1Ab2",
+                        "name": "Overview",
+                        "pinned": true,
+                        "isSystem": true,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE0Ov5Gt1Ab2"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE0Ca6Hu2Bc3",
+                        "name": "Campaigns",
+                        "pinned": true,
+                        "isSystem": true,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE0Ca6Hu2Bc3"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE0Ac7Iv3Cd4",
+                        "name": "Activity",
+                        "pinned": true,
+                        "isSystem": true,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE0Ac7Iv3Cd4"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE0Te8Jw4De5",
+                        "name": "Team",
+                        "pinned": true,
+                        "isSystem": true,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE0Te8Jw4De5"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE0Cl9Kx5Ef6",
+                        "name": "Calls",
+                        "pinned": true,
+                        "isSystem": true,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE0Cl9Kx5Ef6"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE2Hs8Lm3Tz5",
+                        "name": "SDR weekly",
+                        "pinned": true,
+                        "isSystem": false,
+                        "visibility": "me",
+                        "createdByMe": true,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE2Hs8Lm3Tz5"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE3Cv9Nb4Yx6",
+                        "name": "Pipeline review",
+                        "pinned": false,
+                        "isSystem": false,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE3Cv9Nb4Yx6"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key. An API key with no user attached answers \u0060{ \u0022error\u0022: \u0022Route unauthorized\u0022, \u0022code\u0022: \u0022ROUTE_UNAUTHORIZED\u0022 }\u0060 in JSON instead: a Reports bar belongs to a user.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          },
+          "403": {
+            "description": "The Reports dashboards endpoints are not enabled for your team yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportDashboardError"
+                },
+                "example": {
+                  "error": "Beta is not enabled",
+                  "code": "BETA_NOT_ENABLED"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Reports dashboards"
+        ],
+        "summary": "Create Report Dashboard",
+        "description": "Creates a Reports dashboard with its widgets and filters for the API key\u0027s user, pins it as the last tab of their Reports bar, and returns its \u0060url\u0060.\n\nWidgets are laid out in the order given: each takes the next columns from left to right on a 12-column grid, goes back to the left edge when it no longer fits, and sits right below the widgets already in those columns. Each widget takes its default size and settings, as when added from the Reports page; \u0060width\u0060 is the only size setting, raised to the widget\u0027s minimum when below it.\n\nFilters take ids. An id the team does not hold answers \u0060404\u0060 with \u0060DASHBOARD_FILTER_NOT_FOUND\u0060, and the message names it. Without \u0060filters.timePeriod\u0060, the dashboard shows the last 30 days (\u0060P30day\u0060), rolled forward each time it opens.\n\n\u0060visibility: \u0022everyone\u0022\u0060 shares the dashboard with the team and needs the \u0022Create views for the team\u0022 permission. A team holds up to 200 dashboards. Everything is checked before the dashboard is written: a refused call creates nothing.",
+        "operationId": "CreateReportDashboard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReportDashboardRequest"
+              },
+              "examples": {
+                "calls": {
+                  "summary": "A calls dashboard over the last 30 days",
+                  "value": {
+                    "name": "Team calls",
+                    "icon": "far fa-phone",
+                    "filters": {
+                      "timePeriod": {
+                        "code": "P30day"
+                      },
+                      "campaignIds": [
+                        "cam_ExAmPlE5Qw2Er6Ty9"
+                      ]
+                    },
+                    "widgets": [
+                      {
+                        "template": "callKpi"
+                      },
+                      {
+                        "template": "callActivityByBdr",
+                        "width": 6
+                      },
+                      {
+                        "template": "bestTimeToCall",
+                        "width": 6
+                      }
+                    ]
+                  }
+                },
+                "window": {
+                  "summary": "A shared dashboard over fixed days",
+                  "value": {
+                    "name": "Q1 outreach",
+                    "visibility": "everyone",
+                    "filters": {
+                      "timePeriod": {
+                        "from": "2026-01-01",
+                        "to": "2026-03-31"
+                      },
+                      "userIds": [
+                        "usr_ExAmPlE8Ui4Op7As3"
+                      ]
+                    },
+                    "widgets": [
+                      {
+                        "template": "outreachSummary"
+                      },
+                      {
+                        "template": "outreachVolumeOverTime",
+                        "slot": "week"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Dashboard created and pinned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateReportDashboard201Response"
+                },
+                "example": {
+                  "data": {
+                    "dashboard": {
+                      "id": "rpd_ExAmPlE1Rp7Kd2Wq4",
+                      "name": "Team calls",
+                      "pinned": true,
+                      "isSystem": false,
+                      "visibility": "me",
+                      "createdByMe": true,
+                      "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE1Rp7Kd2Wq4",
+                      "widgets": [
+                        {
+                          "id": "rwi_ExAmPlE1Zx8Cv3Bn6",
+                          "template": "callKpi",
+                          "x": 0,
+                          "y": 0,
+                          "w": 12,
+                          "h": 3
+                        },
+                        {
+                          "id": "rwi_ExAmPlE2Mq7Wn4Er5",
+                          "template": "callActivityByBdr",
+                          "x": 0,
+                          "y": 3,
+                          "w": 6,
+                          "h": 6
+                        },
+                        {
+                          "id": "rwi_ExAmPlE3Ty6Ui2Op9",
+                          "template": "bestTimeToCall",
+                          "x": 6,
+                          "y": 3,
+                          "w": 6,
+                          "h": 6
+                        }
+                      ],
+                      "filters": {
+                        "labelIds": [],
+                        "campaignIds": [
+                          "cam_ExAmPlE5Qw2Er6Ty9"
+                        ],
+                        "userIds": [],
+                        "channels": [],
+                        "timePeriod": {
+                          "code": "P30day",
+                          "from": "2026-02-13T00:00:00.000Z",
+                          "to": "2026-03-15T23:59:59.999Z"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body: an unknown key or template, a value out of bounds, a name that is unsafe or empty once trimmed, a period with both \u0060code\u0060 and \u0060from\u0060/\u0060to\u0060, or \u0060from\u0060 after \u0060to\u0060",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportDashboardError"
+                },
+                "examples": {
+                  "VALIDATION_ERROR": {
+                    "value": {
+                      "error": "Validation error",
+                      "code": "VALIDATION_ERROR"
+                    }
+                  },
+                  "WRONG_PARAM_SAFE_STRING": {
+                    "value": {
+                      "error": "Parameter is not a safe string",
+                      "code": "WRONG_PARAM_SAFE_STRING"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key. An API key with no user attached answers \u0060{ \u0022error\u0022: \u0022Route unauthorized\u0022, \u0022code\u0022: \u0022ROUTE_UNAUTHORIZED\u0022 }\u0060 in JSON instead: a Reports bar belongs to a user.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          },
+          "403": {
+            "description": "The endpoints are not enabled for your team, or \u0060visibility\u0060 is \u0060everyone\u0060 without the \u0022Create views for the team\u0022 permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportDashboardError"
+                },
+                "examples": {
+                  "BETA_NOT_ENABLED": {
+                    "value": {
+                      "error": "Beta is not enabled",
+                      "code": "BETA_NOT_ENABLED"
+                    }
+                  },
+                  "ENTITY_VIEW_TEAM_NOT_ALLOWED": {
+                    "value": {
+                      "error": "You do not have the permission to create or edit dashboards shared with the team",
+                      "code": "ENTITY_VIEW_TEAM_NOT_ALLOWED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "A filter id the team does not hold; the message names each one",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportDashboardError"
+                },
+                "example": {
+                  "error": "Filter values not found in this team: cam_ExAmPlE9Zz1Yy2Xx3",
+                  "code": "DASHBOARD_FILTER_NOT_FOUND"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The team already holds 200 dashboards",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportDashboardError"
+                },
+                "example": {
+                  "error": "You can\u0027t have more than 200 dashboards per team",
+                  "code": "DASHBOARD_MAX_PER_TEAM_REACHED"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Dashboard created and pinned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateReportDashboard201Response"
+                },
+                "example": {
+                  "data": {
+                    "dashboard": {
+                      "id": "rpd_ExAmPlE1Rp7Kd2Wq4",
+                      "name": "Team calls",
+                      "pinned": true,
+                      "isSystem": false,
+                      "visibility": "me",
+                      "createdByMe": true,
+                      "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE1Rp7Kd2Wq4",
+                      "widgets": [
+                        {
+                          "id": "rwi_ExAmPlE1Zx8Cv3Bn6",
+                          "template": "callKpi",
+                          "x": 0,
+                          "y": 0,
+                          "w": 12,
+                          "h": 3
+                        },
+                        {
+                          "id": "rwi_ExAmPlE2Mq7Wn4Er5",
+                          "template": "callActivityByBdr",
+                          "x": 0,
+                          "y": 3,
+                          "w": 6,
+                          "h": 6
+                        },
+                        {
+                          "id": "rwi_ExAmPlE3Ty6Ui2Op9",
+                          "template": "bestTimeToCall",
+                          "x": 6,
+                          "y": 3,
+                          "w": 6,
+                          "h": 6
+                        }
+                      ],
+                      "filters": {
+                        "labelIds": [],
+                        "campaignIds": [
+                          "cam_ExAmPlE5Qw2Er6Ty9"
+                        ],
+                        "userIds": [],
+                        "channels": [],
+                        "timePeriod": {
+                          "code": "P30day",
+                          "from": "2026-02-13T00:00:00.000Z",
+                          "to": "2026-03-15T23:59:59.999Z"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        }
+      }
+    },
+    "/v2/reports/dashboards/reorder": {
+      "post": {
+        "tags": [
+          "Reports dashboards"
+        ],
+        "summary": "Reorder Report Dashboards",
+        "description": "Puts dashboards first in the API key user\u0027s Reports bar, right after the built-in lemlist tabs, in the order given. The other tabs keep their order behind them. A dashboard given but not pinned yet is pinned; no tab is hidden. Only the user\u0027s own bar changes.\n\nTake the ids from [List Report Dashboards](/api-reference/endpoints/report-dashboards/list-report-dashboards). Built-in tabs keep their place: giving one answers \u0060400\u0060 with \u0060DASHBOARD_REORDER_BUILT_IN_TAB\u0060. An id that is not a dashboard the user sees in this team answers \u0060404\u0060 with \u0060DASHBOARD_REORDER_NOT_FOUND\u0060. Both messages name the ids, and a refused call changes nothing.",
+        "operationId": "ReorderReportDashboards",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReorderReportDashboardsRequest"
+              },
+              "example": {
+                "dashboardIds": [
+                  "rpd_ExAmPlE1Rp7Kd2Wq4",
+                  "rpd_ExAmPlE2Hs8Lm3Tz5"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The dashboards in their new order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReorderReportDashboards200Response"
+                },
+                "example": {
+                  "data": {
+                    "dashboards": [
+                      {
+                        "id": "rpd_ExAmPlE0Ov5Gt1Ab2",
+                        "name": "Overview",
+                        "pinned": true,
+                        "isSystem": true,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE0Ov5Gt1Ab2"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE0Ca6Hu2Bc3",
+                        "name": "Campaigns",
+                        "pinned": true,
+                        "isSystem": true,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE0Ca6Hu2Bc3"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE0Ac7Iv3Cd4",
+                        "name": "Activity",
+                        "pinned": true,
+                        "isSystem": true,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE0Ac7Iv3Cd4"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE0Te8Jw4De5",
+                        "name": "Team",
+                        "pinned": true,
+                        "isSystem": true,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE0Te8Jw4De5"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE0Cl9Kx5Ef6",
+                        "name": "Calls",
+                        "pinned": true,
+                        "isSystem": true,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE0Cl9Kx5Ef6"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE1Rp7Kd2Wq4",
+                        "name": "Team calls",
+                        "pinned": true,
+                        "isSystem": false,
+                        "visibility": "me",
+                        "createdByMe": true,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE1Rp7Kd2Wq4"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE2Hs8Lm3Tz5",
+                        "name": "SDR weekly",
+                        "pinned": true,
+                        "isSystem": false,
+                        "visibility": "me",
+                        "createdByMe": true,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE2Hs8Lm3Tz5"
+                      },
+                      {
+                        "id": "rpd_ExAmPlE3Cv9Nb4Yx6",
+                        "name": "Pipeline review",
+                        "pinned": false,
+                        "isSystem": false,
+                        "visibility": "everyone",
+                        "createdByMe": false,
+                        "url": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE3Cv9Nb4Yx6"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, or a built-in tab given",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportDashboardError"
+                },
+                "examples": {
+                  "VALIDATION_ERROR": {
+                    "value": {
+                      "error": "Validation error",
+                      "code": "VALIDATION_ERROR"
+                    }
+                  },
+                  "DASHBOARD_REORDER_BUILT_IN_TAB": {
+                    "value": {
+                      "error": "Built-in tabs keep their place and cannot be moved: rpd_ExAmPlE0Ov5Gt1Ab2",
+                      "code": "DASHBOARD_REORDER_BUILT_IN_TAB"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key. An API key with no user attached answers \u0060{ \u0022error\u0022: \u0022Route unauthorized\u0022, \u0022code\u0022: \u0022ROUTE_UNAUTHORIZED\u0022 }\u0060 in JSON instead: a Reports bar belongs to a user.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          },
+          "403": {
+            "description": "The Reports dashboards endpoints are not enabled for your team yet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportDashboardError"
+                },
+                "example": {
+                  "error": "Beta is not enabled",
+                  "code": "BETA_NOT_ENABLED"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "An id is not a dashboard the user sees in this team",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportDashboardError"
+                },
+                "example": {
+                  "error": "Dashboards not found: rpd_ExAmPlE3Cv9Nb4Yx6",
+                  "code": "DASHBOARD_REORDER_NOT_FOUND"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/workflows": {
       "post": {
         "tags": [
@@ -39406,6 +40307,362 @@
         },
         "description": "A column a view of the list can show."
       },
+      "ReportDashboard": {
+        "required": [
+          "id",
+          "name",
+          "pinned",
+          "isSystem",
+          "visibility",
+          "createdByMe",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Dashboard id",
+            "example": "rpd_ExAmPlE1Rp7Kd2Wq4"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name shown on its tab",
+            "example": "Team calls"
+          },
+          "pinned": {
+            "type": "boolean",
+            "description": "Shown as a tab of the user\u0027s bar. \u0060false\u0060: in their library only"
+          },
+          "isSystem": {
+            "type": "boolean",
+            "description": "One of the five built-in lemlist tabs (Overview, Campaigns, Activity, Team, Calls), which keep their place in the bar"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/ViewVisibility"
+          },
+          "createdByMe": {
+            "type": "boolean",
+            "description": "Created by the API key\u0027s user"
+          },
+          "url": {
+            "type": "string",
+            "description": "Opens the dashboard in lemlist",
+            "example": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE1Rp7Kd2Wq4",
+            "x-client-original-format": "uri"
+          }
+        },
+        "description": "A Reports dashboard as the API key\u0027s user sees it: a tab of their Reports bar, or a dashboard of their library."
+      },
+      "ReportDashboardCreated": {
+        "required": [
+          "id",
+          "name",
+          "pinned",
+          "isSystem",
+          "visibility",
+          "createdByMe",
+          "url",
+          "widgets",
+          "filters"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Dashboard id",
+            "example": "rpd_ExAmPlE1Rp7Kd2Wq4"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name shown on its tab",
+            "example": "Team calls"
+          },
+          "pinned": {
+            "type": "boolean",
+            "description": "Shown as a tab of the user\u0027s bar. \u0060false\u0060: in their library only"
+          },
+          "isSystem": {
+            "type": "boolean",
+            "description": "One of the five built-in lemlist tabs (Overview, Campaigns, Activity, Team, Calls), which keep their place in the bar"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/ViewVisibility"
+          },
+          "createdByMe": {
+            "type": "boolean",
+            "description": "Created by the API key\u0027s user"
+          },
+          "url": {
+            "type": "string",
+            "description": "Opens the dashboard in lemlist",
+            "example": "https://app.lemlist.com/teams/tea_ExAmPlE7Gh3Jk8Lp1/reports-dashboards/rpd_ExAmPlE1Rp7Kd2Wq4",
+            "x-client-original-format": "uri"
+          },
+          "widgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportDashboardWidget"
+            },
+            "description": "The widgets in the order given, with their place on the grid"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/ReportDashboardFilters"
+          }
+        },
+        "description": "A dashboard just created: its tab, then its widgets as laid out and its stored filters."
+      },
+      "ReportDashboardWidget": {
+        "required": [
+          "id",
+          "template",
+          "x",
+          "y",
+          "w",
+          "h"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Widget id",
+            "example": "rwi_ExAmPlE1Zx8Cv3Bn6"
+          },
+          "template": {
+            "type": "string",
+            "description": "The widget, as \u0060widgets[].template\u0060 takes it",
+            "example": "callKpi"
+          },
+          "x": {
+            "type": "integer",
+            "description": "First column, from 0",
+            "example": 0
+          },
+          "y": {
+            "type": "integer",
+            "description": "First row, from 0",
+            "example": 0
+          },
+          "w": {
+            "type": "integer",
+            "description": "Width in columns, out of 12",
+            "example": 12
+          },
+          "h": {
+            "type": "integer",
+            "description": "Height in rows",
+            "example": 3
+          }
+        },
+        "description": "A widget of a dashboard and its place on the 12-column grid."
+      },
+      "ReportDashboardFilters": {
+        "required": [
+          "labelIds",
+          "campaignIds",
+          "userIds",
+          "channels",
+          "timePeriod"
+        ],
+        "type": "object",
+        "properties": {
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "campaignIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "userIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "roleIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Present when the dashboard filters on roles"
+          },
+          "userGroupIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Present when the dashboard filters on user groups"
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportDashboardFiltersChannelsItem"
+            },
+            "description": "Empty on a dashboard the API creates: each widget keeps its own channel filter"
+          },
+          "timePeriod": {
+            "$ref": "#/components/schemas/ReportDashboardFiltersTimePeriod"
+          }
+        },
+        "description": "The filters every widget of the dashboard reads, as stored."
+      },
+      "ReportDashboardFiltersInput": {
+        "type": "object",
+        "properties": {
+          "timePeriod": {
+            "$ref": "#/components/schemas/ReportDashboardTimePeriodInput"
+          },
+          "campaignIds": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "pattern": "^cam_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Restrict to these campaigns"
+          },
+          "labelIds": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "pattern": "^lbl_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Restrict to the campaigns holding these labels"
+          },
+          "userIds": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "pattern": "^usr_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Restrict to these team members"
+          },
+          "roleIds": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Restrict to the team members holding these roles: \u0060admin\u0060, \u0060member\u0060 or a custom role id (\u0060rol_\u2026\u0060)"
+          },
+          "userGroupIds": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "pattern": "^ugr_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Restrict to the current members of these user groups"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The filters every widget of the dashboard reads. Each list is optional; an id the team does not hold refuses the call."
+      },
+      "ReportDashboardTimePeriodInput": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ReportDashboardTimePeriodInputCode"
+          },
+          "from": {
+            "type": "string",
+            "description": "A calendar day, resolved in the user\u0027s timezone (\u00602026-03-01\u0060), or an ISO 8601 datetime with its offset (\u00602026-03-01T09:00:00\u002B01:00\u0060)",
+            "example": "2026-01-01"
+          },
+          "to": {
+            "type": "string",
+            "description": "A calendar day, resolved in the user\u0027s timezone (\u00602026-03-01\u0060), or an ISO 8601 datetime with its offset (\u00602026-03-01T09:00:00\u002B01:00\u0060)",
+            "example": "2026-03-31"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The dashboard period: either \u0060code\u0060, or both \u0060from\u0060 and \u0060to\u0060, \u0060from\u0060 not after \u0060to\u0060. Omitted: \u0060P30day\u0060."
+      },
+      "ReportDashboardWidgetInput": {
+        "required": [
+          "template"
+        ],
+        "type": "object",
+        "properties": {
+          "template": {
+            "$ref": "#/components/schemas/ReportDashboardWidgetInputTemplate"
+          },
+          "width": {
+            "$ref": "#/components/schemas/ReportDashboardWidgetInputWidth"
+          },
+          "slot": {
+            "$ref": "#/components/schemas/ReportDashboardWidgetInputSlot"
+          },
+          "mode": {
+            "maxLength": 200,
+            "type": "string",
+            "description": "Display mode of a widget that offers several"
+          },
+          "channelFilter": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "description": "Restrict the widget to these channels, e.g. \u0060[\u0022email\u0022, \u0022linkedin\u0022]\u0060"
+          },
+          "callStatusFilter": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "description": "Restrict a call widget to these call statuses"
+          },
+          "filter": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "description": "Widget-specific filter values, e.g. lead states"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Rows a table or leaderboard widget shows"
+          },
+          "sortBy": {
+            "maxLength": 200,
+            "type": "string",
+            "description": "Column a table widget is sorted by"
+          },
+          "sortDirection": {
+            "$ref": "#/components/schemas/ReportDashboardWidgetInputSortDirection"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A widget to add, with its default settings unless set here. Each option applies to the widgets that support it."
+      },
+      "ReportDashboardError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Human-readable explanation of the failure"
+          },
+          "code": {
+            "type": "string",
+            "description": "Machine-readable error code, stable across releases"
+          }
+        },
+        "description": "Error envelope returned by the Reports dashboards endpoints."
+      },
       "DuplicateGroupListResponseMeta": {
         "type": "object",
         "properties": {
@@ -40271,6 +41528,16 @@
       "CampaignSettingsUpdateGeneral": {
         "type": "object",
         "properties": {
+          "labels": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "The labels of the campaign. The list replaces the current labels: to add one, send the current labels plus the new one. \u0060[]\u0060 removes them all. Each item is a label id (\u0060lbl_\u2026\u0060) or a label name. A name matches a campaign label of the team, case ignored, or creates one. An id that is no campaign label of the team answers \u0060400\u0060 \u0060CAMPAIGN_SETTINGS_LABEL_NOT_FOUND\u0060, and nothing is written."
+          },
           "sequenceSharing": {
             "type": "boolean",
             "description": "Whether the sequence has a public share link."
@@ -40289,7 +41556,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Sequence sharing and unsubscribe link."
+        "description": "Labels, sequence sharing and unsubscribe link."
       },
       "CampaignSettingsUpdateSenders": {
         "type": "object",
@@ -42598,6 +43865,28 @@
           }
         }
       },
+      "ReportDashboardFiltersTimePeriod": {
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ReportDashboardFiltersTimePeriodCode"
+          },
+          "from": {
+            "type": "string",
+            "description": "Start of the window, in UTC",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "description": "End of the window, in UTC",
+            "format": "date-time"
+          }
+        }
+      },
       "DuplicateGroupCountsResponseDataContact": {
         "type": "object",
         "properties": {
@@ -43562,6 +44851,144 @@
           }
         }
       },
+      "PostTeamInvitationsRequest": {
+        "required": [
+          "invitations"
+        ],
+        "type": "object",
+        "properties": {
+          "invitations": {
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostTeamInvitationsRequestInvitationsItem"
+            },
+            "description": "The people to invite, one entry per address."
+          }
+        }
+      },
+      "PostTeamInvitations200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PostTeamInvitations200ResponseDataItem"
+            }
+          }
+        }
+      },
+      "PostTeamInvitations400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PostTeamInvitations401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PostTeamInvitations403Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PostTeamInvitations404Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PostTeamInvitations405Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PostTeamInvitations409Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "GetTeamRoles200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetTeamRoles200ResponseDataItem"
+            }
+          }
+        }
+      },
+      "GetTeamRoles401Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "GetTeamRoles404Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "GetTeamRoles405Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
       "GetTeamCrmUsers400Response": {
         "type": "object",
         "properties": {
@@ -44393,6 +45820,14 @@
           },
           "status": {
             "$ref": "#/components/schemas/PutCampaignsByCampaignIdExportByExportIdEmailByEmail200ResponseStatus"
+          }
+        }
+      },
+      "PutCampaignsByCampaignIdExportByExportIdEmailByEmail400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
           }
         }
       },
@@ -51630,6 +53065,93 @@
           }
         }
       },
+      "ListReportDashboards200Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ListReportDashboards200ResponseData"
+          }
+        }
+      },
+      "CreateReportDashboardRequest": {
+        "required": [
+          "name",
+          "widgets"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string",
+            "description": "Name shown on the tab, 1 to 80 characters once trimmed.",
+            "example": "Team calls"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/ViewIcon"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/ViewVisibility"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/ReportDashboardFiltersInput"
+          },
+          "widgets": {
+            "maxItems": 60,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportDashboardWidgetInput"
+            },
+            "description": "The widgets, in reading order."
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateReportDashboard201Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CreateReportDashboard201ResponseData"
+          }
+        }
+      },
+      "ReorderReportDashboardsRequest": {
+        "required": [
+          "dashboardIds"
+        ],
+        "type": "object",
+        "properties": {
+          "dashboardIds": {
+            "maxItems": 200,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "pattern": "^rpd_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "The dashboards to put first, in that order"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReorderReportDashboards200Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ReorderReportDashboards200ResponseData"
+          }
+        }
+      },
       "PostWorkflowsRequest": {
         "type": "object",
         "properties": {
@@ -53442,6 +54964,90 @@
         },
         "description": "\u0060null\u0060 until the team saves its self-recovery configuration for the first time.",
         "nullable": true
+      },
+      "PostTeamInvitationsRequestInvitationsItem": {
+        "required": [
+          "email",
+          "seat"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The email address to invite."
+          },
+          "role": {
+            "type": "string",
+            "description": "\u0060member\u0060 (default), \u0060admin\u0060, or the id of one of the team\u0027s custom roles (\u0060rol_...\u0060, listed by Get Team Roles). Any role other than \u0060member\u0060 needs the \u0022Edit roles\u0022 permission, which only team admins hold; a custom role needs the team\u0027s Enterprise plan."
+          },
+          "seat": {
+            "$ref": "#/components/schemas/PostTeamInvitationsRequestInvitationsItemSeat"
+          },
+          "groupIds": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "User groups of this team, by \u0060ugr_...\u0060 id. Only a team admin may grant one, and the team must hold the user groups plan (Enterprise)."
+          }
+        }
+      },
+      "PostTeamInvitations200ResponseDataItem": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The address as stored: lowercase and trimmed, without its \u0060\u002Btag\u0060."
+          },
+          "role": {
+            "type": "string",
+            "description": "The role the invitation grants. For \u0060already-invited\u0060, the role of the invitation already pending, which may differ from the one sent."
+          },
+          "invited": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PostTeamInvitations200ResponseDataItemStatus"
+          },
+          "seat": {
+            "$ref": "#/components/schemas/PostTeamInvitations200ResponseDataItemSeat"
+          },
+          "groupIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The user groups the invitation carries, as \u0060ugr_...\u0060 ids. For \u0060already-invited\u0060, those of the pending invitation; absent for \u0060already-in-team\u0060, for a refused address, or when it carries none."
+          },
+          "reason": {
+            "$ref": "#/components/schemas/PostTeamInvitations200ResponseDataItemReason"
+          },
+          "code": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "GetTeamRoles200ResponseDataItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "What \u0060role\u0060 takes on an invitation: \u0060admin\u0060, \u0060member\u0060 or a \u0060rol_...\u0060 id."
+          },
+          "name": {
+            "type": "string"
+          },
+          "builtIn": {
+            "type": "boolean"
+          },
+          "needsApproval": {
+            "type": "boolean"
+          }
+        }
       },
       "PatchCampaignsByCampaignIdRequestAiFeatures": {
         "type": "object",
@@ -56200,6 +57806,47 @@
           "url": {
             "type": "string",
             "description": "Opens the list on the copy"
+          }
+        }
+      },
+      "ListReportDashboards200ResponseData": {
+        "required": [
+          "dashboards"
+        ],
+        "type": "object",
+        "properties": {
+          "dashboards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportDashboard"
+            },
+            "description": "The tabs of the bar in order, then the dashboards of the library"
+          }
+        }
+      },
+      "CreateReportDashboard201ResponseData": {
+        "required": [
+          "dashboard"
+        ],
+        "type": "object",
+        "properties": {
+          "dashboard": {
+            "$ref": "#/components/schemas/ReportDashboardCreated"
+          }
+        }
+      },
+      "ReorderReportDashboards200ResponseData": {
+        "required": [
+          "dashboards"
+        ],
+        "type": "object",
+        "properties": {
+          "dashboards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportDashboard"
+            },
+            "description": "The tabs of the bar in order, then the dashboards of the library"
           }
         }
       },
@@ -63332,6 +64979,389 @@
         "description": "\u00601\u0060 ascending, \u0060-1\u0060 descending",
         "example": 1
       },
+      "ReportDashboardFiltersChannelsItem": {
+        "enum": [
+          "email",
+          "linkedin",
+          "phone",
+          "others"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ReportDashboardFiltersChannelsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "email",
+              "name": "Email"
+            },
+            {
+              "value": "linkedin",
+              "name": "Linkedin"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "others",
+              "name": "Others"
+            }
+          ]
+        }
+      },
+      "ReportDashboardTimePeriodInputCode": {
+        "enum": [
+          "T1day",
+          "T1week",
+          "P7day",
+          "P30day",
+          "P90day",
+          "T1month",
+          "T1year",
+          "L1month",
+          "L1year"
+        ],
+        "type": "string",
+        "description": "A relative period, rolled forward each time the dashboard opens: \u0060T\u0060 this (\u0060T1month\u0060: this month), \u0060P\u0060 the last (\u0060P30day\u0060: the last 30 days), \u0060L\u0060 the previous (\u0060L1month\u0060: last month)",
+        "example": "P30day",
+        "x-ms-enum": {
+          "name": "ReportDashboardTimePeriodInputCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "T1day",
+              "name": "T1Day"
+            },
+            {
+              "value": "T1week",
+              "name": "T1Week"
+            },
+            {
+              "value": "P7day",
+              "name": "P7Day"
+            },
+            {
+              "value": "P30day",
+              "name": "P30Day"
+            },
+            {
+              "value": "P90day",
+              "name": "P90Day"
+            },
+            {
+              "value": "T1month",
+              "name": "T1Month"
+            },
+            {
+              "value": "T1year",
+              "name": "T1Year"
+            },
+            {
+              "value": "L1month",
+              "name": "L1Month"
+            },
+            {
+              "value": "L1year",
+              "name": "L1Year"
+            }
+          ]
+        }
+      },
+      "ReportDashboardWidgetInputTemplate": {
+        "enum": [
+          "outreachSummary",
+          "outreachVolumeOverTime",
+          "campaignLeaderboard",
+          "channelPerformance",
+          "leadIssues",
+          "teamLeaderBoard",
+          "teamLeaderBoardFunnel",
+          "activityBreakdownByRepAndChannel",
+          "repTrendsOverTime",
+          "sendingCapacityByRep",
+          "totalMessagesSent",
+          "messagesSentOverTime",
+          "activitiesOverTime",
+          "clickedRepliedInterestedOverTime",
+          "totalClickedRepliedInterested",
+          "teamSendingCapacity",
+          "outreachKpi",
+          "leadEngagementRecap",
+          "leadEngagementOverTime",
+          "leadChurnOverTime",
+          "leadEngagementPerformanceCohort",
+          "campaignPerformance",
+          "emailSenderPerformance",
+          "campaignLeadsWidget",
+          "emailPerformance",
+          "linkedinPerformance",
+          "whatsappPerformance",
+          "smsPerformance",
+          "callKpi",
+          "callPerformance",
+          "callFunnelByContact",
+          "callActivityVolume",
+          "callActivityByBdr",
+          "callDurationVolume",
+          "callDurationByBdr",
+          "bestTimeToCall",
+          "callStatusSummary",
+          "callFunnelPerLead",
+          "connectRateOverTime",
+          "connectRateByPhoneNumber",
+          "taskOverview",
+          "taskPerformanceByRep",
+          "weeklyCohortBreakdown",
+          "campaignsPerformance",
+          "crossCampaignStepPerformance"
+        ],
+        "type": "string",
+        "description": "Widget to add, among those of the Reports page:\n- \u0060outreachSummary\u0060: leads attempted, delivered, engaged, replied and interested, with the change vs the previous period.\n- \u0060outreachVolumeOverTime\u0060: outreach volume over time.\n- \u0060campaignLeaderboard\u0060: best campaigns and campaigns needing attention, by reply and interested rate.\n- \u0060channelPerformance\u0060: funnel compared across channels.\n- \u0060leadIssues\u0060: bounced, not interested and unsubscribed leads.\n- \u0060teamLeaderBoard\u0060: reps ranked by their lead funnel.\n- \u0060teamLeaderBoardFunnel\u0060: the team funnel, from attempted to interested.\n- \u0060activityBreakdownByRepAndChannel\u0060: activity counts per rep and channel.\n- \u0060repTrendsOverTime\u0060: each rep\u0027s funnel over time.\n- \u0060teamSendingCapacity\u0060 / \u0060sendingCapacityByRep\u0060: average daily sends vs the daily sending limits, for the team or per rep.\n- \u0060totalMessagesSent\u0060 / \u0060messagesSentOverTime\u0060: email and LinkedIn messages sent, in total or over time.\n- \u0060activitiesOverTime\u0060: sending activities over time, by activity type.\n- \u0060clickedRepliedInterestedOverTime\u0060 / \u0060totalClickedRepliedInterested\u0060: lead activities over time, or in total.\n- \u0060outreachKpi\u0060: activity counts per outreach action (email, LinkedIn invite, message and visit, WhatsApp, SMS, call), with the change vs the previous period.\n- \u0060leadEngagementRecap\u0060 / \u0060leadEngagementOverTime\u0060: the lead funnel, in total or over time.\n- \u0060leadChurnOverTime\u0060: leads not delivered, not interested or unsubscribed over time.\n- \u0060leadEngagementPerformanceCohort\u0060: the lead funnel by first-contact cohort.\n- \u0060campaignPerformance\u0060: the lead funnel per campaign.\n- \u0060emailSenderPerformance\u0060: sending performance per sender.\n- \u0060campaignLeadsWidget\u0060: the leads of a campaign; set \u0060filters.campaignIds\u0060.\n- \u0060emailPerformance\u0060 / \u0060linkedinPerformance\u0060 / \u0060whatsappPerformance\u0060 / \u0060smsPerformance\u0060: the activity card of each channel, counted per message.\n- \u0060callKpi\u0060: calls attempted and connected, positive connects and time on calls, with the change vs the previous period.\n- \u0060callPerformance\u0060: outbound calls attempted, connected and positive connects.\n- \u0060callFunnelByContact\u0060: contacts called, connected and positive.\n- \u0060callActivityVolume\u0060 / \u0060callActivityByBdr\u0060: calls over time, for the team or per rep.\n- \u0060callDurationVolume\u0060 / \u0060callDurationByBdr\u0060: call duration over time, or calling performance per rep.\n- \u0060connectRateOverTime\u0060: connect rate per rep over time.\n- \u0060connectRateByPhoneNumber\u0060: calling performance per calling number.\n- \u0060bestTimeToCall\u0060: calls by day of the week and hour.\n- \u0060callStatusSummary\u0060: calls by status.\n- \u0060callFunnelPerLead\u0060: the latest call of each lead.\n- \u0060taskOverview\u0060 / \u0060taskPerformanceByRep\u0060: open, overdue, done and ignored tasks, for the team or per rep.\n- \u0060weeklyCohortBreakdown\u0060 / \u0060campaignsPerformance\u0060 / \u0060crossCampaignStepPerformance\u0060: campaign funnel breakdowns.",
+        "example": "callKpi",
+        "x-ms-enum": {
+          "name": "ReportDashboardWidgetInputTemplate",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "outreachSummary",
+              "name": "OutreachSummary"
+            },
+            {
+              "value": "outreachVolumeOverTime",
+              "name": "OutreachVolumeOverTime"
+            },
+            {
+              "value": "campaignLeaderboard",
+              "name": "CampaignLeaderboard"
+            },
+            {
+              "value": "channelPerformance",
+              "name": "ChannelPerformance"
+            },
+            {
+              "value": "leadIssues",
+              "name": "LeadIssues"
+            },
+            {
+              "value": "teamLeaderBoard",
+              "name": "TeamLeaderBoard"
+            },
+            {
+              "value": "teamLeaderBoardFunnel",
+              "name": "TeamLeaderBoardFunnel"
+            },
+            {
+              "value": "activityBreakdownByRepAndChannel",
+              "name": "ActivityBreakdownByRepAndChannel"
+            },
+            {
+              "value": "repTrendsOverTime",
+              "name": "RepTrendsOverTime"
+            },
+            {
+              "value": "sendingCapacityByRep",
+              "name": "SendingCapacityByRep"
+            },
+            {
+              "value": "totalMessagesSent",
+              "name": "TotalMessagesSent"
+            },
+            {
+              "value": "messagesSentOverTime",
+              "name": "MessagesSentOverTime"
+            },
+            {
+              "value": "activitiesOverTime",
+              "name": "ActivitiesOverTime"
+            },
+            {
+              "value": "clickedRepliedInterestedOverTime",
+              "name": "ClickedRepliedInterestedOverTime"
+            },
+            {
+              "value": "totalClickedRepliedInterested",
+              "name": "TotalClickedRepliedInterested"
+            },
+            {
+              "value": "teamSendingCapacity",
+              "name": "TeamSendingCapacity"
+            },
+            {
+              "value": "outreachKpi",
+              "name": "OutreachKpi"
+            },
+            {
+              "value": "leadEngagementRecap",
+              "name": "LeadEngagementRecap"
+            },
+            {
+              "value": "leadEngagementOverTime",
+              "name": "LeadEngagementOverTime"
+            },
+            {
+              "value": "leadChurnOverTime",
+              "name": "LeadChurnOverTime"
+            },
+            {
+              "value": "leadEngagementPerformanceCohort",
+              "name": "LeadEngagementPerformanceCohort"
+            },
+            {
+              "value": "campaignPerformance",
+              "name": "CampaignPerformance"
+            },
+            {
+              "value": "emailSenderPerformance",
+              "name": "EmailSenderPerformance"
+            },
+            {
+              "value": "campaignLeadsWidget",
+              "name": "CampaignLeadsWidget"
+            },
+            {
+              "value": "emailPerformance",
+              "name": "EmailPerformance"
+            },
+            {
+              "value": "linkedinPerformance",
+              "name": "LinkedinPerformance"
+            },
+            {
+              "value": "whatsappPerformance",
+              "name": "WhatsappPerformance"
+            },
+            {
+              "value": "smsPerformance",
+              "name": "SmsPerformance"
+            },
+            {
+              "value": "callKpi",
+              "name": "CallKpi"
+            },
+            {
+              "value": "callPerformance",
+              "name": "CallPerformance"
+            },
+            {
+              "value": "callFunnelByContact",
+              "name": "CallFunnelByContact"
+            },
+            {
+              "value": "callActivityVolume",
+              "name": "CallActivityVolume"
+            },
+            {
+              "value": "callActivityByBdr",
+              "name": "CallActivityByBdr"
+            },
+            {
+              "value": "callDurationVolume",
+              "name": "CallDurationVolume"
+            },
+            {
+              "value": "callDurationByBdr",
+              "name": "CallDurationByBdr"
+            },
+            {
+              "value": "bestTimeToCall",
+              "name": "BestTimeToCall"
+            },
+            {
+              "value": "callStatusSummary",
+              "name": "CallStatusSummary"
+            },
+            {
+              "value": "callFunnelPerLead",
+              "name": "CallFunnelPerLead"
+            },
+            {
+              "value": "connectRateOverTime",
+              "name": "ConnectRateOverTime"
+            },
+            {
+              "value": "connectRateByPhoneNumber",
+              "name": "ConnectRateByPhoneNumber"
+            },
+            {
+              "value": "taskOverview",
+              "name": "TaskOverview"
+            },
+            {
+              "value": "taskPerformanceByRep",
+              "name": "TaskPerformanceByRep"
+            },
+            {
+              "value": "weeklyCohortBreakdown",
+              "name": "WeeklyCohortBreakdown"
+            },
+            {
+              "value": "campaignsPerformance",
+              "name": "CampaignsPerformance"
+            },
+            {
+              "value": "crossCampaignStepPerformance",
+              "name": "CrossCampaignStepPerformance"
+            }
+          ]
+        }
+      },
+      "ReportDashboardWidgetInputWidth": {
+        "enum": [
+          4,
+          6,
+          8,
+          12
+        ],
+        "type": "integer",
+        "description": "Columns out of 12. Omitted: the widget\u0027s default width. Below the widget\u0027s minimum: raised to it",
+        "example": 6
+      },
+      "ReportDashboardWidgetInputSlot": {
+        "enum": [
+          "hour",
+          "day",
+          "week",
+          "month",
+          "year"
+        ],
+        "type": "string",
+        "description": "Time bucket of an over-time widget",
+        "x-ms-enum": {
+          "name": "ReportDashboardWidgetInputSlot",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "hour",
+              "name": "Hour"
+            },
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            },
+            {
+              "value": "year",
+              "name": "Year"
+            }
+          ]
+        }
+      },
+      "ReportDashboardWidgetInputSortDirection": {
+        "enum": [
+          1,
+          -1
+        ],
+        "type": "integer",
+        "description": "\u00601\u0060 ascending, \u0060-1\u0060 descending"
+      },
       "ViewConditionValueRelativeDateMode": {
         "enum": [
           "this",
@@ -64355,6 +66385,63 @@
         ],
         "type": "integer",
         "description": "\u00601\u0060 ascending, \u0060-1\u0060 descending"
+      },
+      "ReportDashboardFiltersTimePeriodCode": {
+        "enum": [
+          "T1day",
+          "T1week",
+          "P7day",
+          "P30day",
+          "P90day",
+          "T1month",
+          "T1year",
+          "L1month",
+          "L1year"
+        ],
+        "type": "string",
+        "description": "The relative period, when the dashboard has one: \u0060from\u0060 and \u0060to\u0060 then roll forward each time it opens",
+        "x-ms-enum": {
+          "name": "ReportDashboardFiltersTimePeriodCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "T1day",
+              "name": "T1Day"
+            },
+            {
+              "value": "T1week",
+              "name": "T1Week"
+            },
+            {
+              "value": "P7day",
+              "name": "P7Day"
+            },
+            {
+              "value": "P30day",
+              "name": "P30Day"
+            },
+            {
+              "value": "P90day",
+              "name": "P90Day"
+            },
+            {
+              "value": "T1month",
+              "name": "T1Month"
+            },
+            {
+              "value": "T1year",
+              "name": "T1Year"
+            },
+            {
+              "value": "L1month",
+              "name": "L1Month"
+            },
+            {
+              "value": "L1year",
+              "name": "L1Year"
+            }
+          ]
+        }
       },
       "CampaignSettingsSendersEspRoutingGmail": {
         "enum": [
@@ -68190,6 +70277,92 @@
           "B"
         ],
         "type": "string"
+      },
+      "PostTeamInvitationsRequestInvitationsItemSeat": {
+        "enum": [
+          "paying",
+          "free"
+        ],
+        "type": "string",
+        "description": "\u0060paying\u0060 reserves one of the team\u0027s purchased seats: the invitee can send campaigns. Only a team admin may ask for it. \u0060free\u0060 joins the invitee as a free user, who cannot send campaigns and counts against the team\u0027s free-user limit. On a plan billed per team rather than per seat, every invitee gets the seat whatever this says, and its result answers \u0060seat: \u0022paying\u0022\u0060.",
+        "x-ms-enum": {
+          "name": "PostTeamInvitationsRequestInvitationsItemSeat",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "paying",
+              "name": "Paying"
+            },
+            {
+              "value": "free",
+              "name": "Free"
+            }
+          ]
+        }
+      },
+      "PostTeamInvitations200ResponseDataItemStatus": {
+        "enum": [
+          "active",
+          "pending-approval"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostTeamInvitations200ResponseDataItemStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "active",
+              "name": "Active"
+            },
+            {
+              "value": "pending-approval",
+              "name": "PendingApproval"
+            }
+          ]
+        }
+      },
+      "PostTeamInvitations200ResponseDataItemSeat": {
+        "enum": [
+          "paying",
+          "free"
+        ],
+        "type": "string",
+        "description": "The seat the invitation holds. Absent for an address already in the team, or refused.",
+        "x-ms-enum": {
+          "name": "PostTeamInvitations200ResponseDataItemSeat",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "paying",
+              "name": "Paying"
+            },
+            {
+              "value": "free",
+              "name": "Free"
+            }
+          ]
+        }
+      },
+      "PostTeamInvitations200ResponseDataItemReason": {
+        "enum": [
+          "already-in-team",
+          "already-invited"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PostTeamInvitations200ResponseDataItemReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "already-in-team",
+              "name": "AlreadyInTeam"
+            },
+            {
+              "value": "already-invited",
+              "name": "AlreadyInvited"
+            }
+          ]
+        }
       },
       "PatchCampaignsByCampaignIdRequestOnRepliedCampaignProgress": {
         "enum": [
@@ -73692,6 +75865,25 @@
         }
       ],
       "description": "A/B test state for this step. \u0060true\u0060 while the test runs (leads are split between variant A and B); \u0060\u0022A\u0022\u0060 or \u0060\u0022B\u0022\u0060 once a winner is selected (all remaining leads receive the winning template); absent/false when there is no A/B test."
+    },
+    "ReportDashboardCreatedAllOf2": {
+      "required": [
+        "widgets",
+        "filters"
+      ],
+      "type": "object",
+      "properties": {
+        "widgets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ReportDashboardWidget"
+          },
+          "description": "The widgets in the order given, with their place on the grid"
+        },
+        "filters": {
+          "$ref": "#/components/schemas/ReportDashboardFilters"
+        }
+      }
     },
     "DuplicateGroupListResponseMetaAllOf2": {
       "type": "object",

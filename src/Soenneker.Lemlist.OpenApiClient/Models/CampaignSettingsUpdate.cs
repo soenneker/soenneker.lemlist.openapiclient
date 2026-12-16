@@ -60,7 +60,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         public global::Soenneker.Lemlist.OpenApiClient.Models.CampaignSettingsUpdateAutomation Automation { get => _explicitNullValueAutomation; set { _explicitNullValueAutomation = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("automation"); else _explicitNullProperties?.Remove("automation"); } }
         private global::Soenneker.Lemlist.OpenApiClient.Models.CampaignSettingsUpdateAutomation _explicitNullValueAutomation = default!;
 #endif
-        /// <summary>Sequence sharing and unsubscribe link.</summary>
+        /// <summary>Labels, sequence sharing and unsubscribe link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Lemlist.OpenApiClient.Models.CampaignSettingsUpdateGeneral? General { get => _explicitNullValueGeneral; set { _explicitNullValueGeneral = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("general"); else _explicitNullProperties?.Remove("general"); } }

@@ -7,6 +7,8 @@ using Soenneker.Lemlist.OpenApiClient.Models;
 using Soenneker.Lemlist.OpenApiClient.Team.Credits;
 using Soenneker.Lemlist.OpenApiClient.Team.CrmUsers;
 using Soenneker.Lemlist.OpenApiClient.Team.DynamicSenderExclusions;
+using Soenneker.Lemlist.OpenApiClient.Team.Invitations;
+using Soenneker.Lemlist.OpenApiClient.Team.Roles;
 using Soenneker.Lemlist.OpenApiClient.Team.Senders;
 using System.Collections.Generic;
 using System.IO;
@@ -35,6 +37,16 @@ namespace Soenneker.Lemlist.OpenApiClient.Team
         public global::Soenneker.Lemlist.OpenApiClient.Team.DynamicSenderExclusions.DynamicSenderExclusionsRequestBuilder DynamicSenderExclusions
         {
             get => new global::Soenneker.Lemlist.OpenApiClient.Team.DynamicSenderExclusions.DynamicSenderExclusionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The invitations property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.Team.Invitations.InvitationsRequestBuilder Invitations
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.Team.Invitations.InvitationsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The roles property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.Team.Roles.RolesRequestBuilder Roles
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.Team.Roles.RolesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The senders property</summary>
         public global::Soenneker.Lemlist.OpenApiClient.Team.Senders.SendersRequestBuilder Senders
