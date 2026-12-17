@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Lemlist.OpenApiClient.V2.Reports.Dashboards;
+using Soenneker.Lemlist.OpenApiClient.V2.Reports.Widgets;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Reports
         public global::Soenneker.Lemlist.OpenApiClient.V2.Reports.Dashboards.DashboardsRequestBuilder Dashboards
         {
             get => new global::Soenneker.Lemlist.OpenApiClient.V2.Reports.Dashboards.DashboardsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The widgets property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.V2.Reports.Widgets.WidgetsRequestBuilder Widgets
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.V2.Reports.Widgets.WidgetsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Lemlist.OpenApiClient.V2.Reports.ReportsRequestBuilder"/> and sets the default values.

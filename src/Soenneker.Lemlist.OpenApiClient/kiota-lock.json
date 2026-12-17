@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "FC93F89CD3DC1063CC418F7B76812CAF3DFFF1B14E5BBB654882DE3C23C3CFA36E80A6396EF95ABA1CD6104FB9F543254B46066D28138C2FB487454F5941A358",
+  "descriptionHash": "5FAFA6E470015EC8ABADE6B9014EF6BC889B9682D84C6E5873608B0D69D11E04E92A6A9B9C3FF8CB7208474003D854CD78B7A5022233E869F81BE179AFC34387",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "LemlistOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Lemlist.OpenApiClient",

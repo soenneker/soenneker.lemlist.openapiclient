@@ -33071,258 +33071,50 @@
         }
       }
     },
-    "/workflows": {
+    "/v2/reports/widgets/query": {
       "post": {
         "tags": [
-          "Workflows"
+          "Reports dashboards"
         ],
-        "summary": "Create a workflow",
-        "description": "Creates a draft workflow and applies the operations to it, all or none: nothing is created if one fails. Requires the Workflows beta.",
-        "operationId": "PostWorkflows",
+        "summary": "Get Report Widget Data",
+        "description": "Runs one Reports widget for a period and filters, and answers its figures as the Reports page computes them. The widget does not need to be on a dashboard, and nothing is saved. The lemlist MCP server serves the same query as the \u0060get_report_widget_data\u0060 tool.\n\nThe call reads as the API key user: only the campaigns they see are counted, and the period is resolved in their timezone unless \u0060timezone\u0060 names one. A key that names no user reads as the team\u0027s first member.\n\nThe answer says what was counted: \u0060period\u0060 gives the window resolved, \u0060appliedFilters\u0060 names each filter value applied, and \u0060ignoredFilters\u0060 lists the filters sent that the widget does not read, for example \u0060campaignIds\u0060 on \u0060teamSendingCapacity\u0060 or \u0060channels\u0060 on \u0060teamLeaderBoard\u0060. \u0060widgetData.data\u0060 holds the figures; its shape depends on \u0060template\u0060.\n\nLong tables are cut: \u0060campaignsPerformance\u0060, \u0060weeklyCohortBreakdown\u0060, \u0060callDurationByBdr\u0060, \u0060connectRateByPhoneNumber\u0060, \u0060sendingCapacityByRep\u0060, \u0060taskPerformanceByRep\u0060 answer 100 rows at most, and \u0060truncated\u0060 gives the total. They keep the campaigns with the most leads attempted, the reps or numbers with the most calls placed, the reps with the most tasks done, the latest cohorts, or the first reps by name on \u0060sendingCapacityByRep\u0060. \u0060callFunnelPerLead\u0060 answers the 100 leads called most recently, \u0060widgetData.data.totalItems\u0060 counting them all. Narrow the filters or the period to read the rest.\n\nA team runs at most 30 widget queries per minute, this endpoint and the MCP tool together. Past it, the call answers \u0060429\u0060 with \u0060RATE_LIMIT_EXCEEDED\u0060. A call refused with \u0060400\u0060 or \u0060403\u0060 does not count.",
+        "operationId": "GetReportWidgetData",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PostWorkflowsRequest"
+                "$ref": "#/components/schemas/GetReportWidgetDataRequest"
               },
-              "example": {
-                "operations": [
-                  {
-                    "op": "setTrigger",
-                    "type": "leadReplied"
-                  },
-                  {
-                    "op": "addStep",
-                    "type": "classifyReply"
-                  }
-                ]
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflows201Response"
-                },
-                "example": {
-                  "data": {
-                    "workflow": {
-                      "_id": "wfl_Example000000001",
-                      "name": "Tag replies",
-                      "status": "draft",
-                      "trigger": {
-                        "type": "leadReplied",
-                        "config": {}
+              "examples": {
+                "Relative period": {
+                  "value": {
+                    "template": "teamLeaderBoard",
+                    "filters": {
+                      "timePeriod": {
+                        "code": "L30day"
                       },
-                      "steps": [
-                        {
-                          "id": "wfs_Example000000001",
-                          "type": "classifyReply",
-                          "config": {}
-                        }
+                      "campaignIds": [
+                        "cam_ExAmPlEVW1ySnPyQi"
+                      ],
+                      "channels": [
+                        "email"
                       ]
-                    },
-                    "issues": [
-                      {
-                        "code": "stepIncomplete",
-                        "stepId": "wfs_Example000000001",
-                        "message": "Fill the step\u0027s required settings."
-                      }
-                    ],
-                    "addedStepIds": [
-                      "wfs_Example000000001"
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid body, or an operation that cannot apply (nothing saved)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflows400Response"
-                },
-                "example": {
-                  "error": "Operation 2 cannot apply, nothing was saved: no step wfs_x in the draft"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflows401Response"
-                },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflows403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "200": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflows201Response"
-                },
-                "example": {
-                  "data": {
-                    "workflow": {
-                      "_id": "wfl_Example000000001",
-                      "name": "Tag replies",
-                      "status": "draft",
-                      "trigger": {
-                        "type": "leadReplied",
-                        "config": {}
-                      },
-                      "steps": [
-                        {
-                          "id": "wfs_Example000000001",
-                          "type": "classifyReply",
-                          "config": {}
-                        }
-                      ]
-                    },
-                    "issues": [
-                      {
-                        "code": "stepIncomplete",
-                        "stepId": "wfs_Example000000001",
-                        "message": "Fill the step\u0027s required settings."
-                      }
-                    ],
-                    "addedStepIds": [
-                      "wfs_Example000000001"
-                    ]
-                  }
-                }
-              }
-            },
-            "x-client-success-response-status": "201"
-          }
-        }
-      },
-      "get": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "List workflows",
-        "description": "The team\u0027s workflows, newest first. Requires the Workflows beta.",
-        "operationId": "GetWorkflows",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflows200Response"
-                },
-                "example": {
-                  "data": [
-                    {
-                      "_id": "wfl_Example000000001",
-                      "name": "Tag replies",
-                      "status": "live"
                     }
-                  ]
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflows401Response"
-                },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflows403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          }
-        }
-      }
-    },
-    "/workflows/{workflowId}": {
-      "patch": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "Edit a workflow",
-        "description": "Applies the operations to the workflow\u0027s draft, all or none, and renames it if \u0060name\u0060 is given. The live version keeps running until the next publish. Pass the \u0060updatedAt\u0060 you read: an edit made on a draft changed since is refused.",
-        "operationId": "PatchWorkflowsByWorkflowId",
-        "parameters": [
-          {
-            "name": "workflowId",
-            "in": "path",
-            "description": "The workflow id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "wfl_Example000000001"
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PatchWorkflowsByWorkflowIdRequest"
-              },
-              "example": {
-                "updatedAt": "2026-12-08T10:00:00.000Z",
-                "operations": [
-                  {
-                    "op": "setTrigger",
-                    "type": "leadReplied"
-                  },
-                  {
-                    "op": "addStep",
-                    "type": "classifyReply"
                   }
-                ]
+                },
+                "Calendar days": {
+                  "value": {
+                    "template": "campaignsPerformance",
+                    "mode": "email",
+                    "filters": {
+                      "timePeriod": {
+                        "from": "2026-06-01",
+                        "to": "2026-06-30"
+                      }
+                    },
+                    "timezone": "America/New_York"
+                  }
+                }
               }
             }
           },
@@ -33330,554 +33122,73 @@
         },
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "The widget figures, with the period and the filters they cover",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200Response"
+                  "$ref": "#/components/schemas/GetReportWidgetData200Response"
                 },
                 "example": {
                   "data": {
-                    "workflow": {
-                      "_id": "wfl_Example000000001",
-                      "name": "Tag replies",
-                      "status": "draft",
-                      "trigger": {
-                        "type": "leadReplied",
-                        "config": {}
-                      },
-                      "steps": [
+                    "template": "teamLeaderBoard",
+                    "period": {
+                      "from": "2026-05-16T22:00:00.000Z",
+                      "to": "2026-06-15T21:59:59.999Z",
+                      "code": "L30day",
+                      "timezone": "Europe/Paris"
+                    },
+                    "appliedFilters": {
+                      "campaignIds": [
                         {
-                          "id": "wfs_Example000000001",
-                          "type": "classifyReply",
-                          "config": {}
+                          "id": "cam_ExAmPlEVW1ySnPyQi",
+                          "name": "Q2 outbound"
                         }
                       ]
                     },
-                    "issues": [
-                      {
-                        "code": "stepIncomplete",
-                        "stepId": "wfs_Example000000001",
-                        "message": "Fill the step\u0027s required settings."
-                      }
+                    "ignoredFilters": [
+                      "channels"
                     ],
-                    "addedStepIds": [
-                      "wfs_Example000000001"
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid body, or an operation that cannot apply (nothing saved)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId400Response"
-                },
-                "example": {
-                  "error": "Operation 2 cannot apply, nothing was saved: no step wfs_x in the draft"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId401Response"
-                },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "404": {
-            "description": "Workflow not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId404Response"
-                },
-                "example": {
-                  "error": "Workflow not found"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "409": {
-            "description": "The draft changed since it was read",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId409Response"
-                },
-                "example": {
-                  "error": "Draft outdated"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          }
-        }
-      },
-      "get": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "Get a workflow",
-        "description": "A workflow (its draft trigger and steps tree, status and live version) and the issues its draft has before it can be published, each on its block (\u0060stepId\u0060 absent: the trigger).",
-        "operationId": "GetWorkflowsByWorkflowId",
-        "parameters": [
-          {
-            "name": "workflowId",
-            "in": "path",
-            "description": "The workflow id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "wfl_Example000000001"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200Response"
-                },
-                "example": {
-                  "data": {
-                    "workflow": {
-                      "_id": "wfl_Example000000001",
-                      "name": "Tag replies",
-                      "status": "draft",
-                      "trigger": {
-                        "type": "leadReplied",
-                        "config": {
-                          "channel": [
-                            "email"
-                          ]
-                        }
+                    "widgetData": {
+                      "data": {
+                        "data": [
+                          {
+                            "sendUserId": "usr_ExAmPlESSQJCnQb3u",
+                            "sendUserEmail": "john@example.com",
+                            "firstName": "John",
+                            "lastName": "Doe",
+                            "attempted": 412,
+                            "delivered": 398,
+                            "engaged": 205,
+                            "replied": 41,
+                            "interested": 13
+                          },
+                          {
+                            "sendUserId": "usr_ExAmPlEq9kbkEr50v",
+                            "sendUserEmail": "jane@example.com",
+                            "firstName": "Jane",
+                            "lastName": "Smith",
+                            "attempted": 356,
+                            "delivered": 340,
+                            "engaged": 171,
+                            "replied": 33,
+                            "interested": 9
+                          }
+                        ],
+                        "stats": [
+                          {
+                            "preFilterCount": 2,
+                            "totals": {
+                              "attempted": 760,
+                              "delivered": 731,
+                              "engaged": 372,
+                              "replied": 74,
+                              "interested": 22
+                            }
+                          }
+                        ]
                       },
-                      "steps": []
-                    },
-                    "issues": [
-                      {
-                        "code": "noSteps",
-                        "message": "Add at least one step."
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowId401Response"
-                },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowId403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "404": {
-            "description": "Workflow not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowId404Response"
-                },
-                "example": {
-                  "error": "Workflow not found"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          }
-        }
-      }
-    },
-    "/workflows/{workflowId}/variables": {
-      "get": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "List the variables of a workflow step",
-        "description": "The \u0060{{\u2026}}\u0060 variables a step can read in its settings: the trigger\u0027s records and values, then the outputs of the steps before it on its path.",
-        "operationId": "GetWorkflowsByWorkflowIdVariables",
-        "parameters": [
-          {
-            "name": "workflowId",
-            "in": "path",
-            "description": "The workflow id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "wfl_Example000000001"
-          },
-          {
-            "name": "stepId",
-            "in": "query",
-            "description": "The step being set; absent, a step added at the end of the workflow\u0027s main path",
-            "schema": {
-              "type": "string"
-            },
-            "example": "wfs_Example000000001"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables200Response"
-                },
-                "example": {
-                  "data": {
-                    "variables": [
-                      {
-                        "variable": "{{trigger.message.lead.email}}",
-                        "label": "Message \u203A Lead \u203A Email"
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables401Response"
-                },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "404": {
-            "description": "Workflow or step not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables404Response"
-                },
-                "example": {
-                  "error": "Step not found"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          }
-        }
-      }
-    },
-    "/workflow-blocks": {
-      "get": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "List workflow triggers and steps",
-        "description": "The triggers and steps the team can use in a workflow. With \u0060triggerType\u0060, each step says whether it can follow that trigger.",
-        "operationId": "GetWorkflowBlocks",
-        "parameters": [
-          {
-            "name": "triggerType",
-            "in": "query",
-            "description": "A trigger type, to check each step against",
-            "schema": {
-              "type": "string"
-            },
-            "example": "leadReplied"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowBlocks200Response"
-                },
-                "example": {
-                  "data": {
-                    "triggers": [
-                      {
-                        "type": "leadReplied",
-                        "kind": "trigger",
-                        "category": "campaign",
-                        "label": "New lead replied",
-                        "description": "Starts a run each time a lead replies to a campaign."
-                      }
-                    ],
-                    "steps": [
-                      {
-                        "type": "classifyReply",
-                        "kind": "step",
-                        "category": "inbox",
-                        "label": "Classify message",
-                        "description": "Tags the reply with the inbox tags that fit, by AI.",
-                        "consumesCredits": true,
-                        "usable": true
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Unknown trigger type",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowBlocks400Response"
-                },
-                "example": {
-                  "error": "Bad request"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowBlocks401Response"
-                },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowBlocks403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          }
-        }
-      }
-    },
-    "/workflow-blocks/{type}": {
-      "get": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "Describe a workflow trigger or step",
-        "description": "A trigger\u0027s or a step\u0027s config JSON Schema and the variables it hands on. A step\u0027s variables read \u0060{{\u003CstepId\u003E.\u2026}}\u0060: replace \u0060\u003CstepId\u003E\u0060 with the step\u0027s id.",
-        "operationId": "GetWorkflowBlocksByType",
-        "parameters": [
-          {
-            "name": "type",
-            "in": "path",
-            "description": "A trigger or a step type",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "ifCondition"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowBlocksByType200Response"
-                },
-                "example": {
-                  "data": {
-                    "type": "ifCondition",
-                    "kind": "step",
-                    "category": "conditions",
-                    "label": "If",
-                    "description": "Splits the run in two branches, yes and no.",
-                    "configSchema": {
-                      "type": "object"
-                    },
-                    "outputs": [
-                      {
-                        "variable": "{{\u003CstepId\u003E.path}}",
-                        "label": "If \u203A Branch"
-                      }
-                    ],
-                    "branches": [
-                      "yes",
-                      "no"
-                    ]
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Unknown trigger or step type",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowBlocksByType400Response"
-                },
-                "example": {
-                  "error": "Bad request"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowBlocksByType401Response"
-                },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowBlocksByType403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          }
-        }
-      }
-    },
-    "/workflows/{workflowId}/publish": {
-      "post": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "Publish a workflow",
-        "description": "The workflow\u0027s draft becomes its live version. \u0060updatedAt\u0060 is the draft\u0027s date as last read: a draft saved since is refused.",
-        "operationId": "PostWorkflowsByWorkflowIdPublish",
-        "parameters": [
-          {
-            "name": "workflowId",
-            "in": "path",
-            "description": "The workflow id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "wfl_Example000000001"
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublishRequest"
-              },
-              "example": {
-                "updatedAt": "2026-12-08T10:00:00.000Z"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish200Response"
-                },
-                "example": {
-                  "data": {
-                    "status": "live",
-                    "publishedVersion": {
-                      "_id": "wfv_Example000000001"
+                      "from": "2026-05-16T22:00:00.000Z",
+                      "to": "2026-06-15T21:59:59.999Z"
                     }
                   }
                 }
@@ -33885,423 +33196,79 @@
             }
           },
           "400": {
-            "description": "The draft cannot be published: the error names why",
+            "description": "Invalid body: an unknown template, a value out of bounds or of the wrong type, an unreadable date, a datetime without an offset, \u0060from\u0060 without \u0060to\u0060 or the reverse, or a period code that cannot be resolved",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish400Response"
+                  "$ref": "#/components/schemas/ReportDashboardError"
                 },
-                "example": {
-                  "error": "Bad request"
-                },
-                "x-schema-inferred-from-examples": true
+                "examples": {
+                  "ROUTE_BAD_REQUEST": {
+                    "value": {
+                      "error": "Route bad request",
+                      "code": "ROUTE_BAD_REQUEST"
+                    }
+                  },
+                  "DASHBOARD_INVALID_PERIOD_CODE": {
+                    "value": {
+                      "error": "Unsupported timePeriod.code",
+                      "code": "DASHBOARD_INVALID_PERIOD_CODE"
+                    }
+                  }
+                }
               }
             }
           },
           "401": {
-            "description": "Unauthorized - invalid or missing API key",
+            "description": "Unauthorized - invalid or missing API key. A key that names no user and resolves no team member answers \u0060{ \u0022error\u0022: \u0022Route unauthorized\u0022, \u0022code\u0022: \u0022ROUTE_UNAUTHORIZED\u0022 }\u0060 in JSON instead.",
             "content": {
-              "application/json": {
+              "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish401Response"
+                  "$ref": "#/components/schemas/ResponseError"
                 },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
+                "example": "The authentication you supplied is incorrect"
               }
             }
           },
           "403": {
-            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
+            "description": "The widget query is not enabled for your team yet",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish403Response"
+                  "$ref": "#/components/schemas/ReportDashboardError"
                 },
                 "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
+                  "error": "Beta is not enabled",
+                  "code": "BETA_NOT_ENABLED"
+                }
               }
             }
           },
           "404": {
-            "description": "Workflow not found",
+            "description": "The API key user sees none of the campaigns filtered, or no campaign at all",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish404Response"
+                  "$ref": "#/components/schemas/ReportDashboardError"
                 },
                 "example": {
-                  "error": "Workflow not found"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "409": {
-            "description": "The draft changed since it was read, or another publish is running",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish409Response"
-                },
-                "example": {
-                  "error": "Draft outdated"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          }
-        }
-      }
-    },
-    "/workflows/{workflowId}/pause": {
-      "post": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "Pause a workflow",
-        "description": "No new run starts; runs in progress stop once their current step ends. Test runs go on.",
-        "operationId": "PostWorkflowsByWorkflowIdPause",
-        "parameters": [
-          {
-            "name": "workflowId",
-            "in": "path",
-            "description": "The workflow id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "wfl_Example000000001"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause200Response"
-                },
-                "example": {
-                  "data": {
-                    "statuses": {
-                      "wfl_Example000000001": "paused"
-                    },
-                    "failed": []
-                  }
+                  "error": "Campaign not found",
+                  "code": "CAMPAIGN_NOT_FOUND"
                 }
               }
             }
           },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
+          "429": {
+            "description": "The team ran 30 widget queries in the last minute",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause401Response"
+                  "$ref": "#/components/schemas/ReportDashboardError"
                 },
                 "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          }
-        }
-      }
-    },
-    "/workflows/{workflowId}/resume": {
-      "post": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "Resume a workflow",
-        "description": "A paused workflow runs again, with the live version it had. Draft changes are not published.",
-        "operationId": "PostWorkflowsByWorkflowIdResume",
-        "parameters": [
-          {
-            "name": "workflowId",
-            "in": "path",
-            "description": "The workflow id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "wfl_Example000000001"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume200Response"
-                },
-                "example": {
-                  "data": {
-                    "statuses": {
-                      "wfl_Example000000001": "live"
-                    },
-                    "failed": []
-                  }
+                  "error": "Too many attempts. Please try again shortly.",
+                  "code": "RATE_LIMIT_EXCEEDED"
                 }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume401Response"
-                },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          }
-        }
-      }
-    },
-    "/workflows/{workflowId}/test": {
-      "post": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "Test a workflow",
-        "description": "Runs the workflow\u0027s draft once, as its trigger would on the record given, without publishing it. Its steps act for real.",
-        "operationId": "PostWorkflowsByWorkflowIdTest",
-        "parameters": [
-          {
-            "name": "workflowId",
-            "in": "path",
-            "description": "The workflow id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "wfl_Example000000001"
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTestRequest"
-              },
-              "example": {
-                "contactId": "ctc_Example000000001"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest200Response"
-                },
-                "example": {
-                  "data": {
-                    "runId": "wfr_Example000000001"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Nothing to test, or a malformed id",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest400Response"
-                },
-                "example": {
-                  "error": "Bad request"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest401Response"
-                },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "404": {
-            "description": "Workflow not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest404Response"
-                },
-                "example": {
-                  "error": "Workflow not found"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "409": {
-            "description": "A test of the workflow is already running",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest409Response"
-                },
-                "example": {
-                  "error": "Test in progress"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          }
-        }
-      }
-    },
-    "/workflow-runs/{runId}": {
-      "get": {
-        "tags": [
-          "Workflows"
-        ],
-        "summary": "Get a workflow run",
-        "description": "A run, the version it ran and each step\u0027s activity, oldest first.",
-        "operationId": "GetWorkflowRunsByRunId",
-        "parameters": [
-          {
-            "name": "runId",
-            "in": "path",
-            "description": "The run id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "wfr_Example000000001"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowRunsByRunId200Response"
-                },
-                "example": {
-                  "data": {
-                    "run": {
-                      "_id": "wfr_Example000000001",
-                      "status": "done"
-                    },
-                    "version": {
-                      "trigger": {},
-                      "steps": []
-                    },
-                    "activities": [],
-                    "records": {}
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized - invalid or missing API key",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowRunsByRunId401Response"
-                },
-                "example": {
-                  "error": "Unauthorized"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "403": {
-            "description": "The team is not in the Workflows beta, or the user cannot manage workflows",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowRunsByRunId403Response"
-                },
-                "example": {
-                  "error": "Beta not enabled"
-                },
-                "x-schema-inferred-from-examples": true
-              }
-            }
-          },
-          "404": {
-            "description": "Run not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetWorkflowRunsByRunId404Response"
-                },
-                "example": {
-                  "error": "Run not found"
-                },
-                "x-schema-inferred-from-examples": true
               }
             }
           }
@@ -40604,6 +39571,158 @@
         "additionalProperties": false,
         "description": "A widget to add, with its default settings unless set here. Each option applies to the widgets that support it."
       },
+      "ReportWidgetQueryTimePeriod": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "pattern": "^(T|L|P)\\d*(day|week|month|quarter|year)$",
+            "type": "string",
+            "description": "A relative period, resolved when the call runs: \u0060T\u0060 this unit so far (\u0060T1day\u0060: today, \u0060T1week\u0060: this week, \u0060T1month\u0060: this month, \u0060T1year\u0060: this year), \u0060L\u0060 the last complete units (\u0060L7day\u0060, \u0060L30day\u0060: the last 7 or 30 days, today excluded; \u0060L1month\u0060: last calendar month), \u0060P\u0060 the last days, today included (\u0060P7day\u0060, \u0060P30day\u0060). A code that cannot be resolved answers \u0060400\u0060 with \u0060DASHBOARD_INVALID_PERIOD_CODE\u0060.",
+            "example": "L30day"
+          },
+          "from": {
+            "type": "string",
+            "description": "Start of the period: a calendar day (\u00602026-06-01\u0060), counted from the start of that day, or an ISO 8601 datetime with its offset (\u00602026-06-01T09:00:00\u002B02:00\u0060), used as is. Send it with \u0060to\u0060: one alone, or a datetime without an offset, answers \u0060400\u0060.",
+            "example": "2026-06-01"
+          },
+          "to": {
+            "type": "string",
+            "description": "End of the period: a calendar day, counted up to the end of that day (included), or an ISO 8601 datetime with its offset, used as is. Send it with \u0060from\u0060.",
+            "example": "2026-06-30"
+          }
+        },
+        "description": "The period counted: a relative \u0060code\u0060, or both \u0060from\u0060 and \u0060to\u0060. When both are sent, \u0060from\u0060 and \u0060to\u0060 are used. Empty: \u0060L30day\u0060. Codes and calendar days are resolved in the timezone of the call (see \u0060timezone\u0060)."
+      },
+      "ReportWidgetQueryFilters": {
+        "required": [
+          "timePeriod"
+        ],
+        "type": "object",
+        "properties": {
+          "timePeriod": {
+            "$ref": "#/components/schemas/ReportWidgetQueryTimePeriod"
+          },
+          "campaignIds": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "pattern": "^cam_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Restrict to these campaigns. A campaign the API key user does not see is left out of the query"
+          },
+          "labelIds": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "pattern": "^lbl_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Restrict to the campaigns holding these labels"
+          },
+          "userIds": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "pattern": "^usr_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Restrict to these team members"
+          },
+          "roleIds": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "description": "Restrict to the team members holding these roles: \u0060admin\u0060, \u0060member\u0060 or a custom role id (\u0060rol_\u2026\u0060)"
+          },
+          "userGroupIds": {
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "pattern": "^ugr_[a-zA-Z0-9]{17}$",
+              "type": "string"
+            },
+            "description": "Restrict to the current members of these user groups"
+          },
+          "sendUserEmails": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "description": "Restrict to the activities sent from these sender addresses. They are not checked and match only that exact address, case included: an address that sent nothing counts 0"
+          },
+          "channels": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "description": "Restrict to these channels, e.g. \u0060email\u0060 or \u0060linkedin\u0060"
+          }
+        },
+        "description": "The Reports filters the widget query reads. Each list is optional; the values of one list combine with OR, and \u0060userIds\u0060, \u0060roleIds\u0060 and \u0060userGroupIds\u0060 combine with AND: a rep must match every one set. A filter the widget does not read is listed in \u0060ignoredFilters\u0060 of the response instead of being applied."
+      },
+      "ReportWidgetNamedFilterValue": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The value sent"
+          },
+          "name": {
+            "type": "string",
+            "description": "Its name: the campaign, label, user group or role name, the member\u0027s full name. A sender email or a channel is its own name"
+          }
+        },
+        "description": "A filter value with its name, as the Reports filters show it."
+      },
+      "ReportWidgetData": {
+        "required": [
+          "template",
+          "period",
+          "appliedFilters",
+          "ignoredFilters",
+          "widgetData"
+        ],
+        "type": "object",
+        "properties": {
+          "template": {
+            "type": "string",
+            "description": "The widget queried",
+            "example": "teamLeaderBoard"
+          },
+          "period": {
+            "$ref": "#/components/schemas/ReportWidgetDataPeriod"
+          },
+          "appliedFilters": {
+            "$ref": "#/components/schemas/ReportWidgetDataAppliedFilters"
+          },
+          "ignoredFilters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportWidgetDataIgnoredFiltersItem"
+            },
+            "description": "The filters sent that this widget does not read, and that were not applied: \u0060campaignIds\u0060, \u0060labelIds\u0060, \u0060channels\u0060 and \u0060sendUserEmails\u0060 on the sending capacity widgets, \u0060channels\u0060 and \u0060sendUserEmails\u0060 on the call and task widgets, \u0060channels\u0060 on most others"
+          },
+          "widgetData": {
+            "$ref": "#/components/schemas/ReportWidgetDataWidgetData"
+          },
+          "truncated": {
+            "$ref": "#/components/schemas/ReportWidgetDataTruncated"
+          }
+        },
+        "description": "The result of one Reports widget query."
+      },
       "ReportDashboardError": {
         "type": "object",
         "properties": {
@@ -43826,6 +42945,126 @@
             "format": "date-time"
           }
         }
+      },
+      "ReportWidgetDataPeriod": {
+        "required": [
+          "from",
+          "to",
+          "timezone"
+        ],
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Start of the window, ISO 8601 in UTC",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "description": "End of the window, included, ISO 8601 in UTC",
+            "format": "date-time"
+          },
+          "code": {
+            "type": "string",
+            "description": "The relative code resolved. Absent when the period was sent as \u0060from\u0060 and \u0060to\u0060"
+          },
+          "timezone": {
+            "type": "string",
+            "description": "The IANA timezone the period and the time buckets were resolved in"
+          }
+        },
+        "description": "The window the widget counted"
+      },
+      "ReportWidgetDataAppliedFilters": {
+        "type": "object",
+        "properties": {
+          "campaignIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportWidgetNamedFilterValue"
+            }
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportWidgetNamedFilterValue"
+            }
+          },
+          "userIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportWidgetNamedFilterValue"
+            }
+          },
+          "roleIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportWidgetNamedFilterValue"
+            }
+          },
+          "userGroupIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportWidgetNamedFilterValue"
+            }
+          },
+          "sendUserEmails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportWidgetNamedFilterValue"
+            }
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReportWidgetNamedFilterValue"
+            }
+          }
+        },
+        "description": "The filters sent that the widget applied, by filter, each value with its name. A campaign the API key user does not see, or an id the team does not hold, is left out: it was not counted. Sender emails and channels come back as sent"
+      },
+      "ReportWidgetDataWidgetData": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "description": "The figures the widget renders on the Reports page. Their shape depends on \u0060template\u0060"
+          },
+          "from": {
+            "type": "string",
+            "description": "Start of the window counted",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "description": "End of the window counted",
+            "format": "date-time"
+          },
+          "slot": {
+            "type": "string",
+            "description": "The time bucket of an over-time widget"
+          }
+        },
+        "description": "The widget\u0027s answer"
+      },
+      "ReportWidgetDataTruncated": {
+        "required": [
+          "returnedRows",
+          "totalRows"
+        ],
+        "type": "object",
+        "properties": {
+          "returnedRows": {
+            "type": "integer",
+            "description": "The rows returned",
+            "example": 100
+          },
+          "totalRows": {
+            "type": "integer",
+            "description": "The rows of the whole table",
+            "example": 238
+          }
+        },
+        "description": "Set when a table widget (\u0060campaignsPerformance\u0060, \u0060weeklyCohortBreakdown\u0060, \u0060callDurationByBdr\u0060, \u0060connectRateByPhoneNumber\u0060, \u0060sendingCapacityByRep\u0060, \u0060taskPerformanceByRep\u0060) has more than 100 rows: \u0060widgetData.data.rows\u0060 then holds 100 of them. The widget\u0027s averages and totals still cover every row"
       },
       "DuplicateGroupCountsResponseDataContact": {
         "type": "object",
@@ -53092,482 +52331,68 @@
           }
         }
       },
-      "PostWorkflowsRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "The workflow\u0027s new name"
-          },
-          "operations": {
-            "maxItems": 50,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PostWorkflowsRequestOperationsItem"
-            },
-            "description": "Applied in order, all or none"
-          }
-        }
-      },
-      "PostWorkflows201Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/PostWorkflows201ResponseData"
-          }
-        }
-      },
-      "PostWorkflows400Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflows401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflows403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflows200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetWorkflows200ResponseDataItem"
-            }
-          }
-        }
-      },
-      "GetWorkflows401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflows403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PatchWorkflowsByWorkflowIdRequest": {
+      "GetReportWidgetDataRequest": {
         "required": [
-          "updatedAt"
+          "template",
+          "filters"
         ],
         "type": "object",
         "properties": {
-          "updatedAt": {
-            "type": "string",
-            "description": "The draft\u0027s \u0060workflow.updatedAt\u0060, as the last read or edit returned it. A draft changed since is refused with a 409: read it again, then redo the edit.",
-            "format": "date-time"
+          "template": {
+            "$ref": "#/components/schemas/GetReportWidgetDataRequestTemplate"
           },
-          "name": {
-            "type": "string",
-            "description": "The workflow\u0027s new name"
+          "filters": {
+            "$ref": "#/components/schemas/ReportWidgetQueryFilters"
           },
-          "operations": {
-            "maxItems": 50,
+          "timezone": {
+            "maxLength": 200,
+            "type": "string",
+            "description": "IANA timezone the period and the time buckets are resolved in, e.g. \u0060America/New_York\u0060. Omitted: the API key user\u0027s timezone, else \u0060Europe/Paris\u0060. An unknown timezone reads as \u0060UTC\u0060; \u0060period.timezone\u0060 gives the one used"
+          },
+          "slot": {
+            "$ref": "#/components/schemas/GetReportWidgetDataRequestSlot"
+          },
+          "mode": {
+            "maxLength": 200,
+            "type": "string",
+            "description": "Display mode of a widget that offers several, e.g. \u0060interested\u0060 or \u0060bounced\u0060 on \u0060campaignLeaderboard\u0060 (default: \u0060replied\u0060), or one channel tab of \u0060campaignsPerformance\u0060: \u0060email\u0060, \u0060linkedin\u0060, \u0060whatsapp\u0060 or \u0060sms\u0060 (default: all channels)"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Rows of a paginated table widget. Omitted: 5 on \u0060campaignPerformance\u0060, \u0060emailSenderPerformance\u0060, \u0060leadEngagementPerformanceCohort\u0060 and \u0060campaignLeadsWidget\u0060, 10 on \u0060teamLeaderBoard\u0060, \u0060teamLeaderBoardFunnel\u0060 and \u0060activityBreakdownByRepAndChannel\u0060. Other widgets ignore it"
+          },
+          "page": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "0-based page of a paginated table widget (\u0060campaignPerformance\u0060, \u0060campaignLeadsWidget\u0060, \u0060emailSenderPerformance\u0060, \u0060teamLeaderBoard\u0060, \u0060teamLeaderBoardFunnel\u0060, \u0060activityBreakdownByRepAndChannel\u0060): \u00601\u0060 is the second page"
+          },
+          "sortBy": {
+            "maxLength": 200,
+            "type": "string",
+            "description": "Column a table widget is sorted by, e.g. \u0060replied\u0060 on \u0060teamLeaderBoard\u0060"
+          },
+          "sortDirection": {
+            "$ref": "#/components/schemas/GetReportWidgetDataRequestSortDirection"
+          },
+          "filter": {
+            "maxItems": 500,
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PatchWorkflowsByWorkflowIdRequestOperationsItem"
+              "maxLength": 200,
+              "type": "string"
             },
-            "description": "Applied in order, all or none"
-          }
-        }
-      },
-      "PatchWorkflowsByWorkflowId200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200ResponseData"
-          }
-        }
-      },
-      "PatchWorkflowsByWorkflowId400Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PatchWorkflowsByWorkflowId401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PatchWorkflowsByWorkflowId403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PatchWorkflowsByWorkflowId404Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PatchWorkflowsByWorkflowId409Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowId200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseData"
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowId401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowId403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowId404Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowIdVariables200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables200ResponseData"
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowIdVariables401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowIdVariables403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowIdVariables404Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowBlocks200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/GetWorkflowBlocks200ResponseData"
-          }
-        }
-      },
-      "GetWorkflowBlocks400Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowBlocks401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowBlocks403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowBlocksByType200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/GetWorkflowBlocksByType200ResponseData"
-          }
-        }
-      },
-      "GetWorkflowBlocksByType400Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowBlocksByType401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowBlocksByType403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPublishRequest": {
-        "required": [
-          "updatedAt"
-        ],
-        "type": "object",
-        "properties": {
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPublish200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish200ResponseData"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPublish400Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPublish401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPublish403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPublish404Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPublish409Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPause200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause200ResponseData"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPause401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPause403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdResume200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume200ResponseData"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdResume401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdResume403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdTestRequest": {
-        "type": "object",
-        "properties": {
-          "contactId": {
-            "type": "string"
+            "description": "The lead states \u0060campaignLeadsWidget\u0060 keeps"
           },
-          "companyId": {
-            "type": "string"
-          },
-          "leadId": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdTest200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdTest200ResponseData"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdTest400Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdTest401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdTest403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdTest404Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdTest409Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowRunsByRunId200Response": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/GetWorkflowRunsByRunId200ResponseData"
-          }
-        }
-      },
-      "GetWorkflowRunsByRunId401Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowRunsByRunId403Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowRunsByRunId404Response": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "string"
+          "callStatusFilter": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "maxLength": 200,
+              "type": "string"
+            },
+            "description": "The call statuses a call widget keeps (\u0060callActivityVolume\u0060, \u0060callActivityByBdr\u0060, \u0060callDurationVolume\u0060, \u0060bestTimeToCall\u0060)"
           }
         }
       },
@@ -54230,6 +53055,17 @@
             "items": {
               "$ref": "#/components/schemas/DomainMailbox"
             }
+          }
+        }
+      },
+      "GetReportWidgetData200Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ReportWidgetData"
           }
         }
       },
@@ -57790,321 +56626,6 @@
           }
         }
       },
-      "PostWorkflowsRequestOperationsItem": {
-        "required": [
-          "op"
-        ],
-        "type": "object",
-        "properties": {
-          "op": {
-            "$ref": "#/components/schemas/PostWorkflowsRequestOperationsItemOp"
-          },
-          "type": {
-            "type": "string",
-            "description": "setTrigger, addStep: the trigger or step type"
-          },
-          "stepId": {
-            "type": "string",
-            "description": "updateStep, removeStep: the step\u0027s id"
-          },
-          "name": {
-            "type": "string",
-            "description": "addStep, updateStep: the step\u0027s name"
-          },
-          "config": {
-            "$ref": "#/components/schemas/PostWorkflowsRequestOperationsItemConfig"
-          },
-          "afterStepId": {
-            "type": "string",
-            "description": "addStep: the step the new one follows"
-          },
-          "branch": {
-            "$ref": "#/components/schemas/PostWorkflowsRequestOperationsItemBranch"
-          },
-          "disabled": {
-            "type": "boolean",
-            "description": "updateStep: skip the step in runs"
-          }
-        }
-      },
-      "PostWorkflows201ResponseData": {
-        "type": "object",
-        "properties": {
-          "workflow": {
-            "$ref": "#/components/schemas/PostWorkflows201ResponseDataWorkflow"
-          },
-          "estimatedCreditsPerRun": {
-            "type": "integer",
-            "description": "Credits one run of the draft costs at most: its costliest path through the If and Switch branches. Free agent runs and empty answers cost less."
-          },
-          "unpublishedChanges": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PostWorkflows201ResponseDataUnpublishedChangesItem"
-            },
-            "description": "What publishing would change, the trigger first and removed steps last; empty when the live version is the draft."
-          },
-          "issues": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PostWorkflows201ResponseDataIssuesItem"
-            }
-          },
-          "addedStepIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "GetWorkflows200ResponseDataItem": {
-        "type": "object",
-        "properties": {
-          "_id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "status": {
-            "$ref": "#/components/schemas/GetWorkflows200ResponseDataItemStatus"
-          }
-        }
-      },
-      "PatchWorkflowsByWorkflowIdRequestOperationsItem": {
-        "required": [
-          "op"
-        ],
-        "type": "object",
-        "properties": {
-          "op": {
-            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowIdRequestOperationsItemOp"
-          },
-          "type": {
-            "type": "string",
-            "description": "setTrigger, addStep: the trigger or step type"
-          },
-          "stepId": {
-            "type": "string",
-            "description": "updateStep, removeStep: the step\u0027s id"
-          },
-          "name": {
-            "type": "string",
-            "description": "addStep, updateStep: the step\u0027s name"
-          },
-          "config": {
-            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowIdRequestOperationsItemConfig"
-          },
-          "afterStepId": {
-            "type": "string",
-            "description": "addStep: the step the new one follows"
-          },
-          "branch": {
-            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowIdRequestOperationsItemBranch"
-          },
-          "disabled": {
-            "type": "boolean",
-            "description": "updateStep: skip the step in runs"
-          }
-        }
-      },
-      "PatchWorkflowsByWorkflowId200ResponseData": {
-        "type": "object",
-        "properties": {
-          "workflow": {
-            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200ResponseDataWorkflow"
-          },
-          "estimatedCreditsPerRun": {
-            "type": "integer",
-            "description": "Credits one run of the draft costs at most: its costliest path through the If and Switch branches. Free agent runs and empty answers cost less."
-          },
-          "unpublishedChanges": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItem"
-            },
-            "description": "What publishing would change, the trigger first and removed steps last; empty when the live version is the draft."
-          },
-          "issues": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200ResponseDataIssuesItem"
-            }
-          },
-          "addedStepIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowId200ResponseData": {
-        "type": "object",
-        "properties": {
-          "workflow": {
-            "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseDataWorkflow"
-          },
-          "estimatedCreditsPerRun": {
-            "type": "integer",
-            "description": "Credits one run of the draft costs at most: its costliest path through the If and Switch branches. Free agent runs and empty answers cost less."
-          },
-          "unpublishedChanges": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItem"
-            },
-            "description": "What publishing would change, the trigger first and removed steps last; empty when the live version is the draft."
-          },
-          "issues": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseDataIssuesItem"
-            }
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowIdVariables200ResponseData": {
-        "type": "object",
-        "properties": {
-          "variables": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetWorkflowsByWorkflowIdVariables200ResponseDataVariablesItem"
-            }
-          }
-        }
-      },
-      "GetWorkflowBlocks200ResponseData": {
-        "type": "object",
-        "properties": {
-          "triggers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetWorkflowBlocks200ResponseDataTriggersItem"
-            }
-          },
-          "steps": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetWorkflowBlocks200ResponseDataStepsItem"
-            }
-          }
-        }
-      },
-      "GetWorkflowBlocksByType200ResponseData": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          },
-          "kind": {
-            "$ref": "#/components/schemas/GetWorkflowBlocksByType200ResponseDataKind"
-          },
-          "category": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "consumesCredits": {
-            "type": "boolean"
-          },
-          "creditsPerRun": {
-            "type": "integer",
-            "description": "Credits one run of a paid step costs at most with its default settings; an agent\u0027s depend on its model and paid tools. Absent when free."
-          },
-          "configSchema": {
-            "$ref": "#/components/schemas/GetWorkflowBlocksByType200ResponseDataConfigSchema"
-          },
-          "outputs": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetWorkflowBlocksByType200ResponseDataOutputsItem"
-            }
-          },
-          "requiredTriggerObject": {
-            "type": "string"
-          },
-          "branches": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPublish200ResponseData": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string"
-          },
-          "publishedVersion": {
-            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPublish200ResponseDataPublishedVersion"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPause200ResponseData": {
-        "type": "object",
-        "properties": {
-          "statuses": {
-            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause200ResponseDataStatuses"
-          },
-          "failed": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause200ResponseDataFailedItem"
-            }
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdResume200ResponseData": {
-        "type": "object",
-        "properties": {
-          "statuses": {
-            "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume200ResponseDataStatuses"
-          },
-          "failed": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume200ResponseDataFailedItem"
-            }
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdTest200ResponseData": {
-        "type": "object",
-        "properties": {
-          "runId": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowRunsByRunId200ResponseData": {
-        "type": "object",
-        "properties": {
-          "run": {
-            "$ref": "#/components/schemas/GetWorkflowRunsByRunId200ResponseDataRun"
-          },
-          "version": {
-            "$ref": "#/components/schemas/GetWorkflowRunsByRunId200ResponseDataVersion"
-          },
-          "activities": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/GetWorkflowRunsByRunId200ResponseDataActivitiesItem"
-            }
-          },
-          "records": {
-            "$ref": "#/components/schemas/GetWorkflowRunsByRunId200ResponseDataRecords"
-          }
-        }
-      },
       "GetTeamSenders200ResponseSchemaItem": {
         "type": "object",
         "properties": {
@@ -59445,244 +57966,6 @@
             "type": "string"
           }
         }
-      },
-      "PostWorkflowsRequestOperationsItemConfig": {
-        "type": "object",
-        "description": "The block\u0027s settings, merged over its defaults (addStep, setTrigger) or its current ones (updateStep); a key set to null is removed"
-      },
-      "PostWorkflowsRequestOperationsItemBranch": {
-        "type": "object",
-        "properties": {
-          "stepId": {
-            "type": "string"
-          },
-          "key": {
-            "type": "string",
-            "description": "yes, no, a Switch case id or default"
-          }
-        },
-        "description": "addStep: the If or Switch branch the new step starts"
-      },
-      "PostWorkflows201ResponseDataWorkflow": {
-        "type": "object"
-      },
-      "PostWorkflows201ResponseDataUnpublishedChangesItem": {
-        "type": "object",
-        "properties": {
-          "kind": {
-            "$ref": "#/components/schemas/PostWorkflows201ResponseDataUnpublishedChangesItemKind"
-          },
-          "block": {
-            "type": "string",
-            "description": "\u0060trigger\u0060, or the step id"
-          },
-          "type": {
-            "type": "string",
-            "description": "The trigger or step type"
-          }
-        }
-      },
-      "PostWorkflows201ResponseDataIssuesItem": {
-        "type": "object"
-      },
-      "PatchWorkflowsByWorkflowIdRequestOperationsItemConfig": {
-        "type": "object",
-        "description": "The block\u0027s settings, merged over its defaults (addStep, setTrigger) or its current ones (updateStep); a key set to null is removed"
-      },
-      "PatchWorkflowsByWorkflowIdRequestOperationsItemBranch": {
-        "type": "object",
-        "properties": {
-          "stepId": {
-            "type": "string"
-          },
-          "key": {
-            "type": "string",
-            "description": "yes, no, a Switch case id or default"
-          }
-        },
-        "description": "addStep: the If or Switch branch the new step starts"
-      },
-      "PatchWorkflowsByWorkflowId200ResponseDataWorkflow": {
-        "type": "object"
-      },
-      "PatchWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItem": {
-        "type": "object",
-        "properties": {
-          "kind": {
-            "$ref": "#/components/schemas/PatchWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind"
-          },
-          "block": {
-            "type": "string",
-            "description": "\u0060trigger\u0060, or the step id"
-          },
-          "type": {
-            "type": "string",
-            "description": "The trigger or step type"
-          }
-        }
-      },
-      "PatchWorkflowsByWorkflowId200ResponseDataIssuesItem": {
-        "type": "object"
-      },
-      "GetWorkflowsByWorkflowId200ResponseDataWorkflow": {
-        "type": "object"
-      },
-      "GetWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItem": {
-        "type": "object",
-        "properties": {
-          "kind": {
-            "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind"
-          },
-          "block": {
-            "type": "string",
-            "description": "\u0060trigger\u0060, or the step id"
-          },
-          "type": {
-            "type": "string",
-            "description": "The trigger or step type"
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowId200ResponseDataIssuesItem": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "$ref": "#/components/schemas/GetWorkflowsByWorkflowId200ResponseDataIssuesItemCode"
-          },
-          "stepId": {
-            "type": "string"
-          },
-          "paths": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "message": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowsByWorkflowIdVariables200ResponseDataVariablesItem": {
-        "type": "object",
-        "properties": {
-          "variable": {
-            "type": "string",
-            "description": "The variable, ready to paste in a text setting"
-          },
-          "label": {
-            "type": "string"
-          },
-          "object": {
-            "type": "string",
-            "description": "Set on a record: the object it is"
-          }
-        }
-      },
-      "GetWorkflowBlocks200ResponseDataTriggersItem": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          },
-          "kind": {
-            "$ref": "#/components/schemas/GetWorkflowBlocks200ResponseDataTriggersItemKind"
-          },
-          "category": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "consumesCredits": {
-            "type": "boolean"
-          }
-        }
-      },
-      "GetWorkflowBlocks200ResponseDataStepsItem": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          },
-          "kind": {
-            "$ref": "#/components/schemas/GetWorkflowBlocks200ResponseDataStepsItemKind"
-          },
-          "category": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "consumesCredits": {
-            "type": "boolean"
-          },
-          "usable": {
-            "type": "boolean"
-          },
-          "unusableReason": {
-            "type": "string"
-          }
-        }
-      },
-      "GetWorkflowBlocksByType200ResponseDataConfigSchema": {
-        "type": "object",
-        "nullable": true
-      },
-      "GetWorkflowBlocksByType200ResponseDataOutputsItem": {
-        "type": "object",
-        "properties": {
-          "variable": {
-            "type": "string",
-            "description": "The variable, ready to paste in a text setting"
-          },
-          "label": {
-            "type": "string"
-          },
-          "object": {
-            "type": "string",
-            "description": "Set on a record: the object it is"
-          }
-        }
-      },
-      "PostWorkflowsByWorkflowIdPublish200ResponseDataPublishedVersion": {
-        "type": "object"
-      },
-      "PostWorkflowsByWorkflowIdPause200ResponseDataStatuses": {
-        "type": "object",
-        "additionalProperties": {
-          "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdPause200ResponseDataStatusesAdditionalProperties"
-        }
-      },
-      "PostWorkflowsByWorkflowIdPause200ResponseDataFailedItem": {
-        "type": "object"
-      },
-      "PostWorkflowsByWorkflowIdResume200ResponseDataStatuses": {
-        "type": "object",
-        "additionalProperties": {
-          "$ref": "#/components/schemas/PostWorkflowsByWorkflowIdResume200ResponseDataStatusesAdditionalProperties"
-        }
-      },
-      "PostWorkflowsByWorkflowIdResume200ResponseDataFailedItem": {
-        "type": "object"
-      },
-      "GetWorkflowRunsByRunId200ResponseDataRun": {
-        "type": "object"
-      },
-      "GetWorkflowRunsByRunId200ResponseDataVersion": {
-        "type": "object"
-      },
-      "GetWorkflowRunsByRunId200ResponseDataActivitiesItem": {
-        "type": "object"
-      },
-      "GetWorkflowRunsByRunId200ResponseDataRecords": {
-        "type": "object"
       },
       "PostV2EnrichmentsBulkRequestRequestBodyItemInput": {
         "type": "object",
@@ -65302,6 +63585,52 @@
         "type": "integer",
         "description": "\u00601\u0060 ascending, \u0060-1\u0060 descending"
       },
+      "ReportWidgetDataIgnoredFiltersItem": {
+        "enum": [
+          "campaignIds",
+          "labelIds",
+          "userIds",
+          "roleIds",
+          "userGroupIds",
+          "sendUserEmails",
+          "channels"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ReportWidgetDataIgnoredFiltersItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "campaignIds",
+              "name": "CampaignIds"
+            },
+            {
+              "value": "labelIds",
+              "name": "LabelIds"
+            },
+            {
+              "value": "userIds",
+              "name": "UserIds"
+            },
+            {
+              "value": "roleIds",
+              "name": "RoleIds"
+            },
+            {
+              "value": "userGroupIds",
+              "name": "UserGroupIds"
+            },
+            {
+              "value": "sendUserEmails",
+              "name": "SendUserEmails"
+            },
+            {
+              "value": "channels",
+              "name": "Channels"
+            }
+          ]
+        }
+      },
       "ViewConditionValueRelativeDateMode": {
         "enum": [
           "this",
@@ -70164,6 +68493,289 @@
           ]
         }
       },
+      "GetReportWidgetDataRequestTemplate": {
+        "enum": [
+          "outreachSummary",
+          "outreachVolumeOverTime",
+          "campaignLeaderboard",
+          "channelPerformance",
+          "leadIssues",
+          "teamLeaderBoard",
+          "teamLeaderBoardFunnel",
+          "activityBreakdownByRepAndChannel",
+          "repTrendsOverTime",
+          "sendingCapacityByRep",
+          "totalMessagesSent",
+          "messagesSentOverTime",
+          "activitiesOverTime",
+          "clickedRepliedInterestedOverTime",
+          "totalClickedRepliedInterested",
+          "teamSendingCapacity",
+          "outreachKpi",
+          "leadEngagementRecap",
+          "leadEngagementOverTime",
+          "leadChurnOverTime",
+          "leadEngagementPerformanceCohort",
+          "campaignPerformance",
+          "emailSenderPerformance",
+          "campaignLeadsWidget",
+          "emailPerformance",
+          "linkedinPerformance",
+          "whatsappPerformance",
+          "smsPerformance",
+          "callKpi",
+          "callPerformance",
+          "callFunnelByContact",
+          "callActivityVolume",
+          "callActivityByBdr",
+          "callDurationVolume",
+          "callDurationByBdr",
+          "bestTimeToCall",
+          "callStatusSummary",
+          "callFunnelPerLead",
+          "connectRateOverTime",
+          "connectRateByPhoneNumber",
+          "taskOverview",
+          "taskPerformanceByRep",
+          "weeklyCohortBreakdown",
+          "campaignsPerformance",
+          "crossCampaignStepPerformance"
+        ],
+        "type": "string",
+        "description": "Widget to query, among those of the Reports page:\n- \u0060outreachSummary\u0060: leads attempted, delivered, engaged, replied and interested, with the change vs the previous period.\n- \u0060outreachVolumeOverTime\u0060: outreach volume over time.\n- \u0060campaignLeaderboard\u0060: best campaigns and campaigns needing attention, by reply and interested rate.\n- \u0060channelPerformance\u0060: funnel compared across channels.\n- \u0060leadIssues\u0060: bounced, not interested and unsubscribed leads.\n- \u0060teamLeaderBoard\u0060: reps ranked by their lead funnel.\n- \u0060teamLeaderBoardFunnel\u0060: the team funnel, from attempted to interested.\n- \u0060activityBreakdownByRepAndChannel\u0060: activity counts per rep and channel.\n- \u0060repTrendsOverTime\u0060: each rep\u0027s funnel over time.\n- \u0060teamSendingCapacity\u0060 / \u0060sendingCapacityByRep\u0060: average daily sends vs the daily sending limits, for the team or per rep.\n- \u0060totalMessagesSent\u0060 / \u0060messagesSentOverTime\u0060: email and LinkedIn messages sent, in total or over time.\n- \u0060activitiesOverTime\u0060: sending activities over time, by activity type.\n- \u0060clickedRepliedInterestedOverTime\u0060 / \u0060totalClickedRepliedInterested\u0060: lead activities over time, or in total.\n- \u0060outreachKpi\u0060: activity counts per outreach action (email, LinkedIn invite, message and visit, WhatsApp, SMS, call), with the change vs the previous period.\n- \u0060leadEngagementRecap\u0060 / \u0060leadEngagementOverTime\u0060: the lead funnel, in total or over time.\n- \u0060leadChurnOverTime\u0060: leads not delivered, not interested or unsubscribed over time.\n- \u0060leadEngagementPerformanceCohort\u0060: the lead funnel by first-contact cohort.\n- \u0060campaignPerformance\u0060: the lead funnel per campaign.\n- \u0060emailSenderPerformance\u0060: sending performance per sender.\n- \u0060campaignLeadsWidget\u0060: the leads of a campaign; set \u0060filters.campaignIds\u0060.\n- \u0060emailPerformance\u0060 / \u0060linkedinPerformance\u0060 / \u0060whatsappPerformance\u0060 / \u0060smsPerformance\u0060: the activity card of each channel, counted per message.\n- \u0060callKpi\u0060: calls attempted and connected, positive connects and time on calls, with the change vs the previous period.\n- \u0060callPerformance\u0060: outbound calls attempted, connected and positive connects.\n- \u0060callFunnelByContact\u0060: contacts called, connected and positive.\n- \u0060callActivityVolume\u0060 / \u0060callActivityByBdr\u0060: calls over time, for the team or per rep.\n- \u0060callDurationVolume\u0060 / \u0060callDurationByBdr\u0060: call duration over time, or calling performance per rep.\n- \u0060connectRateOverTime\u0060: connect rate per rep over time.\n- \u0060connectRateByPhoneNumber\u0060: calling performance per calling number.\n- \u0060bestTimeToCall\u0060: calls by day of the week and hour.\n- \u0060callStatusSummary\u0060: calls by status.\n- \u0060callFunnelPerLead\u0060: the latest call of each lead.\n- \u0060taskOverview\u0060 / \u0060taskPerformanceByRep\u0060: open, overdue, done and ignored tasks, for the team or per rep.\n- \u0060weeklyCohortBreakdown\u0060 / \u0060campaignsPerformance\u0060 / \u0060crossCampaignStepPerformance\u0060: campaign funnel breakdowns.",
+        "example": "teamLeaderBoard",
+        "x-ms-enum": {
+          "name": "GetReportWidgetDataRequestTemplate",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "outreachSummary",
+              "name": "OutreachSummary"
+            },
+            {
+              "value": "outreachVolumeOverTime",
+              "name": "OutreachVolumeOverTime"
+            },
+            {
+              "value": "campaignLeaderboard",
+              "name": "CampaignLeaderboard"
+            },
+            {
+              "value": "channelPerformance",
+              "name": "ChannelPerformance"
+            },
+            {
+              "value": "leadIssues",
+              "name": "LeadIssues"
+            },
+            {
+              "value": "teamLeaderBoard",
+              "name": "TeamLeaderBoard"
+            },
+            {
+              "value": "teamLeaderBoardFunnel",
+              "name": "TeamLeaderBoardFunnel"
+            },
+            {
+              "value": "activityBreakdownByRepAndChannel",
+              "name": "ActivityBreakdownByRepAndChannel"
+            },
+            {
+              "value": "repTrendsOverTime",
+              "name": "RepTrendsOverTime"
+            },
+            {
+              "value": "sendingCapacityByRep",
+              "name": "SendingCapacityByRep"
+            },
+            {
+              "value": "totalMessagesSent",
+              "name": "TotalMessagesSent"
+            },
+            {
+              "value": "messagesSentOverTime",
+              "name": "MessagesSentOverTime"
+            },
+            {
+              "value": "activitiesOverTime",
+              "name": "ActivitiesOverTime"
+            },
+            {
+              "value": "clickedRepliedInterestedOverTime",
+              "name": "ClickedRepliedInterestedOverTime"
+            },
+            {
+              "value": "totalClickedRepliedInterested",
+              "name": "TotalClickedRepliedInterested"
+            },
+            {
+              "value": "teamSendingCapacity",
+              "name": "TeamSendingCapacity"
+            },
+            {
+              "value": "outreachKpi",
+              "name": "OutreachKpi"
+            },
+            {
+              "value": "leadEngagementRecap",
+              "name": "LeadEngagementRecap"
+            },
+            {
+              "value": "leadEngagementOverTime",
+              "name": "LeadEngagementOverTime"
+            },
+            {
+              "value": "leadChurnOverTime",
+              "name": "LeadChurnOverTime"
+            },
+            {
+              "value": "leadEngagementPerformanceCohort",
+              "name": "LeadEngagementPerformanceCohort"
+            },
+            {
+              "value": "campaignPerformance",
+              "name": "CampaignPerformance"
+            },
+            {
+              "value": "emailSenderPerformance",
+              "name": "EmailSenderPerformance"
+            },
+            {
+              "value": "campaignLeadsWidget",
+              "name": "CampaignLeadsWidget"
+            },
+            {
+              "value": "emailPerformance",
+              "name": "EmailPerformance"
+            },
+            {
+              "value": "linkedinPerformance",
+              "name": "LinkedinPerformance"
+            },
+            {
+              "value": "whatsappPerformance",
+              "name": "WhatsappPerformance"
+            },
+            {
+              "value": "smsPerformance",
+              "name": "SmsPerformance"
+            },
+            {
+              "value": "callKpi",
+              "name": "CallKpi"
+            },
+            {
+              "value": "callPerformance",
+              "name": "CallPerformance"
+            },
+            {
+              "value": "callFunnelByContact",
+              "name": "CallFunnelByContact"
+            },
+            {
+              "value": "callActivityVolume",
+              "name": "CallActivityVolume"
+            },
+            {
+              "value": "callActivityByBdr",
+              "name": "CallActivityByBdr"
+            },
+            {
+              "value": "callDurationVolume",
+              "name": "CallDurationVolume"
+            },
+            {
+              "value": "callDurationByBdr",
+              "name": "CallDurationByBdr"
+            },
+            {
+              "value": "bestTimeToCall",
+              "name": "BestTimeToCall"
+            },
+            {
+              "value": "callStatusSummary",
+              "name": "CallStatusSummary"
+            },
+            {
+              "value": "callFunnelPerLead",
+              "name": "CallFunnelPerLead"
+            },
+            {
+              "value": "connectRateOverTime",
+              "name": "ConnectRateOverTime"
+            },
+            {
+              "value": "connectRateByPhoneNumber",
+              "name": "ConnectRateByPhoneNumber"
+            },
+            {
+              "value": "taskOverview",
+              "name": "TaskOverview"
+            },
+            {
+              "value": "taskPerformanceByRep",
+              "name": "TaskPerformanceByRep"
+            },
+            {
+              "value": "weeklyCohortBreakdown",
+              "name": "WeeklyCohortBreakdown"
+            },
+            {
+              "value": "campaignsPerformance",
+              "name": "CampaignsPerformance"
+            },
+            {
+              "value": "crossCampaignStepPerformance",
+              "name": "CrossCampaignStepPerformance"
+            }
+          ]
+        }
+      },
+      "GetReportWidgetDataRequestSlot": {
+        "enum": [
+          "hour",
+          "day",
+          "week",
+          "month",
+          "year"
+        ],
+        "type": "string",
+        "description": "Time bucket of an over-time widget. Omitted: the widget\u0027s default",
+        "x-ms-enum": {
+          "name": "GetReportWidgetDataRequestSlot",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "hour",
+              "name": "Hour"
+            },
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            },
+            {
+              "value": "year",
+              "name": "Year"
+            }
+          ]
+        }
+      },
+      "GetReportWidgetDataRequestSortDirection": {
+        "enum": [
+          1,
+          -1
+        ],
+        "type": "integer",
+        "description": "\u00601\u0060 ascending, \u0060-1\u0060 descending"
+      },
       "GetCampaignsByCampaignIdSequences200ResponseAdditionalPropertiesStepsItemAbTestOneOf2": {
         "enum": [
           "A",
@@ -71443,115 +70055,6 @@
         ],
         "type": "boolean"
       },
-      "PostWorkflowsRequestOperationsItemOp": {
-        "enum": [
-          "setTrigger",
-          "addStep",
-          "updateStep",
-          "removeStep"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostWorkflowsRequestOperationsItemOp",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "setTrigger",
-              "name": "SetTrigger"
-            },
-            {
-              "value": "addStep",
-              "name": "AddStep"
-            },
-            {
-              "value": "updateStep",
-              "name": "UpdateStep"
-            },
-            {
-              "value": "removeStep",
-              "name": "RemoveStep"
-            }
-          ]
-        }
-      },
-      "GetWorkflows200ResponseDataItemStatus": {
-        "enum": [
-          "draft",
-          "live",
-          "paused"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "GetWorkflows200ResponseDataItemStatus",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "draft",
-              "name": "Draft"
-            },
-            {
-              "value": "live",
-              "name": "Live"
-            },
-            {
-              "value": "paused",
-              "name": "Paused"
-            }
-          ]
-        }
-      },
-      "PatchWorkflowsByWorkflowIdRequestOperationsItemOp": {
-        "enum": [
-          "setTrigger",
-          "addStep",
-          "updateStep",
-          "removeStep"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PatchWorkflowsByWorkflowIdRequestOperationsItemOp",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "setTrigger",
-              "name": "SetTrigger"
-            },
-            {
-              "value": "addStep",
-              "name": "AddStep"
-            },
-            {
-              "value": "updateStep",
-              "name": "UpdateStep"
-            },
-            {
-              "value": "removeStep",
-              "name": "RemoveStep"
-            }
-          ]
-        }
-      },
-      "GetWorkflowBlocksByType200ResponseDataKind": {
-        "enum": [
-          "trigger",
-          "step"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "GetWorkflowBlocksByType200ResponseDataKind",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "trigger",
-              "name": "Trigger"
-            },
-            {
-              "value": "step",
-              "name": "Step"
-            }
-          ]
-        }
-      },
       "GetV2CampaignsByCampaignIdStats200ResponseStepsItemTaskType": {
         "enum": [
           "email",
@@ -72025,224 +70528,6 @@
             {
               "value": "companies",
               "name": "Companies"
-            }
-          ]
-        }
-      },
-      "PostWorkflows201ResponseDataUnpublishedChangesItemKind": {
-        "enum": [
-          "added",
-          "edited",
-          "removed"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostWorkflows201ResponseDataUnpublishedChangesItemKind",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "added",
-              "name": "Added"
-            },
-            {
-              "value": "edited",
-              "name": "Edited"
-            },
-            {
-              "value": "removed",
-              "name": "Removed"
-            }
-          ]
-        }
-      },
-      "PatchWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind": {
-        "enum": [
-          "added",
-          "edited",
-          "removed"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PatchWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "added",
-              "name": "Added"
-            },
-            {
-              "value": "edited",
-              "name": "Edited"
-            },
-            {
-              "value": "removed",
-              "name": "Removed"
-            }
-          ]
-        }
-      },
-      "GetWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind": {
-        "enum": [
-          "added",
-          "edited",
-          "removed"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "GetWorkflowsByWorkflowId200ResponseDataUnpublishedChangesItemKind",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "added",
-              "name": "Added"
-            },
-            {
-              "value": "edited",
-              "name": "Edited"
-            },
-            {
-              "value": "removed",
-              "name": "Removed"
-            }
-          ]
-        }
-      },
-      "GetWorkflowsByWorkflowId200ResponseDataIssuesItemCode": {
-        "enum": [
-          "noTrigger",
-          "triggerIncomplete",
-          "noSteps",
-          "blockNotReleased",
-          "stepIncomplete",
-          "stepNeedsTriggerObject",
-          "unreadableVariables"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "GetWorkflowsByWorkflowId200ResponseDataIssuesItemCode",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "noTrigger",
-              "name": "NoTrigger"
-            },
-            {
-              "value": "triggerIncomplete",
-              "name": "TriggerIncomplete"
-            },
-            {
-              "value": "noSteps",
-              "name": "NoSteps"
-            },
-            {
-              "value": "blockNotReleased",
-              "name": "BlockNotReleased"
-            },
-            {
-              "value": "stepIncomplete",
-              "name": "StepIncomplete"
-            },
-            {
-              "value": "stepNeedsTriggerObject",
-              "name": "StepNeedsTriggerObject"
-            },
-            {
-              "value": "unreadableVariables",
-              "name": "UnreadableVariables"
-            }
-          ]
-        }
-      },
-      "GetWorkflowBlocks200ResponseDataTriggersItemKind": {
-        "enum": [
-          "trigger",
-          "step"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "GetWorkflowBlocks200ResponseDataTriggersItemKind",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "trigger",
-              "name": "Trigger"
-            },
-            {
-              "value": "step",
-              "name": "Step"
-            }
-          ]
-        }
-      },
-      "GetWorkflowBlocks200ResponseDataStepsItemKind": {
-        "enum": [
-          "trigger",
-          "step"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "GetWorkflowBlocks200ResponseDataStepsItemKind",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "trigger",
-              "name": "Trigger"
-            },
-            {
-              "value": "step",
-              "name": "Step"
-            }
-          ]
-        }
-      },
-      "PostWorkflowsByWorkflowIdPause200ResponseDataStatusesAdditionalProperties": {
-        "enum": [
-          "draft",
-          "live",
-          "paused"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostWorkflowsByWorkflowIdPause200ResponseDataStatusesAdditionalProperties",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "draft",
-              "name": "Draft"
-            },
-            {
-              "value": "live",
-              "name": "Live"
-            },
-            {
-              "value": "paused",
-              "name": "Paused"
-            }
-          ]
-        }
-      },
-      "PostWorkflowsByWorkflowIdResume200ResponseDataStatusesAdditionalProperties": {
-        "enum": [
-          "draft",
-          "live",
-          "paused"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PostWorkflowsByWorkflowIdResume200ResponseDataStatusesAdditionalProperties",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "draft",
-              "name": "Draft"
-            },
-            {
-              "value": "live",
-              "name": "Live"
-            },
-            {
-              "value": "paused",
-              "name": "Paused"
             }
           ]
         }
