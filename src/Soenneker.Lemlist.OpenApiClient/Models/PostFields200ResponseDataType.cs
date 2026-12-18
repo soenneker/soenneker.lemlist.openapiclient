@@ -47,5 +47,9 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         #pragma warning disable CS1591
         Url,
         #pragma warning restore CS1591
+        [EnumMember(Value = "email")]
+        #pragma warning disable CS1591
+        Email,
+        #pragma warning restore CS1591
     }
 }

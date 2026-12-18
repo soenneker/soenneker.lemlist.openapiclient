@@ -26191,7 +26191,7 @@
           "Fields"
         ],
         "summary": "Create or Update Field",
-        "description": "Creates a custom field on contacts or companies, or updates the one the entity already has under that \u0060name\u0060, under the rules of the lemlist app: the same reserved names, the same type conversions, the same permission.\n\n**Create.** No field of that \u0060name\u0060 on the entity: it is created, as the **New field** button does in the app. Any API key may create a field. The field is created on behalf of the user of the API key and logged in the team activity feed. Once created, write it through \u0060POST /contacts\u0060 or \u0060POST /companies\u0060 with its \u0060name\u0060 as the key. A new contact field is then filled in the background from data lemlist already holds (the LinkedIn data of enriched contacts, the lead variable of the same name in your campaigns). A team has at most 200 new contact fields being filled in at a time: past that, creating another contact field answers \u0060429 FIELD_BACKFILL_QUEUE_FULL\u0060 and writes nothing; retry in a few minutes.\n\n**Update.** A field of that \u0060name\u0060 exists: the call updates it, and the API key user needs the **Update contact \u0026 companies fields** permission, as in the app (\u0060403\u0060 otherwise, even when nothing would change). What can change:\n\n- \u0060label\u0060, when sent and different;\n- \u0060type\u0060, only to \u0060text\u0060, \u0060multilineText\u0060 or \u0060richText\u0060 (beta), from any type but \u0060phone\u0060 and \u0060user\u0060: the conversions the app offers. The stored values are converted, as in the app. Any other \u0060type\u0060 than the stored one answers \u0060400 TYPE_CHANGE_NOT_ALLOWED\u0060. Note that the app promotes a \u0060text\u0060 field to \u0060multilineText\u0060 on its own when a value with a line break reaches it (import, CRM, API), and \u0060GET /fields\u0060 then lists it as \u0060multilineText\u0060: replaying a body with \u0060type: \u0022text\u0022\u0060 converts it back and flattens the line breaks, as the app\u0027s **Change type** menu does;\n- the options of a \u0060select\u0060, through \u0060upsertOptions\u0060 (added when missing, never removed), \u0060renameOptions\u0060 (the contacts or companies holding the old value are rewritten to the new one) and \u0060removeOptions\u0060 (the contacts or companies holding the option are cleared). Applied in that order: renames, removals, additions. A select keeps at least one option. Options are matched as in the app, regardless of case and surrounding spaces: \u0060gold\u0060 matches an existing \u0060Gold\u0060, renaming \u0060Gold\u0060 to \u0060GOLD\u0060 only changes its case, and values are stored without surrounding spaces, so a value written on a contact or company matches them. An operation already applied reads as done (a rename whose source is gone while its target exists, a removal of an absent option).\n\nSending the same body again changes nothing and answers \u0060200\u0060 with empty \u0060changes\u0060.\n\nTwo calls changing the options of the same field at the same time: the one planned from a list that changed meanwhile answers \u0060409 FIELD_CHANGED_RETRY\u0060 and writes nothing (the options are written first, before any \u0060label\u0060 change); read the field again and replay the call.\n\n**Name.** \u0060name\u0060 is the key your integrations write to, and never changes afterwards: it must start with a lowercase letter, followed by letters and digits only. \u0060label\u0060 is optional and defaults to \u0060name\u0060 on creation.\n\n**Synced with a CRM picklist (beta).** With \u0060crmPicklist\u0060, the call creates a \u0060select\u0060 that mirrors a single-select picklist of your connected CRM, as the **Sync this picklist** switch does in the app: its options are the picklist\u0027s active options, kept in sync from then on, and the field is mapped to the CRM property both ways. Send \u0060type: \u0022select\u0022\u0060 without option operations: the options come from the CRM. The team needs the beta (\u0060403 BETA_NOT_ENABLED\u0060 otherwise), and the API key user the **Manage CRM settings** and **Edit integrations** permissions (\u0060403 CRM_SYNC_PICKLIST_NOT_ALLOWED\u0060). It only creates a field: a \u0060name\u0060 already held by a field not synced with that very property answers \u0060409 CRM_PICKLIST_FIELD_EXISTS\u0060 and changes nothing (an existing list is synced from the app, in your CRM settings \u003E Field mapping, where you decide what each of its values becomes), while the same body sent again reads as an update of the field it created. The options of a synced field cannot be edited through the API (\u0060409 FIELD_SYNCED_WITH_CRM\u0060), and \u0060GET /fields\u0060 lists it with its \u0060crmPicklist\u0060.\n\n**Rich text (beta).** A \u0060richText\u0060 field holds formatted text, stored as sanitized HTML. Beta, on request: ask lemlist support to enable rich text on your team. Creating a \u0060richText\u0060 field, or converting a field to it, answers \u0060403 RICH_TEXT_NOT_ENABLED\u0060 on a team without the beta, and changes nothing. Write its value through \u0060POST /contacts\u0060 or \u0060POST /companies\u0060 as HTML: tags outside the rich text allow-list are removed (their text kept), plain text is stored with its line breaks. A value is at most 131072 characters once sanitized, the size of a Salesforce Rich Text Area: a longer one is not written, and the field keeps its previous value. Lists and filters search the beginning of a long value only. Mapped to a CRM field, it syncs as HTML.\n\n**Types.** \u0060select\u0060 is created with its \u0060upsertOptions\u0060 (at least one), or from a CRM picklist with \u0060crmPicklist\u0060. A \u0060user\u0060 field takes a team member on \u0060POST /contacts\u0060 or \u0060POST /companies\u0060 (email or \u0060usr_\u0060 id), as in the app.\n\n**Read it back.** The response carries the field. A \u0060GET /fields\u0060 sent right after may take a moment to list it. Renaming or removing an option, and converting a type, rewrite every contact or company of the team holding a value, within the call.",
+        "description": "Creates a custom field on contacts or companies, or updates the one the entity already has under that \u0060name\u0060, under the rules of the lemlist app: the same reserved names, the same type conversions, the same permission.\n\n**Create.** No field of that \u0060name\u0060 on the entity: it is created, as the **New field** button does in the app. Any API key may create a field. The field is created on behalf of the user of the API key and logged in the team activity feed. Once created, write it through \u0060POST /contacts\u0060 or \u0060POST /companies\u0060 with its \u0060name\u0060 as the key. A new contact field is then filled in the background from data lemlist already holds (the LinkedIn data of enriched contacts, the lead variable of the same name in your campaigns). A team has at most 200 new contact fields being filled in at a time: past that, creating another contact field answers \u0060429 FIELD_BACKFILL_QUEUE_FULL\u0060 and writes nothing; retry in a few minutes.\n\n**Update.** A field of that \u0060name\u0060 exists: the call updates it, and the API key user needs the **Update contact \u0026 companies fields** permission, as in the app (\u0060403\u0060 otherwise, even when nothing would change). What can change:\n\n- \u0060label\u0060, when sent and different;\n- \u0060type\u0060, only to \u0060text\u0060, \u0060multilineText\u0060 or \u0060richText\u0060 (beta), from any type but \u0060phone\u0060 and \u0060user\u0060, or to \u0060email\u0060 from \u0060text\u0060: the conversions the app offers. The stored values are converted, as in the app. Any other \u0060type\u0060 than the stored one answers \u0060400 TYPE_CHANGE_NOT_ALLOWED\u0060. Note that the app promotes a \u0060text\u0060 field to \u0060multilineText\u0060 on its own when a value with a line break reaches it (import, CRM, API), and \u0060GET /fields\u0060 then lists it as \u0060multilineText\u0060: replaying a body with \u0060type: \u0022text\u0022\u0060 converts it back and flattens the line breaks, as the app\u0027s **Change type** menu does;\n- the options of a \u0060select\u0060, through \u0060upsertOptions\u0060 (added when missing, never removed), \u0060renameOptions\u0060 (the contacts or companies holding the old value are rewritten to the new one) and \u0060removeOptions\u0060 (the contacts or companies holding the option are cleared). Applied in that order: renames, removals, additions. A select keeps at least one option. Options are matched as in the app, regardless of case and surrounding spaces: \u0060gold\u0060 matches an existing \u0060Gold\u0060, renaming \u0060Gold\u0060 to \u0060GOLD\u0060 only changes its case, and values are stored without surrounding spaces, so a value written on a contact or company matches them. An operation already applied reads as done (a rename whose source is gone while its target exists, a removal of an absent option).\n\nSending the same body again changes nothing and answers \u0060200\u0060 with empty \u0060changes\u0060.\n\nTwo calls changing the options of the same field at the same time: the one planned from a list that changed meanwhile answers \u0060409 FIELD_CHANGED_RETRY\u0060 and writes nothing (the options are written first, before any \u0060label\u0060 change); read the field again and replay the call.\n\n**Name.** \u0060name\u0060 is the key your integrations write to, and never changes afterwards: it must start with a lowercase letter, followed by letters and digits only. \u0060label\u0060 is optional and defaults to \u0060name\u0060 on creation.\n\n**Synced with a CRM picklist (beta).** With \u0060crmPicklist\u0060, the call creates a \u0060select\u0060 that mirrors a single-select picklist of your connected CRM, as the **Sync this picklist** switch does in the app: its options are the picklist\u0027s active options, kept in sync from then on, and the field is mapped to the CRM property both ways. Send \u0060type: \u0022select\u0022\u0060 without option operations: the options come from the CRM. The team needs the beta (\u0060403 BETA_NOT_ENABLED\u0060 otherwise), and the API key user the **Manage CRM settings** and **Edit integrations** permissions (\u0060403 CRM_SYNC_PICKLIST_NOT_ALLOWED\u0060). It only creates a field: a \u0060name\u0060 already held by a field not synced with that very property answers \u0060409 CRM_PICKLIST_FIELD_EXISTS\u0060 and changes nothing (an existing list is synced from the app, in your CRM settings \u003E Field mapping, where you decide what each of its values becomes), while the same body sent again reads as an update of the field it created. The options of a synced field cannot be edited through the API (\u0060409 FIELD_SYNCED_WITH_CRM\u0060), and \u0060GET /fields\u0060 lists it with its \u0060crmPicklist\u0060.\n\n**Rich text (beta).** A \u0060richText\u0060 field holds formatted text, stored as sanitized HTML. Beta, on request: ask lemlist support to enable rich text on your team. Creating a \u0060richText\u0060 field, or converting a field to it, answers \u0060403 RICH_TEXT_NOT_ENABLED\u0060 on a team without the beta, and changes nothing. Write its value through \u0060POST /contacts\u0060 or \u0060POST /companies\u0060 as HTML: tags outside the rich text allow-list are removed (their text kept), plain text is stored with its line breaks. A value is at most 131072 characters once sanitized, the size of a Salesforce Rich Text Area: a longer one is not written, and the field keeps its previous value. Lists and filters search the beginning of a long value only. Mapped to a CRM field, it syncs as HTML.\n\n**Email.** An \u0060email\u0060 field holds one email address. A value written through \u0060POST /contacts\u0060 or \u0060POST /companies\u0060 is stored in lowercase, without surrounding spaces; a value that is not a valid address answers \u0060400 INVALID_FIELD\u0060 and writes nothing. Converting a \u0060text\u0060 field to \u0060email\u0060 keeps its values as they are, those that are not addresses included, until they are written again. Mapped to a CRM field, a CRM value that is not an address is not saved in lemlist and shows as a field rejection.\n\n**Types.** \u0060select\u0060 is created with its \u0060upsertOptions\u0060 (at least one), or from a CRM picklist with \u0060crmPicklist\u0060. A \u0060user\u0060 field takes a team member on \u0060POST /contacts\u0060 or \u0060POST /companies\u0060 (email or \u0060usr_\u0060 id), as in the app.\n\n**Read it back.** The response carries the field. A \u0060GET /fields\u0060 sent right after may take a moment to list it. Renaming or removing an option, and converting a type, rewrite every contact or company of the team holding a value, within the call.",
         "operationId": "PostFields",
         "requestBody": {
           "content": {
@@ -26349,7 +26349,7 @@
                       "success": false,
                       "error": {
                         "code": "INVALID_TYPE_PARAM",
-                        "message": "Invalid type parameter. Must be one of: text, multilineText, richText, number, date, select, boolean, phone, user, url"
+                        "message": "Invalid type parameter. Must be one of: text, multilineText, richText, number, date, select, boolean, phone, user, url, email"
                       }
                     }
                   },
@@ -26449,7 +26449,7 @@
                       "success": false,
                       "error": {
                         "code": "TYPE_CHANGE_NOT_ALLOWED",
-                        "message": "A field can only be converted to text or multilineText or richText, a phone or user field keeps its type, and an AI column switches between text and rich text from its AI settings only"
+                        "message": "A field can only be converted to text or multilineText or richText, a text field to email too, a phone or user field keeps its type, and an AI column switches between text and rich text from its AI settings only"
                       }
                     }
                   },
@@ -47351,7 +47351,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Field paths to return in each row (optional). A dotted path reaches a nested field, through arrays: \u0060experiences.title\u0060 is the \u0060title\u0060 of every role. Only the first 100 names are read. A value that is not an array of strings answers \u0060400\u0060 \u0060Parameter includes or excludes is invalid\u0060, and the search does not run.\n\nWithout \u0060includes\u0060, a row holds every field except the on-request fields. With \u0060includes\u0060, a row holds only the listed paths. \u0060_id\u0060 and \u0060_score\u0060 come back only when \u0060includes\u0060 names them: add \u0060_id\u0060 when you need the row id. An array keeps one entry per item: with \u0060education.institution\u0060, a school without \u0060institution\u0060 comes back as \u0060{}\u0060.\n\nThe on-request fields are \u0060education\u0060, \u0060inferred_skills\u0060, \u0060experiences.description\u0060 and \u0060experiences.company_description\u0060. Each one comes back only when \u0060includes\u0060 names it or a path under it, such as \u0060education.institution\u0060. \u0060experiences\u0060 alone returns roles without \u0060description\u0060 and \u0060company_description\u0060: \u0060[\u0022experiences\u0022, \u0022experiences.description\u0022]\u0060 returns roles with \u0060description\u0060.\n\nWith \u0060includes\u0060, \u0060experiences\u0060 holds the current roles only. Past roles do not come back: to get them, send no \u0060includes\u0060 and trim the rows with \u0060excludes\u0060.\n\nA name that is not a field of the row is ignored. A path known in part counts as its known part: \u0060experiences.foo\u0060 counts as \u0060experiences\u0060. If no name is valid, the row is the default row. \u0060excludes\u0060 wins over \u0060includes\u0060. Excluding a field also removes the paths under it: \u0060includes: [\u0022experiences.title\u0022]\u0060 with \u0060excludes: [\u0022experiences\u0022]\u0060 returns no \u0060experiences\u0060."
+            "description": "Field paths to return in each row (optional). A dotted path reaches a nested field, through arrays: \u0060experiences.title\u0060 is the \u0060title\u0060 of every role. Only the first 100 names are read. A value that is not an array of strings answers \u0060400\u0060 \u0060Parameter includes or excludes is invalid\u0060, and the search does not run.\n\nWithout \u0060includes\u0060, a row holds every field except the on-request fields. With \u0060includes\u0060, a row holds only the listed paths. \u0060_id\u0060 and \u0060_score\u0060 come back only when \u0060includes\u0060 names them: add \u0060_id\u0060 when you need the row id. An array keeps one entry per item: with \u0060education.institution\u0060, a school without \u0060institution\u0060 comes back as \u0060{}\u0060.\n\nThe on-request fields are \u0060education\u0060, \u0060inferred_skills\u0060, \u0060experiences.description\u0060 and \u0060experiences.company_description\u0060. Each one comes back only when \u0060includes\u0060 names it or a path under it, such as \u0060education.institution\u0060. \u0060experiences\u0060 alone returns roles without \u0060description\u0060 and \u0060company_description\u0060: \u0060[\u0022experiences\u0022, \u0022experiences.description\u0022]\u0060 returns roles with \u0060description\u0060.\n\n\u0060experiences\u0060 holds every role, current and past, with or without \u0060includes\u0060.\n\nA name that is not a field of the row is ignored. A path known in part counts as its known part: \u0060experiences.foo\u0060 counts as \u0060experiences\u0060. If no name is valid, the row is the default row. \u0060excludes\u0060 wins over \u0060includes\u0060. Excluding a field also removes the paths under it: \u0060includes: [\u0022experiences.title\u0022]\u0060 with \u0060excludes: [\u0022experiences\u0022]\u0060 returns no \u0060experiences\u0060."
           },
           "excludes": {
             "type": "array",
@@ -67912,10 +67912,11 @@
           "boolean",
           "phone",
           "user",
-          "url"
+          "url",
+          "email"
         ],
         "type": "string",
-        "description": "Field data type. On an existing field, only \u0060text\u0060, \u0060multilineText\u0060 or \u0060richText\u0060 may differ from the stored type (a conversion), and a \u0060phone\u0060 or \u0060user\u0060 field keeps its type. \u0060richText\u0060 is in beta: \u0060403 RICH_TEXT_NOT_ENABLED\u0060 without it.",
+        "description": "Field data type. On an existing field, only \u0060text\u0060, \u0060multilineText\u0060 or \u0060richText\u0060 may differ from the stored type (a conversion), or \u0060email\u0060 on a \u0060text\u0060 field, and a \u0060phone\u0060 or \u0060user\u0060 field keeps its type. \u0060richText\u0060 is in beta: \u0060403 RICH_TEXT_NOT_ENABLED\u0060 without it.",
         "x-ms-enum": {
           "name": "PostFieldsRequestType",
           "modelAsString": false,
@@ -67959,6 +67960,10 @@
             {
               "value": "url",
               "name": "Url"
+            },
+            {
+              "value": "email",
+              "name": "Email"
             }
           ]
         }
@@ -69656,7 +69661,8 @@
           "boolean",
           "phone",
           "user",
-          "url"
+          "url",
+          "email"
         ],
         "type": "string",
         "description": "Field data type",
@@ -69703,6 +69709,10 @@
             {
               "value": "url",
               "name": "Url"
+            },
+            {
+              "value": "email",
+              "name": "Email"
             }
           ]
         }
@@ -69783,7 +69793,8 @@
           "boolean",
           "phone",
           "user",
-          "url"
+          "url",
+          "email"
         ],
         "type": "string",
         "description": "Field data type",
@@ -69830,6 +69841,10 @@
             {
               "value": "url",
               "name": "Url"
+            },
+            {
+              "value": "email",
+              "name": "Email"
             }
           ]
         }
@@ -70227,6 +70242,7 @@
           "date",
           "phone",
           "url",
+          "email",
           "select",
           "user"
         ],
@@ -70271,6 +70287,10 @@
             {
               "value": "url",
               "name": "Url"
+            },
+            {
+              "value": "email",
+              "name": "Email"
             },
             {
               "value": "select",
@@ -70321,6 +70341,7 @@
           "date",
           "phone",
           "url",
+          "email",
           "select",
           "user"
         ],
@@ -70365,6 +70386,10 @@
             {
               "value": "url",
               "name": "Url"
+            },
+            {
+              "value": "email",
+              "name": "Email"
             },
             {
               "value": "select",
