@@ -26,6 +26,7 @@ using Soenneker.Lemlist.OpenApiClient.Inbox;
 using Soenneker.Lemlist.OpenApiClient.Leads;
 using Soenneker.Lemlist.OpenApiClient.Lemwarm;
 using Soenneker.Lemlist.OpenApiClient.MessageTemplates;
+using Soenneker.Lemlist.OpenApiClient.OverviewBoards;
 using Soenneker.Lemlist.OpenApiClient.Schedules;
 using Soenneker.Lemlist.OpenApiClient.SelfRecovery;
 using Soenneker.Lemlist.OpenApiClient.SenderPicture;
@@ -151,6 +152,11 @@ namespace Soenneker.Lemlist.OpenApiClient
         public global::Soenneker.Lemlist.OpenApiClient.MessageTemplates.MessageTemplatesRequestBuilder MessageTemplates
         {
             get => new global::Soenneker.Lemlist.OpenApiClient.MessageTemplates.MessageTemplatesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The overviewBoards property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.OverviewBoards.OverviewBoardsRequestBuilder OverviewBoards
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.OverviewBoards.OverviewBoardsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The schedules property</summary>
         public global::Soenneker.Lemlist.OpenApiClient.Schedules.SchedulesRequestBuilder Schedules

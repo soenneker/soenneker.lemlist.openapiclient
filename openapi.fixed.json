@@ -2498,6 +2498,7 @@
                   "_id": "usr_Hv3pXc8RtW2nLq6Ya",
                   "email": "john@example.com",
                   "role": "admin",
+                  "language": "en",
                   "linkedIn": {
                     "linkedinUrl": "https://www.linkedin.com/in/john-doe",
                     "status": true,
@@ -25587,6 +25588,94 @@
         }
       }
     },
+    "/users/{userId}/language": {
+      "patch": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Update User Language",
+        "operationId": "PatchUsersByUserIdLanguage",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "description": "ID of the user whose language to change (usr_xxx): the user the API key acts as, who created it. The language is a personal setting, so any other user is refused",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The language to set. Unknown fields are refused.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchUsersByUserIdLanguageRequest"
+              },
+              "example": {
+                "language": "fr"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The language set",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchUsersByUserIdLanguage200Response"
+                },
+                "example": {
+                  "data": {
+                    "userId": "usr_GucpKQIAlgxSfBRRo",
+                    "language": "fr"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A userId other than the user the API key acts as, a teammate included (\u0060LANGUAGE_NOT_OWN\u0060); or an invalid request: a missing or unsupported language, an unknown field or a malformed userId (\u0060VALIDATION_ERROR\u0060, each refused field in \u0060details.issues\u0060)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchUsersByUserIdLanguage400Response"
+                },
+                "example": {
+                  "error": "You can only change your own language",
+                  "code": "LANGUAGE_NOT_OWN"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          },
+          "401": {
+            "description": "The API key does not resolve a user"
+          },
+          "405": {
+            "description": "Method other than PATCH"
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchUsersByUserIdLanguage500Response"
+                },
+                "example": {
+                  "error": "Internal error",
+                  "code": "INTERNAL_ERROR"
+                },
+                "x-schema-inferred-from-examples": true
+              }
+            }
+          }
+        }
+      }
+    },
     "/users/{userId}/linkedin-limits": {
       "patch": {
         "tags": [
@@ -33274,6 +33363,1012 @@
           }
         }
       }
+    },
+    "/overview-boards/widgets": {
+      "get": {
+        "tags": [
+          "Overview boards"
+        ],
+        "summary": "Get Overview Widget Catalog",
+        "description": "Lists the widget types a panel offers your team, each with the JSON Schema of its settings, and the field keys the field widgets accept. Read it before [Create Overview Board](/api-reference/endpoints/overview-boards/create-overview-board) or [Update Overview Board](/api-reference/endpoints/overview-boards/update-overview-board).\n\nThe list depends on the panel and on the features of your team: a type left out of it is refused on a new widget.\n\n\u0060fields\u0060 holds the field keys of both records, your team\u0027s custom fields included, whatever the panel asked. A widget entry with a \u0060fieldSource\u0060 reads its keys from that list: on the Company panel, \u0060fields\u0060 and \u0060single-field\u0060 take company keys and \u0060contact-fields\u0060 takes contact keys.",
+        "operationId": "GetOverviewWidgetCatalog",
+        "parameters": [
+          {
+            "name": "panel",
+            "in": "query",
+            "description": "The panel whose widget types are listed",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/OverviewBoardPanel"
+            },
+            "example": "company"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The widget types of the panel and the field keys of both records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOverviewWidgetCatalog200Response"
+                },
+                "example": {
+                  "data": {
+                    "widgets": [
+                      {
+                        "type": "fields",
+                        "label": "Fields",
+                        "category": "lemlist",
+                        "description": "Up to 5 fields of the record as a compact label/value list.",
+                        "sizes": [
+                          "half",
+                          "full"
+                        ],
+                        "fieldSource": "company",
+                        "config": {
+                          "$schema": "https://json-schema.org/draft/2020-12/schema",
+                          "type": "object",
+                          "properties": {
+                            "fieldIds": {
+                              "description": "Up to 5 field keys of the panel\u0027s own record, in display order: company keys on the company panel, contact keys on the contact panel.",
+                              "maxItems": 5,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 400
+                              }
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      {
+                        "type": "contacts",
+                        "label": "Contacts",
+                        "category": "lemlist",
+                        "description": "The company\u0027s contacts, hottest first.",
+                        "sizes": [
+                          "half",
+                          "full"
+                        ],
+                        "config": {
+                          "$schema": "https://json-schema.org/draft/2020-12/schema",
+                          "type": "object",
+                          "properties": {
+                            "itemsShown": {
+                              "description": "How many contacts the card lists.",
+                              "type": "number",
+                              "enum": [
+                                3,
+                                5,
+                                8,
+                                10
+                              ]
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      {
+                        "type": "funnel-overview",
+                        "label": "Funnel overview",
+                        "category": "analytics",
+                        "description": "The account funnel: contacts, reached, in campaign, replied.",
+                        "sizes": [
+                          "half",
+                          "full"
+                        ],
+                        "config": {
+                          "$schema": "https://json-schema.org/draft/2020-12/schema",
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": false,
+                          "description": "This widget takes no setting."
+                        }
+                      }
+                    ],
+                    "fields": {
+                      "company": [
+                        {
+                          "key": "industry",
+                          "label": "Industry",
+                          "type": "text"
+                        },
+                        {
+                          "key": "size",
+                          "label": "Size",
+                          "type": "text"
+                        },
+                        {
+                          "key": "location",
+                          "label": "Location",
+                          "type": "text"
+                        },
+                        {
+                          "key": "contractRenewal",
+                          "label": "Contract renewal",
+                          "type": "date"
+                        },
+                        {
+                          "key": "companyContext",
+                          "label": "Company context",
+                          "type": "text"
+                        }
+                      ],
+                      "contact": [
+                        {
+                          "key": "firstName",
+                          "label": "First name",
+                          "type": "text"
+                        },
+                        {
+                          "key": "jobTitle",
+                          "label": "Job title",
+                          "type": "text"
+                        },
+                        {
+                          "key": "contactContext",
+                          "label": "Contact context",
+                          "type": "text"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or unknown \u0060panel\u0060",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "example": {
+                  "error": "Validation error",
+                  "code": "VALIDATION_ERROR"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key. An API key with no user attached answers \u0060{ \u0022error\u0022: \u0022Route unauthorized\u0022, \u0022code\u0022: \u0022ROUTE_UNAUTHORIZED\u0022 }\u0060 in JSON instead: boards are read and written for a user.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/overview-boards": {
+      "get": {
+        "tags": [
+          "Overview boards"
+        ],
+        "summary": "List Overview Boards",
+        "description": "Lists the Overview boards of a panel as the API key\u0027s user sees them: the built-in board first, then the boards shared with the team, then their own.\n\nEvery panel has a built-in board (\u0060isBuiltIn\u0060), listed under the id \u0060default\u0060 and the name \u0060Default board\u0060. It shows the lemlist layout until someone edits it.\n\n\u0060defaultBoardId\u0060 is the board the user opens the panel on, also flagged \u0060isDefault\u0060: the one they picked, or the built-in board while they picked none or once the picked one is gone. Each member has their own.",
+        "operationId": "ListOverviewBoards",
+        "parameters": [
+          {
+            "name": "panel",
+            "in": "query",
+            "description": "The panel whose boards are listed",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/OverviewBoardPanel"
+            },
+            "example": "company"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The boards of the panel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOverviewBoards200Response"
+                },
+                "example": {
+                  "data": {
+                    "boards": [
+                      {
+                        "id": "default",
+                        "name": "Default board",
+                        "icon": "far fa-grid-2",
+                        "visibility": "everyone",
+                        "isBuiltIn": true,
+                        "isDefault": false,
+                        "widgets": [
+                          {
+                            "id": "owi_context",
+                            "type": "single-field",
+                            "size": "full",
+                            "config": {
+                              "fieldId": "companyContext"
+                            }
+                          },
+                          {
+                            "id": "owi_fields",
+                            "type": "fields",
+                            "size": "half",
+                            "config": {
+                              "fieldIds": [
+                                "industry",
+                                "size",
+                                "location",
+                                "ownerId",
+                                "statusId"
+                              ]
+                            }
+                          },
+                          {
+                            "id": "owi_last-activity",
+                            "type": "last-activity",
+                            "size": "half"
+                          },
+                          {
+                            "id": "owi_contacts",
+                            "type": "contacts",
+                            "size": "full"
+                          },
+                          {
+                            "id": "owi_relationship-map",
+                            "type": "relationship-map",
+                            "size": "full"
+                          },
+                          {
+                            "id": "owi_funnel",
+                            "type": "funnel-overview",
+                            "size": "full"
+                          },
+                          {
+                            "id": "owi_next-steps",
+                            "type": "next-steps-scheduled",
+                            "size": "full"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ovb_ExAmPlE6Tm9Rw4Xs8",
+                        "name": "Enterprise accounts",
+                        "icon": "far fa-building",
+                        "visibility": "everyone",
+                        "isBuiltIn": false,
+                        "isDefault": false,
+                        "widgets": [
+                          {
+                            "id": "owi_ExAmPlE4Ct2Nb5Ke7",
+                            "type": "contacts",
+                            "size": "full",
+                            "config": {
+                              "itemsShown": 10
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ovb_ExAmPlE5Bd3Kq7Wn2",
+                        "name": "SDR account review",
+                        "icon": "far fa-bullseye",
+                        "visibility": "me",
+                        "isBuiltIn": false,
+                        "isDefault": true,
+                        "widgets": [
+                          {
+                            "id": "owi_ExAmPlE1Fd6Mx9Qa3",
+                            "type": "fields",
+                            "size": "half",
+                            "config": {
+                              "fieldIds": [
+                                "industry",
+                                "size",
+                                "location"
+                              ]
+                            }
+                          },
+                          {
+                            "id": "owi_ExAmPlE2Ts4Lp8Zc5",
+                            "type": "open-tasks",
+                            "size": "half",
+                            "name": "My open tasks",
+                            "config": {
+                              "itemsShown": 5,
+                              "taskTypes": [
+                                "call",
+                                "email"
+                              ]
+                            }
+                          },
+                          {
+                            "id": "owi_ExAmPlE3Sg7Hv1Yd6",
+                            "type": "last-signals",
+                            "size": "full",
+                            "config": {
+                              "itemsShown": 8
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "defaultBoardId": "ovb_ExAmPlE5Bd3Kq7Wn2"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or unknown \u0060panel\u0060",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "example": {
+                  "error": "Validation error",
+                  "code": "VALIDATION_ERROR"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key. An API key with no user attached answers \u0060{ \u0022error\u0022: \u0022Route unauthorized\u0022, \u0022code\u0022: \u0022ROUTE_UNAUTHORIZED\u0022 }\u0060 in JSON instead: boards are read and written for a user.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Overview boards"
+        ],
+        "summary": "Create Overview Board",
+        "description": "Creates an Overview board on a panel for the API key\u0027s user, with its widgets in display order.\n\nEach widget takes a \u0060type\u0060 the panel offers your team, an optional \u0060size\u0060, an optional custom title in \u0060name\u0060 and its settings in \u0060config\u0060. Read [Get Overview Widget Catalog](/api-reference/endpoints/overview-boards/get-overview-widget-catalog) first: it lists the types of the panel, the JSON Schema of their settings and the field keys the field widgets accept. A type the panel does not offer, a setting outside the schema of its type or a field key your team does not have is refused.\n\n\u0060visibility: \u0022everyone\u0022\u0060 shares the board with the team and needs the \u0022Create views for the team\u0022 permission. \u0060makeDefault\u0060 also makes the new board the one the user opens the panel on. The widgets are checked before the board is written: a refused call creates nothing.",
+        "operationId": "CreateOverviewBoard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOverviewBoardRequest"
+              },
+              "example": {
+                "panel": "company",
+                "name": "SDR account review",
+                "icon": "far fa-bullseye",
+                "visibility": "me",
+                "makeDefault": true,
+                "widgets": [
+                  {
+                    "type": "fields",
+                    "size": "half",
+                    "config": {
+                      "fieldIds": [
+                        "industry",
+                        "size",
+                        "location"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "open-tasks",
+                    "size": "half",
+                    "name": "My open tasks",
+                    "config": {
+                      "itemsShown": 5,
+                      "taskTypes": [
+                        "call",
+                        "email"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "last-signals",
+                    "config": {
+                      "itemsShown": 8
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The board as stored, each new widget with its id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateOverviewBoard201Response"
+                },
+                "example": {
+                  "data": {
+                    "id": "ovb_ExAmPlE5Bd3Kq7Wn2",
+                    "name": "SDR account review",
+                    "icon": "far fa-bullseye",
+                    "visibility": "me",
+                    "isBuiltIn": false,
+                    "isDefault": true,
+                    "widgets": [
+                      {
+                        "id": "owi_ExAmPlE1Fd6Mx9Qa3",
+                        "type": "fields",
+                        "size": "half",
+                        "config": {
+                          "fieldIds": [
+                            "industry",
+                            "size",
+                            "location"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "owi_ExAmPlE2Ts4Lp8Zc5",
+                        "type": "open-tasks",
+                        "size": "half",
+                        "name": "My open tasks",
+                        "config": {
+                          "itemsShown": 5,
+                          "taskTypes": [
+                            "call",
+                            "email"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "owi_ExAmPlE3Sg7Hv1Yd6",
+                        "type": "last-signals",
+                        "size": "full",
+                        "config": {
+                          "itemsShown": 8
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, a widget type the panel does not offer your team, a widget sent with an \u0060id\u0060, or a field key your team does not have. The message names the type, the id or the keys.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "examples": {
+                  "VALIDATION_ERROR": {
+                    "value": {
+                      "error": "Validation error",
+                      "code": "VALIDATION_ERROR"
+                    }
+                  },
+                  "OVERVIEW_BOARD_WIDGET_TYPE_NOT_AVAILABLE": {
+                    "value": {
+                      "error": "This widget type is not available on this panel: companies",
+                      "code": "OVERVIEW_BOARD_WIDGET_TYPE_NOT_AVAILABLE"
+                    }
+                  },
+                  "OVERVIEW_BOARD_WIDGET_NOT_FOUND": {
+                    "value": {
+                      "error": "No widget with this id on the board: owi_ExAmPlE4Ct2Nb5Ke7",
+                      "code": "OVERVIEW_BOARD_WIDGET_NOT_FOUND"
+                    }
+                  },
+                  "OVERVIEW_BOARD_UNKNOWN_FIELD": {
+                    "value": {
+                      "error": "Unknown field: revenue, headcount",
+                      "code": "OVERVIEW_BOARD_UNKNOWN_FIELD"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key. An API key with no user attached answers \u0060{ \u0022error\u0022: \u0022Route unauthorized\u0022, \u0022code\u0022: \u0022ROUTE_UNAUTHORIZED\u0022 }\u0060 in JSON instead: boards are read and written for a user.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          },
+          "403": {
+            "description": "\u0060visibility: \u0022everyone\u0022\u0060 without the \u0022Create views for the team\u0022 permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "example": {
+                  "error": "You do not have the permission to edit boards shared with the team",
+                  "code": "OVERVIEW_BOARD_TEAM_NOT_ALLOWED"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "The board as stored, each new widget with its id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateOverviewBoard201Response"
+                },
+                "example": {
+                  "data": {
+                    "id": "ovb_ExAmPlE5Bd3Kq7Wn2",
+                    "name": "SDR account review",
+                    "icon": "far fa-bullseye",
+                    "visibility": "me",
+                    "isBuiltIn": false,
+                    "isDefault": true,
+                    "widgets": [
+                      {
+                        "id": "owi_ExAmPlE1Fd6Mx9Qa3",
+                        "type": "fields",
+                        "size": "half",
+                        "config": {
+                          "fieldIds": [
+                            "industry",
+                            "size",
+                            "location"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "owi_ExAmPlE2Ts4Lp8Zc5",
+                        "type": "open-tasks",
+                        "size": "half",
+                        "name": "My open tasks",
+                        "config": {
+                          "itemsShown": 5,
+                          "taskTypes": [
+                            "call",
+                            "email"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "owi_ExAmPlE3Sg7Hv1Yd6",
+                        "type": "last-signals",
+                        "size": "full",
+                        "config": {
+                          "itemsShown": 8
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Overview boards"
+        ],
+        "summary": "Update Overview Board",
+        "description": "Edits an Overview board: its name, icon, visibility or widgets. A property left out is not changed.\n\n\u0060widgets\u0060 is the full list in display order and replaces the current one: a widget left out is removed. A widget sent with the \u0060id\u0060 of a widget of the board keeps what the call leaves out (size, title, settings); a widget without \u0060id\u0060 is new. Take the ids from [List Overview Boards](/api-reference/endpoints/overview-boards/list-overview-boards). Each widget takes a \u0060type\u0060 the panel offers your team, an optional \u0060size\u0060, an optional custom title in \u0060name\u0060 and its settings in \u0060config\u0060. Read [Get Overview Widget Catalog](/api-reference/endpoints/overview-boards/get-overview-widget-catalog) first: it lists the types of the panel, the JSON Schema of their settings and the field keys the field widgets accept. A type the panel does not offer, a setting outside the schema of its type or a field key your team does not have is refused.\n\nEditing a board shared with the team, or moving a board to or from \u0060everyone\u0060, needs the \u0022Create views for the team\u0022 permission. The built-in board (\u0060default\u0060) counts as one: editing it saves your team\u0027s copy of it, and it keeps its name and its visibility.",
+        "operationId": "UpdateOverviewBoard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOverviewBoardRequest"
+              },
+              "example": {
+                "panel": "company",
+                "boardId": "ovb_ExAmPlE5Bd3Kq7Wn2",
+                "name": "SDR weekly review",
+                "widgets": [
+                  {
+                    "id": "owi_ExAmPlE1Fd6Mx9Qa3",
+                    "type": "fields"
+                  },
+                  {
+                    "id": "owi_ExAmPlE3Sg7Hv1Yd6",
+                    "type": "last-signals",
+                    "size": "half"
+                  },
+                  {
+                    "type": "contacts",
+                    "size": "half",
+                    "config": {
+                      "itemsShown": 5
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The board as stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdateOverviewBoard200Response"
+                },
+                "example": {
+                  "data": {
+                    "id": "ovb_ExAmPlE5Bd3Kq7Wn2",
+                    "name": "SDR weekly review",
+                    "icon": "far fa-bullseye",
+                    "visibility": "me",
+                    "isBuiltIn": false,
+                    "isDefault": true,
+                    "widgets": [
+                      {
+                        "id": "owi_ExAmPlE1Fd6Mx9Qa3",
+                        "type": "fields",
+                        "size": "half",
+                        "config": {
+                          "fieldIds": [
+                            "industry",
+                            "size",
+                            "location"
+                          ]
+                        }
+                      },
+                      {
+                        "id": "owi_ExAmPlE3Sg7Hv1Yd6",
+                        "type": "last-signals",
+                        "size": "half",
+                        "config": {
+                          "itemsShown": 8
+                        }
+                      },
+                      {
+                        "id": "owi_ExAmPlE7Nc3Jf6Pm9",
+                        "type": "contacts",
+                        "size": "half",
+                        "config": {
+                          "itemsShown": 5
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body, a new name or visibility on the built-in board, a widget \u0060id\u0060 the board does not hold, a new widget type the panel does not offer your team, or a field key your team does not have. The message names the id, the type or the keys.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "examples": {
+                  "VALIDATION_ERROR": {
+                    "value": {
+                      "error": "Validation error",
+                      "code": "VALIDATION_ERROR"
+                    }
+                  },
+                  "OVERVIEW_BOARD_DEFAULT_LOCKED": {
+                    "value": {
+                      "error": "The default board keeps its name and its visibility",
+                      "code": "OVERVIEW_BOARD_DEFAULT_LOCKED"
+                    }
+                  },
+                  "OVERVIEW_BOARD_WIDGET_NOT_FOUND": {
+                    "value": {
+                      "error": "No widget with this id on the board: owi_ExAmPlE4Ct2Nb5Ke7",
+                      "code": "OVERVIEW_BOARD_WIDGET_NOT_FOUND"
+                    }
+                  },
+                  "OVERVIEW_BOARD_WIDGET_TYPE_NOT_AVAILABLE": {
+                    "value": {
+                      "error": "This widget type is not available on this panel: companies",
+                      "code": "OVERVIEW_BOARD_WIDGET_TYPE_NOT_AVAILABLE"
+                    }
+                  },
+                  "OVERVIEW_BOARD_UNKNOWN_FIELD": {
+                    "value": {
+                      "error": "Unknown field: revenue, headcount",
+                      "code": "OVERVIEW_BOARD_UNKNOWN_FIELD"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key. An API key with no user attached answers \u0060{ \u0022error\u0022: \u0022Route unauthorized\u0022, \u0022code\u0022: \u0022ROUTE_UNAUTHORIZED\u0022 }\u0060 in JSON instead: boards are read and written for a user.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          },
+          "403": {
+            "description": "The board is, or becomes, shared with the team and the user lacks the \u0022Create views for the team\u0022 permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "example": {
+                  "error": "You do not have the permission to edit boards shared with the team",
+                  "code": "OVERVIEW_BOARD_TEAM_NOT_ALLOWED"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such board among the ones the API key\u0027s user sees on that panel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "example": {
+                  "error": "No board with this id on this panel",
+                  "code": "OVERVIEW_BOARD_NOT_FOUND"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Overview boards"
+        ],
+        "summary": "Delete Overview Board",
+        "description": "Permanently deletes a custom Overview board. A board shared with the team is deleted for every member. There is no undo.\n\nThe built-in board (\u0060default\u0060) cannot be deleted. Deleting a board shared with the team needs the \u0022Create views for the team\u0022 permission. A member who opened the panel on the deleted board goes back to the built-in one.\n\n\u0060panel\u0060 and \u0060boardId\u0060 are read from the query string; a JSON body holding them is accepted too.",
+        "operationId": "DeleteOverviewBoard",
+        "parameters": [
+          {
+            "name": "panel",
+            "in": "query",
+            "description": "The panel the board belongs to",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/OverviewBoardPanel"
+            },
+            "example": "company"
+          },
+          {
+            "name": "boardId",
+            "in": "query",
+            "description": "The id of the board to delete, from [List Overview Boards](/api-reference/endpoints/overview-boards/list-overview-boards)",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "example": "ovb_ExAmPlE5Bd3Kq7Wn2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Board deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteOverviewBoard200Response"
+                },
+                "example": {
+                  "data": {
+                    "deleted": true,
+                    "board": {
+                      "id": "ovb_ExAmPlE5Bd3Kq7Wn2",
+                      "name": "SDR account review",
+                      "icon": "far fa-bullseye",
+                      "visibility": "me",
+                      "isBuiltIn": false,
+                      "isDefault": true,
+                      "widgets": [
+                        {
+                          "id": "owi_ExAmPlE1Fd6Mx9Qa3",
+                          "type": "fields",
+                          "size": "half",
+                          "config": {
+                            "fieldIds": [
+                              "industry",
+                              "size",
+                              "location"
+                            ]
+                          }
+                        },
+                        {
+                          "id": "owi_ExAmPlE2Ts4Lp8Zc5",
+                          "type": "open-tasks",
+                          "size": "half",
+                          "name": "My open tasks",
+                          "config": {
+                            "itemsShown": 5,
+                            "taskTypes": [
+                              "call",
+                              "email"
+                            ]
+                          }
+                        },
+                        {
+                          "id": "owi_ExAmPlE3Sg7Hv1Yd6",
+                          "type": "last-signals",
+                          "size": "full",
+                          "config": {
+                            "itemsShown": 8
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or unknown \u0060panel\u0060, missing \u0060boardId\u0060, or the built-in board",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "examples": {
+                  "VALIDATION_ERROR": {
+                    "value": {
+                      "error": "Validation error",
+                      "code": "VALIDATION_ERROR"
+                    }
+                  },
+                  "OVERVIEW_BOARD_DEFAULT_NOT_DELETABLE": {
+                    "value": {
+                      "error": "The default board cannot be deleted",
+                      "code": "OVERVIEW_BOARD_DEFAULT_NOT_DELETABLE"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key. An API key with no user attached answers \u0060{ \u0022error\u0022: \u0022Route unauthorized\u0022, \u0022code\u0022: \u0022ROUTE_UNAUTHORIZED\u0022 }\u0060 in JSON instead: boards are read and written for a user.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          },
+          "403": {
+            "description": "A board shared with the team, without the \u0022Create views for the team\u0022 permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "example": {
+                  "error": "You do not have the permission to edit boards shared with the team",
+                  "code": "OVERVIEW_BOARD_TEAM_NOT_ALLOWED"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such board among the ones the API key\u0027s user sees on that panel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "example": {
+                  "error": "No board with this id on this panel",
+                  "code": "OVERVIEW_BOARD_NOT_FOUND"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/overview-boards/default": {
+      "put": {
+        "tags": [
+          "Overview boards"
+        ],
+        "summary": "Set Default Overview Board",
+        "description": "Picks the board the API key\u0027s user opens a panel on. The choice is personal: other members keep theirs.\n\nThe board is any board the user sees on that panel, the built-in one (\u0060default\u0060) included. [List Overview Boards](/api-reference/endpoints/overview-boards/list-overview-boards) then flags it \u0060isDefault\u0060.",
+        "operationId": "SetDefaultOverviewBoard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetDefaultOverviewBoardRequest"
+              },
+              "example": {
+                "panel": "company",
+                "boardId": "ovb_ExAmPlE5Bd3Kq7Wn2"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Default board saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetDefaultOverviewBoard200Response"
+                },
+                "example": {
+                  "data": {
+                    "defaultBoardId": "ovb_ExAmPlE5Bd3Kq7Wn2"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "example": {
+                  "error": "Validation error",
+                  "code": "VALIDATION_ERROR"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing API key. An API key with no user attached answers \u0060{ \u0022error\u0022: \u0022Route unauthorized\u0022, \u0022code\u0022: \u0022ROUTE_UNAUTHORIZED\u0022 }\u0060 in JSON instead: boards are read and written for a user.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseError"
+                },
+                "example": "The authentication you supplied is incorrect"
+              }
+            }
+          },
+          "404": {
+            "description": "No such board among the ones the API key\u0027s user sees on that panel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBoardError"
+                },
+                "example": {
+                  "error": "No board with this id on this panel",
+                  "code": "OVERVIEW_BOARD_NOT_FOUND"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -34527,6 +35622,10 @@
           "role": {
             "type": "string",
             "description": "User role in the team (admin, member, etc.)"
+          },
+          "language": {
+            "type": "string",
+            "description": "lemlist interface language of the user (\u0060en\u0060, \u0060fr\u0060, \u0060es\u0060 or \u0060de\u0060). Absent when the user never chose one: lemlist then follows the browser\u0027s language. Change it with \u0060PATCH /users/{userId}/language\u0060."
           },
           "linkedIn": {
             "$ref": "#/components/schemas/UserLinkedIn"
@@ -39737,6 +40836,432 @@
         },
         "description": "Error envelope returned by the Reports dashboards endpoints."
       },
+      "OverviewBoardPanel": {
+        "enum": [
+          "company",
+          "contact"
+        ],
+        "type": "string",
+        "description": "The panel the boards belong to: \u0060company\u0060 for the Company panel, \u0060contact\u0060 for the Contact panel. The two panels hold separate boards.",
+        "example": "company",
+        "x-ms-enum": {
+          "name": "OverviewBoardPanel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "company",
+              "name": "Company"
+            },
+            {
+              "value": "contact",
+              "name": "Contact"
+            }
+          ]
+        }
+      },
+      "OverviewBoardVisibility": {
+        "enum": [
+          "everyone",
+          "me"
+        ],
+        "type": "string",
+        "description": "\u0060me\u0060: only the API key\u0027s user sees the board. \u0060everyone\u0060: shared with the team; creating, editing or deleting such a board needs the \u0022Create views for the team\u0022 permission.",
+        "example": "me",
+        "x-ms-enum": {
+          "name": "OverviewBoardVisibility",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "everyone",
+              "name": "Everyone"
+            },
+            {
+              "value": "me",
+              "name": "Me"
+            }
+          ]
+        }
+      },
+      "OverviewBoardIcon": {
+        "enum": [
+          "far fa-shapes",
+          "far fa-building",
+          "far fa-star",
+          "far fa-bullseye",
+          "far fa-users",
+          "far fa-folder-open",
+          "far fa-bolt",
+          "far fa-chart-line",
+          "far fa-arrows-rotate",
+          "far fa-circle-exclamation",
+          "far fa-grid-2"
+        ],
+        "type": "string",
+        "description": "Font Awesome icon shown next to the board name in the board switcher. Defaults to \u0060far fa-shapes\u0060 on create. \u0060far fa-grid-2\u0060 is the icon of the built-in board.",
+        "example": "far fa-bullseye",
+        "x-ms-enum": {
+          "name": "OverviewBoardIcon",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "far fa-shapes",
+              "name": "FarFaShapes"
+            },
+            {
+              "value": "far fa-building",
+              "name": "FarFaBuilding"
+            },
+            {
+              "value": "far fa-star",
+              "name": "FarFaStar"
+            },
+            {
+              "value": "far fa-bullseye",
+              "name": "FarFaBullseye"
+            },
+            {
+              "value": "far fa-users",
+              "name": "FarFaUsers"
+            },
+            {
+              "value": "far fa-folder-open",
+              "name": "FarFaFolderOpen"
+            },
+            {
+              "value": "far fa-bolt",
+              "name": "FarFaBolt"
+            },
+            {
+              "value": "far fa-chart-line",
+              "name": "FarFaChartLine"
+            },
+            {
+              "value": "far fa-arrows-rotate",
+              "name": "FarFaArrowsRotate"
+            },
+            {
+              "value": "far fa-circle-exclamation",
+              "name": "FarFaCircleExclamation"
+            },
+            {
+              "value": "far fa-grid-2",
+              "name": "FarFaGrid2"
+            }
+          ]
+        }
+      },
+      "OverviewWidgetType": {
+        "enum": [
+          "fields",
+          "single-field",
+          "contact-fields",
+          "company-fields",
+          "contacts",
+          "companies",
+          "last-activity",
+          "last-signals",
+          "open-tasks",
+          "account-activity-over-time",
+          "total-touch-points",
+          "funnel-overview",
+          "most-active-contacts",
+          "last-touch-points",
+          "next-steps-scheduled",
+          "relationship-map",
+          "deals"
+        ],
+        "type": "string",
+        "description": "A widget type. Each panel offers its own set, and some types depend on a feature of the team: [Get Overview Widget Catalog](/api-reference/endpoints/overview-boards/get-overview-widget-catalog) lists the ones a panel offers your team.\n\nOn both panels:\n- \u0060fields\u0060: up to 5 fields of the record as a compact label/value list.\n- \u0060single-field\u0060: one field shown as the whole card. Suits a long text or an AI variable.\n- \u0060last-activity\u0060: the latest activities on the record, filtered by activity kind.\n- \u0060open-tasks\u0060: the open tasks on the record, filtered by channel and by owner.\n- \u0060account-activity-over-time\u0060: the team\u0027s activity against the account\u0027s, month by month over the last year.\n- \u0060total-touch-points\u0060: every touch on the record, split by channel.\n- \u0060deals\u0060: the deals of the record mirrored from the CRM, the primary one first. Offered to teams with the Deals feature.\n\nOn the Company panel only:\n- \u0060contact-fields\u0060: up to 5 fields of one contact of the company, with a switcher to browse its contacts.\n- \u0060contacts\u0060: the company\u0027s contacts, hottest first.\n- \u0060last-signals\u0060: the latest signals caught on the company and on its contacts, filtered by signal type.\n- \u0060funnel-overview\u0060: the account funnel: contacts, reached, in campaign, replied.\n- \u0060most-active-contacts\u0060: the company\u0027s most engaged contacts, ranked by activity.\n- \u0060last-touch-points\u0060: the last outreach to the account and its last intent signal.\n- \u0060next-steps-scheduled\u0060: the upcoming campaign steps on the account: channel, contact and campaign.\n- \u0060relationship-map\u0060: the org chart of the account. Offered to teams with the Relationship map feature.\n\nOn the Contact panel only:\n- \u0060company-fields\u0060: up to 5 fields of the contact\u0027s company, with a switcher when the contact has several.\n- \u0060companies\u0060: the contact\u0027s companies, each opening its own panel.",
+        "example": "fields",
+        "x-ms-enum": {
+          "name": "OverviewWidgetType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "fields",
+              "name": "Fields"
+            },
+            {
+              "value": "single-field",
+              "name": "SingleField"
+            },
+            {
+              "value": "contact-fields",
+              "name": "ContactFields"
+            },
+            {
+              "value": "company-fields",
+              "name": "CompanyFields"
+            },
+            {
+              "value": "contacts",
+              "name": "Contacts"
+            },
+            {
+              "value": "companies",
+              "name": "Companies"
+            },
+            {
+              "value": "last-activity",
+              "name": "LastActivity"
+            },
+            {
+              "value": "last-signals",
+              "name": "LastSignals"
+            },
+            {
+              "value": "open-tasks",
+              "name": "OpenTasks"
+            },
+            {
+              "value": "account-activity-over-time",
+              "name": "AccountActivityOverTime"
+            },
+            {
+              "value": "total-touch-points",
+              "name": "TotalTouchPoints"
+            },
+            {
+              "value": "funnel-overview",
+              "name": "FunnelOverview"
+            },
+            {
+              "value": "most-active-contacts",
+              "name": "MostActiveContacts"
+            },
+            {
+              "value": "last-touch-points",
+              "name": "LastTouchPoints"
+            },
+            {
+              "value": "next-steps-scheduled",
+              "name": "NextStepsScheduled"
+            },
+            {
+              "value": "relationship-map",
+              "name": "RelationshipMap"
+            },
+            {
+              "value": "deals",
+              "name": "Deals"
+            }
+          ]
+        }
+      },
+      "OverviewWidgetSize": {
+        "enum": [
+          "half",
+          "full"
+        ],
+        "type": "string",
+        "description": "\u0060full\u0060 takes a row of its own, two consecutive \u0060half\u0060 widgets share one.",
+        "example": "half",
+        "x-ms-enum": {
+          "name": "OverviewWidgetSize",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "half",
+              "name": "Half"
+            },
+            {
+              "value": "full",
+              "name": "Full"
+            }
+          ]
+        }
+      },
+      "OverviewBoardWidget": {
+        "required": [
+          "id",
+          "type",
+          "size"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Widget id, unique on its board",
+            "example": "owi_ExAmPlE1Fd6Mx9Qa3"
+          },
+          "type": {
+            "$ref": "#/components/schemas/OverviewWidgetType"
+          },
+          "size": {
+            "$ref": "#/components/schemas/OverviewWidgetSize"
+          },
+          "name": {
+            "type": "string",
+            "description": "Custom card title. Absent when the card shows the default title of its type",
+            "example": "My open tasks"
+          },
+          "config": {
+            "$ref": "#/components/schemas/OverviewBoardWidgetConfig"
+          }
+        },
+        "description": "A widget of an Overview board."
+      },
+      "OverviewBoardWidgetInput": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "The id of a widget already on the board, to keep or edit it. Omit it for a new widget: the server gives it one.",
+            "example": "owi_ExAmPlE1Fd6Mx9Qa3"
+          },
+          "type": {
+            "$ref": "#/components/schemas/OverviewBoardWidgetInputType"
+          },
+          "size": {
+            "$ref": "#/components/schemas/OverviewBoardWidgetInputSize"
+          },
+          "name": {
+            "maxLength": 400,
+            "type": "string",
+            "description": "Custom card title, without HTML tags. Omit it to keep the current one, send \u0060\u0022\u0022\u0060 to go back to the default title of the widget.",
+            "example": "My open tasks"
+          },
+          "config": {
+            "$ref": "#/components/schemas/OverviewBoardWidgetInputConfig"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A widget as sent when creating or editing a board."
+      },
+      "OverviewBoard": {
+        "required": [
+          "id",
+          "name",
+          "icon",
+          "visibility",
+          "isBuiltIn",
+          "isDefault",
+          "widgets"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Board id: \u0060ovb_\u0060 followed by 17 characters for a custom board, \u0060default\u0060 for the built-in board. The \u0060default\u0060 id exists on both panels, so a board is named by its \u0060panel\u0060 and its id.",
+            "example": "ovb_ExAmPlE5Bd3Kq7Wn2"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name shown in the board switcher. The built-in board reads \u0060Default board\u0060.",
+            "example": "SDR account review"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/OverviewBoardIcon"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/OverviewBoardVisibility"
+          },
+          "isBuiltIn": {
+            "type": "boolean",
+            "description": "The board every team starts with. It keeps its name and its visibility, and cannot be deleted."
+          },
+          "isDefault": {
+            "type": "boolean",
+            "description": "The board the API key\u0027s user opens the panel on"
+          },
+          "widgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewBoardWidget"
+            },
+            "description": "The widgets of the board, in display order"
+          }
+        },
+        "description": "An Overview board of the Company or Contact panel, as the API key\u0027s user sees it."
+      },
+      "OverviewWidgetCatalogEntry": {
+        "required": [
+          "type",
+          "label",
+          "category",
+          "description",
+          "sizes",
+          "config"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/OverviewWidgetType"
+          },
+          "label": {
+            "type": "string",
+            "description": "Default card title of the type",
+            "example": "Fields"
+          },
+          "category": {
+            "$ref": "#/components/schemas/OverviewWidgetCatalogEntryCategory"
+          },
+          "description": {
+            "type": "string",
+            "description": "What the card shows",
+            "example": "Up to 5 fields of the record as a compact label/value list."
+          },
+          "sizes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewWidgetSize"
+            },
+            "description": "The sizes the widget accepts"
+          },
+          "fieldSource": {
+            "$ref": "#/components/schemas/OverviewWidgetCatalogEntryFieldSource"
+          },
+          "config": {
+            "$ref": "#/components/schemas/OverviewWidgetCatalogEntryConfigProperty"
+          }
+        },
+        "description": "A widget type a panel offers the team."
+      },
+      "OverviewBoardField": {
+        "required": [
+          "key",
+          "label",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key to send in \u0060fieldId\u0060 or \u0060fieldIds\u0060",
+            "example": "industry"
+          },
+          "label": {
+            "type": "string",
+            "description": "Name of the field in lemlist",
+            "example": "Industry"
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of the field, such as \u0060text\u0060, \u0060date\u0060, \u0060number\u0060 or \u0060link\u0060",
+            "example": "text"
+          }
+        },
+        "description": "A field a field widget can show."
+      },
+      "OverviewBoardError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Human-readable explanation of the failure"
+          },
+          "code": {
+            "type": "string",
+            "description": "Machine-readable error code, stable across releases"
+          }
+        },
+        "description": "Error envelope returned by the Overview boards endpoints."
+      },
       "DuplicateGroupListResponseMeta": {
         "type": "object",
         "properties": {
@@ -39811,6 +41336,257 @@
         ],
         "description": "Shaped by the operator and the field type:\n\n- no value for \u0060is_empty\u0060, \u0060is_not_empty\u0060, \u0060is_true\u0060, \u0060is_false\u0060, \u0060is_not_true\u0060, \u0060is_not_false\u0060;\n- a list of 1 to 50 values for \u0060is_any_of\u0060, \u0060is_none_of\u0060, \u0060contains_any_of\u0060, \u0060contains_all_of\u0060, also accepted on a text field for \u0060contains\u0060, \u0060does_not_contain\u0060, \u0060starts_with\u0060, \u0060ends_with\u0060 (matching any of them);\n- \u0060{ \u0022from\u0022, \u0022to\u0022 }\u0060 for \u0060is_between\u0060, one side may be omitted;\n- \u0060{ \u0022mode\u0022, \u0022amount\u0022, \u0022unit\u0022 }\u0060 for \u0060is_relative\u0060, with \u0060mode\u0060 among \u0060this\u0060, \u0060last\u0060, \u0060next\u0060, \u0060past\u0060, \u0060more_ago\u0060, \u0060more_ahead\u0060 and \u0060unit\u0060 among \u0060day\u0060, \u0060week\u0060, \u0060month\u0060, \u0060quarter\u0060, \u0060year\u0060: \u0060more_ago\u0060 matches the dates more than \u0060amount\u0060 units ago and \u0060more_ahead\u0060 the dates more than \u0060amount\u0060 units from now, the limit day excluded, a missing date never matching;\n- one value otherwise: a number on a number field, an ISO 8601 date (\u0060YYYY-MM-DD\u0060) or date-time with offset on a date field, a string on the others.\n\nA field listing \u0060options\u0060 takes their \u0060value\u0060. A user, list or campaign field takes record ids: user ids from [Get Team](/api-reference/endpoints/team/get-team), list ids from [Get Contact Lists](/api-reference/endpoints/contacts/get-contact-lists) or [Get Company Lists](/api-reference/endpoints/companies/get-company-lists), campaign ids from [Get Many Campaigns](/api-reference/endpoints/campaigns/get-many-campaigns).",
         "example": 5
+      },
+      "OverviewBoardWidgetConfig": {
+        "type": "object",
+        "properties": {
+          "fieldIds": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Field keys in display order, taken from \u0060fields\u0060 in the widget catalog: keys of the panel\u0027s own record for \u0060fields\u0060, contact keys for \u0060contact-fields\u0060, company keys for \u0060company-fields\u0060.",
+            "example": [
+              "industry",
+              "size",
+              "location"
+            ]
+          },
+          "fieldId": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string",
+            "description": "One field key of the panel\u0027s own record, shown as the whole card.",
+            "example": "companyContext"
+          },
+          "itemsShown": {
+            "$ref": "#/components/schemas/OverviewWidgetConfigItemsShown"
+          },
+          "activityTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewWidgetConfigActivityTypesItem"
+            },
+            "description": "The activity kinds a \u0060last-activity\u0060 card keeps. Omit to show every kind."
+          },
+          "signalTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The signal types a \u0060last-signals\u0060 card keeps, among the values listed by the \u0060config\u0060 schema of \u0060last-signals\u0060 in the widget catalog. Omit to show every type."
+          },
+          "showIgnored": {
+            "type": "boolean",
+            "description": "Whether a \u0060last-signals\u0060 card also lists the signals a user ignored. Omit to hide them."
+          },
+          "taskTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewWidgetConfigTaskTypesItem"
+            },
+            "description": "The task channels an \u0060open-tasks\u0060 card keeps. Omit to show every channel."
+          },
+          "owners": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The task owners an \u0060open-tasks\u0060 card keeps: user ids of the team, and \u0060unassigned\u0060 for tasks without an owner. Omit to show every owner."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The settings of the widget, holding the keys of its type only. Absent when none is set: the card then shows its defaults."
+      },
+      "OverviewBoardWidgetInputType": {
+        "enum": [
+          "fields",
+          "single-field",
+          "contact-fields",
+          "company-fields",
+          "contacts",
+          "companies",
+          "last-activity",
+          "last-signals",
+          "open-tasks",
+          "account-activity-over-time",
+          "total-touch-points",
+          "funnel-overview",
+          "most-active-contacts",
+          "last-touch-points",
+          "next-steps-scheduled",
+          "relationship-map",
+          "deals"
+        ],
+        "type": "string",
+        "description": "A widget type. Each panel offers its own set, and some types depend on a feature of the team: [Get Overview Widget Catalog](/api-reference/endpoints/overview-boards/get-overview-widget-catalog) lists the ones a panel offers your team.\n\nOn both panels:\n- \u0060fields\u0060: up to 5 fields of the record as a compact label/value list.\n- \u0060single-field\u0060: one field shown as the whole card. Suits a long text or an AI variable.\n- \u0060last-activity\u0060: the latest activities on the record, filtered by activity kind.\n- \u0060open-tasks\u0060: the open tasks on the record, filtered by channel and by owner.\n- \u0060account-activity-over-time\u0060: the team\u0027s activity against the account\u0027s, month by month over the last year.\n- \u0060total-touch-points\u0060: every touch on the record, split by channel.\n- \u0060deals\u0060: the deals of the record mirrored from the CRM, the primary one first. Offered to teams with the Deals feature.\n\nOn the Company panel only:\n- \u0060contact-fields\u0060: up to 5 fields of one contact of the company, with a switcher to browse its contacts.\n- \u0060contacts\u0060: the company\u0027s contacts, hottest first.\n- \u0060last-signals\u0060: the latest signals caught on the company and on its contacts, filtered by signal type.\n- \u0060funnel-overview\u0060: the account funnel: contacts, reached, in campaign, replied.\n- \u0060most-active-contacts\u0060: the company\u0027s most engaged contacts, ranked by activity.\n- \u0060last-touch-points\u0060: the last outreach to the account and its last intent signal.\n- \u0060next-steps-scheduled\u0060: the upcoming campaign steps on the account: channel, contact and campaign.\n- \u0060relationship-map\u0060: the org chart of the account. Offered to teams with the Relationship map feature.\n\nOn the Contact panel only:\n- \u0060company-fields\u0060: up to 5 fields of the contact\u0027s company, with a switcher when the contact has several.\n- \u0060companies\u0060: the contact\u0027s companies, each opening its own panel.",
+        "example": "fields",
+        "x-ms-enum": {
+          "name": "OverviewBoardWidgetInputType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "fields",
+              "name": "Fields"
+            },
+            {
+              "value": "single-field",
+              "name": "SingleField"
+            },
+            {
+              "value": "contact-fields",
+              "name": "ContactFields"
+            },
+            {
+              "value": "company-fields",
+              "name": "CompanyFields"
+            },
+            {
+              "value": "contacts",
+              "name": "Contacts"
+            },
+            {
+              "value": "companies",
+              "name": "Companies"
+            },
+            {
+              "value": "last-activity",
+              "name": "LastActivity"
+            },
+            {
+              "value": "last-signals",
+              "name": "LastSignals"
+            },
+            {
+              "value": "open-tasks",
+              "name": "OpenTasks"
+            },
+            {
+              "value": "account-activity-over-time",
+              "name": "AccountActivityOverTime"
+            },
+            {
+              "value": "total-touch-points",
+              "name": "TotalTouchPoints"
+            },
+            {
+              "value": "funnel-overview",
+              "name": "FunnelOverview"
+            },
+            {
+              "value": "most-active-contacts",
+              "name": "MostActiveContacts"
+            },
+            {
+              "value": "last-touch-points",
+              "name": "LastTouchPoints"
+            },
+            {
+              "value": "next-steps-scheduled",
+              "name": "NextStepsScheduled"
+            },
+            {
+              "value": "relationship-map",
+              "name": "RelationshipMap"
+            },
+            {
+              "value": "deals",
+              "name": "Deals"
+            }
+          ]
+        }
+      },
+      "OverviewBoardWidgetInputSize": {
+        "enum": [
+          "half",
+          "full"
+        ],
+        "type": "string",
+        "description": "\u0060full\u0060 takes a row of its own, two consecutive \u0060half\u0060 widgets share one.",
+        "example": "half",
+        "x-ms-enum": {
+          "name": "OverviewBoardWidgetInputSize",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "half",
+              "name": "Half"
+            },
+            {
+              "value": "full",
+              "name": "Full"
+            }
+          ]
+        }
+      },
+      "OverviewBoardWidgetInputConfig": {
+        "type": "object",
+        "properties": {
+          "fieldIds": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Field keys in display order, taken from \u0060fields\u0060 in the widget catalog: keys of the panel\u0027s own record for \u0060fields\u0060, contact keys for \u0060contact-fields\u0060, company keys for \u0060company-fields\u0060.",
+            "example": [
+              "industry",
+              "size",
+              "location"
+            ]
+          },
+          "fieldId": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string",
+            "description": "One field key of the panel\u0027s own record, shown as the whole card.",
+            "example": "companyContext"
+          },
+          "itemsShown": {
+            "$ref": "#/components/schemas/OverviewWidgetConfigItemsShown"
+          },
+          "activityTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewWidgetConfigActivityTypesItem"
+            },
+            "description": "The activity kinds a \u0060last-activity\u0060 card keeps. Omit to show every kind."
+          },
+          "signalTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The signal types a \u0060last-signals\u0060 card keeps, among the values listed by the \u0060config\u0060 schema of \u0060last-signals\u0060 in the widget catalog. Omit to show every type."
+          },
+          "showIgnored": {
+            "type": "boolean",
+            "description": "Whether a \u0060last-signals\u0060 card also lists the signals a user ignored. Omit to hide them."
+          },
+          "taskTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewWidgetConfigTaskTypesItem"
+            },
+            "description": "The task channels an \u0060open-tasks\u0060 card keeps. Omit to show every channel."
+          },
+          "owners": {
+            "maxItems": 1000,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The task owners an \u0060open-tasks\u0060 card keeps: user ids of the team, and \u0060unassigned\u0060 for tasks without an owner. Omit to show every owner."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The settings of the widget. Omit it to keep the settings of an existing widget; when sent, it replaces them."
       },
       "ViewConditionValueOneOf3Item": {
         "oneOf": [
@@ -50591,6 +52367,48 @@
           }
         }
       },
+      "PatchUsersByUserIdLanguageRequest": {
+        "required": [
+          "language"
+        ],
+        "type": "object",
+        "properties": {
+          "language": {
+            "$ref": "#/components/schemas/PatchUsersByUserIdLanguageRequestLanguage"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PatchUsersByUserIdLanguage200Response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PatchUsersByUserIdLanguage200ResponseData"
+          }
+        }
+      },
+      "PatchUsersByUserIdLanguage400Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "PatchUsersByUserIdLanguage500Response": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
       "PatchUsersByUserIdLinkedinLimitsRequest": {
         "minProperties": 1,
         "type": "object",
@@ -52396,6 +54214,151 @@
           }
         }
       },
+      "GetOverviewWidgetCatalog200Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/GetOverviewWidgetCatalog200ResponseData"
+          }
+        }
+      },
+      "ListOverviewBoards200Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ListOverviewBoards200ResponseData"
+          }
+        }
+      },
+      "CreateOverviewBoardRequest": {
+        "required": [
+          "panel",
+          "name",
+          "visibility",
+          "widgets"
+        ],
+        "type": "object",
+        "properties": {
+          "panel": {
+            "$ref": "#/components/schemas/OverviewBoardPanel"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string",
+            "description": "Name shown in the board switcher, 1 to 400 characters once trimmed, without HTML tags.",
+            "example": "SDR account review"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/OverviewBoardIcon"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/OverviewBoardVisibility"
+          },
+          "widgets": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewBoardWidgetInput"
+            },
+            "description": "The widgets of the board in display order, up to 50. Send an empty array for an empty board. A widget sent with an \u0060id\u0060 is refused: a new board holds no widget yet."
+          },
+          "makeDefault": {
+            "type": "boolean",
+            "description": "Also make the new board the one the API key\u0027s user opens this panel on. Defaults to \u0060false\u0060."
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateOverviewBoardRequest": {
+        "required": [
+          "panel",
+          "boardId"
+        ],
+        "type": "object",
+        "properties": {
+          "panel": {
+            "$ref": "#/components/schemas/OverviewBoardPanel"
+          },
+          "boardId": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "A board id from [List Overview Boards](/api-reference/endpoints/overview-boards/list-overview-boards): \u0060ovb_...\u0060 for a custom board, \u0060default\u0060 for the built-in one.",
+            "example": "ovb_ExAmPlE5Bd3Kq7Wn2"
+          },
+          "name": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string",
+            "description": "The new board name, 1 to 400 characters once trimmed, without HTML tags. Omit it to keep the current one. The built-in board keeps its name.",
+            "example": "SDR weekly review"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/OverviewBoardIcon"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/UpdateOverviewBoardRequestVisibility"
+          },
+          "widgets": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewBoardWidgetInput"
+            },
+            "description": "The full widget list in display order, up to 50: it replaces the current one, so a widget left out is removed. Omit it to keep the widgets as they are. Two widgets cannot carry the same \u0060id\u0060."
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeleteOverviewBoard200Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/DeleteOverviewBoard200ResponseData"
+          }
+        }
+      },
+      "SetDefaultOverviewBoardRequest": {
+        "required": [
+          "panel",
+          "boardId"
+        ],
+        "type": "object",
+        "properties": {
+          "panel": {
+            "$ref": "#/components/schemas/OverviewBoardPanel"
+          },
+          "boardId": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string",
+            "description": "A board id from [List Overview Boards](/api-reference/endpoints/overview-boards/list-overview-boards): \u0060ovb_...\u0060 for a custom board, \u0060default\u0060 for the built-in one.",
+            "example": "ovb_ExAmPlE5Bd3Kq7Wn2"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SetDefaultOverviewBoard200Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SetDefaultOverviewBoard200ResponseData"
+          }
+        }
+      },
       "PatchSelfRecoveryConfig200Response": {
         "type": "object",
         "properties": {
@@ -53069,6 +55032,28 @@
           }
         }
       },
+      "CreateOverviewBoard201Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/OverviewBoard"
+          }
+        }
+      },
+      "UpdateOverviewBoard200Response": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/OverviewBoard"
+          }
+        }
+      },
       "GetCampaignsByCampaignIdExportByExportIdStatus404ResponseOneOf1": {
         "type": "object",
         "properties": {
@@ -53406,6 +55391,10 @@
           }
         },
         "description": "Allowed filters keyed by signal type"
+      },
+      "OverviewWidgetCatalogEntryConfigProperty": {
+        "type": "object",
+        "description": "JSON Schema (draft 2020-12) of the settings of the type. A widget \u0060config\u0060 must validate against it."
       },
       "EnrichDataLinkedinProperty": {
         "type": "object",
@@ -55842,6 +57831,18 @@
           }
         }
       },
+      "PatchUsersByUserIdLanguage200ResponseData": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "ID of the user (usr_xxx)"
+          },
+          "language": {
+            "$ref": "#/components/schemas/PatchUsersByUserIdLanguage200ResponseDataLanguage"
+          }
+        }
+      },
       "PatchUsersByUserIdLinkedinLimits200ResponseData": {
         "type": "object",
         "properties": {
@@ -56623,6 +58624,73 @@
               "$ref": "#/components/schemas/ReportDashboard"
             },
             "description": "The tabs of the bar in order, then the dashboards of the library"
+          }
+        }
+      },
+      "GetOverviewWidgetCatalog200ResponseData": {
+        "required": [
+          "widgets",
+          "fields"
+        ],
+        "type": "object",
+        "properties": {
+          "widgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewWidgetCatalogEntry"
+            },
+            "description": "The widget types the panel offers your team, in the order of the Add widget library"
+          },
+          "fields": {
+            "$ref": "#/components/schemas/GetOverviewWidgetCatalog200ResponseDataFields"
+          }
+        }
+      },
+      "ListOverviewBoards200ResponseData": {
+        "required": [
+          "boards",
+          "defaultBoardId"
+        ],
+        "type": "object",
+        "properties": {
+          "boards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewBoard"
+            },
+            "description": "The built-in board, then the boards shared with the team, then the user\u0027s own"
+          },
+          "defaultBoardId": {
+            "type": "string",
+            "description": "Id of the board the user opens the panel on",
+            "example": "ovb_ExAmPlE5Bd3Kq7Wn2"
+          }
+        }
+      },
+      "DeleteOverviewBoard200ResponseData": {
+        "required": [
+          "deleted",
+          "board"
+        ],
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "$ref": "#/components/schemas/DeleteOverviewBoard200ResponseDataDeleted"
+          },
+          "board": {
+            "$ref": "#/components/schemas/DeleteOverviewBoard200ResponseDataBoard"
+          }
+        }
+      },
+      "SetDefaultOverviewBoard200ResponseData": {
+        "required": [
+          "defaultBoardId"
+        ],
+        "type": "object",
+        "properties": {
+          "defaultBoardId": {
+            "type": "string",
+            "description": "Id of the board the user now opens the panel on"
           }
         }
       },
@@ -57966,6 +60034,76 @@
             "type": "string"
           }
         }
+      },
+      "GetOverviewWidgetCatalog200ResponseDataFields": {
+        "required": [
+          "company",
+          "contact"
+        ],
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewBoardField"
+            },
+            "description": "Company fields, custom fields included"
+          },
+          "contact": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewBoardField"
+            },
+            "description": "Contact fields, custom fields included"
+          }
+        },
+        "description": "The field keys the field widgets accept, per record"
+      },
+      "DeleteOverviewBoard200ResponseDataBoard": {
+        "required": [
+          "id",
+          "name",
+          "icon",
+          "visibility",
+          "isBuiltIn",
+          "isDefault",
+          "widgets"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Board id: \u0060ovb_\u0060 followed by 17 characters for a custom board, \u0060default\u0060 for the built-in board. The \u0060default\u0060 id exists on both panels, so a board is named by its \u0060panel\u0060 and its id.",
+            "example": "ovb_ExAmPlE5Bd3Kq7Wn2"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name shown in the board switcher. The built-in board reads \u0060Default board\u0060.",
+            "example": "SDR account review"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/OverviewBoardIcon"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/OverviewBoardVisibility"
+          },
+          "isBuiltIn": {
+            "type": "boolean",
+            "description": "The board every team starts with. It keeps its name and its visibility, and cannot be deleted."
+          },
+          "isDefault": {
+            "type": "boolean",
+            "description": "The board the API key\u0027s user opens the panel on"
+          },
+          "widgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OverviewBoardWidget"
+            },
+            "description": "The widgets of the board, in display order"
+          }
+        },
+        "description": "The board as it was before the deletion"
       },
       "PostV2EnrichmentsBulkRequestRequestBodyItemInput": {
         "type": "object",
@@ -63631,6 +65769,172 @@
           ]
         }
       },
+      "OverviewWidgetConfigItemsShown": {
+        "enum": [
+          3,
+          5,
+          8,
+          10
+        ],
+        "type": "integer",
+        "description": "How many rows the card lists. The card shows 5 when omitted."
+      },
+      "OverviewWidgetConfigActivityTypesItem": {
+        "enum": [
+          "email-sent",
+          "email-opened",
+          "link-clicked",
+          "email-replied",
+          "email-bounced",
+          "unsubscribed",
+          "linkedin-sent",
+          "linkedin-replied",
+          "call",
+          "note",
+          "sms",
+          "meeting",
+          "task"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "OverviewWidgetConfigActivityTypesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "email-sent",
+              "name": "EmailSent"
+            },
+            {
+              "value": "email-opened",
+              "name": "EmailOpened"
+            },
+            {
+              "value": "link-clicked",
+              "name": "LinkClicked"
+            },
+            {
+              "value": "email-replied",
+              "name": "EmailReplied"
+            },
+            {
+              "value": "email-bounced",
+              "name": "EmailBounced"
+            },
+            {
+              "value": "unsubscribed",
+              "name": "Unsubscribed"
+            },
+            {
+              "value": "linkedin-sent",
+              "name": "LinkedinSent"
+            },
+            {
+              "value": "linkedin-replied",
+              "name": "LinkedinReplied"
+            },
+            {
+              "value": "call",
+              "name": "Call"
+            },
+            {
+              "value": "note",
+              "name": "Note"
+            },
+            {
+              "value": "sms",
+              "name": "Sms"
+            },
+            {
+              "value": "meeting",
+              "name": "Meeting"
+            },
+            {
+              "value": "task",
+              "name": "Task"
+            }
+          ]
+        }
+      },
+      "OverviewWidgetConfigTaskTypesItem": {
+        "enum": [
+          "call",
+          "email",
+          "linkedin",
+          "whatsapp",
+          "todo"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "OverviewWidgetConfigTaskTypesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "call",
+              "name": "Call"
+            },
+            {
+              "value": "email",
+              "name": "Email"
+            },
+            {
+              "value": "linkedin",
+              "name": "Linkedin"
+            },
+            {
+              "value": "whatsapp",
+              "name": "Whatsapp"
+            },
+            {
+              "value": "todo",
+              "name": "Todo"
+            }
+          ]
+        }
+      },
+      "OverviewWidgetCatalogEntryCategory": {
+        "enum": [
+          "lemlist",
+          "analytics"
+        ],
+        "type": "string",
+        "description": "The section of the Add widget library the type sits in",
+        "x-ms-enum": {
+          "name": "OverviewWidgetCatalogEntryCategory",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "lemlist",
+              "name": "Lemlist"
+            },
+            {
+              "value": "analytics",
+              "name": "Analytics"
+            }
+          ]
+        }
+      },
+      "OverviewWidgetCatalogEntryFieldSource": {
+        "enum": [
+          "company",
+          "contact"
+        ],
+        "type": "string",
+        "description": "Only on the field widgets: the record their field keys belong to, \u0060fields.company\u0060 or \u0060fields.contact\u0060 of this response",
+        "x-ms-enum": {
+          "name": "OverviewWidgetCatalogEntryFieldSource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "company",
+              "name": "Company"
+            },
+            {
+              "value": "contact",
+              "name": "Contact"
+            }
+          ]
+        }
+      },
       "ViewConditionValueRelativeDateMode": {
         "enum": [
           "this",
@@ -67879,6 +70183,38 @@
           ]
         }
       },
+      "PatchUsersByUserIdLanguageRequestLanguage": {
+        "enum": [
+          "en",
+          "fr",
+          "es",
+          "de"
+        ],
+        "type": "string",
+        "description": "lemlist interface language: \u0060en\u0060 English, \u0060fr\u0060 French, \u0060es\u0060 Spanish, \u0060de\u0060 German",
+        "x-ms-enum": {
+          "name": "PatchUsersByUserIdLanguageRequestLanguage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "en",
+              "name": "En"
+            },
+            {
+              "value": "fr",
+              "name": "Fr"
+            },
+            {
+              "value": "es",
+              "name": "Es"
+            },
+            {
+              "value": "de",
+              "name": "De"
+            }
+          ]
+        }
+      },
       "PostFieldsRequestEntity": {
         "enum": [
           "contact",
@@ -68781,6 +71117,29 @@
         "type": "integer",
         "description": "\u00601\u0060 ascending, \u0060-1\u0060 descending"
       },
+      "UpdateOverviewBoardRequestVisibility": {
+        "enum": [
+          "everyone",
+          "me"
+        ],
+        "type": "string",
+        "description": "\u0060me\u0060: only the API key\u0027s user sees the board. \u0060everyone\u0060: shared with the team; creating, editing or deleting such a board needs the \u0022Create views for the team\u0022 permission.",
+        "example": "me",
+        "x-ms-enum": {
+          "name": "UpdateOverviewBoardRequestVisibility",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "everyone",
+              "name": "Everyone"
+            },
+            {
+              "value": "me",
+              "name": "Me"
+            }
+          ]
+        }
+      },
       "GetCampaignsByCampaignIdSequences200ResponseAdditionalPropertiesStepsItemAbTestOneOf2": {
         "enum": [
           "A",
@@ -69601,6 +71960,38 @@
           ]
         }
       },
+      "PatchUsersByUserIdLanguage200ResponseDataLanguage": {
+        "enum": [
+          "en",
+          "fr",
+          "es",
+          "de"
+        ],
+        "type": "string",
+        "description": "The language now set",
+        "x-ms-enum": {
+          "name": "PatchUsersByUserIdLanguage200ResponseDataLanguage",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "en",
+              "name": "En"
+            },
+            {
+              "value": "fr",
+              "name": "Fr"
+            },
+            {
+              "value": "es",
+              "name": "Es"
+            },
+            {
+              "value": "de",
+              "name": "De"
+            }
+          ]
+        }
+      },
       "PostFieldsRequestCrmPicklistObjectType": {
         "enum": [
           "contacts",
@@ -70065,6 +72456,12 @@
         }
       },
       "DeleteView200ResponseDataDeleted": {
+        "enum": [
+          true
+        ],
+        "type": "boolean"
+      },
+      "DeleteOverviewBoard200ResponseDataDeleted": {
         "enum": [
           true
         ],
@@ -74105,6 +76502,71 @@
       },
       "description": "Paginated response containing multiple tasks."
     },
+    "OverviewWidgetConfig": {
+      "type": "object",
+      "properties": {
+        "fieldIds": {
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": "Field keys in display order, taken from \u0060fields\u0060 in the widget catalog: keys of the panel\u0027s own record for \u0060fields\u0060, contact keys for \u0060contact-fields\u0060, company keys for \u0060company-fields\u0060.",
+          "example": [
+            "industry",
+            "size",
+            "location"
+          ]
+        },
+        "fieldId": {
+          "maxLength": 400,
+          "minLength": 1,
+          "type": "string",
+          "description": "One field key of the panel\u0027s own record, shown as the whole card.",
+          "example": "companyContext"
+        },
+        "itemsShown": {
+          "$ref": "#/components/schemas/OverviewWidgetConfigItemsShown"
+        },
+        "activityTypes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/OverviewWidgetConfigActivityTypesItem"
+          },
+          "description": "The activity kinds a \u0060last-activity\u0060 card keeps. Omit to show every kind."
+        },
+        "signalTypes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The signal types a \u0060last-signals\u0060 card keeps, among the values listed by the \u0060config\u0060 schema of \u0060last-signals\u0060 in the widget catalog. Omit to show every type."
+        },
+        "showIgnored": {
+          "type": "boolean",
+          "description": "Whether a \u0060last-signals\u0060 card also lists the signals a user ignored. Omit to hide them."
+        },
+        "taskTypes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/OverviewWidgetConfigTaskTypesItem"
+          },
+          "description": "The task channels an \u0060open-tasks\u0060 card keeps. Omit to show every channel."
+        },
+        "owners": {
+          "maxItems": 1000,
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The task owners an \u0060open-tasks\u0060 card keeps: user ids of the team, and \u0060unassigned\u0060 for tasks without an owner. Omit to show every owner."
+        }
+      },
+      "additionalProperties": false,
+      "description": "The settings of a widget. Each type reads its own keys, all optional, and refuses the others:\n- \u0060fields\u0060, \u0060contact-fields\u0060, \u0060company-fields\u0060: \u0060fieldIds\u0060.\n- \u0060single-field\u0060: \u0060fieldId\u0060.\n- \u0060contacts\u0060: \u0060itemsShown\u0060.\n- \u0060last-activity\u0060: \u0060itemsShown\u0060, \u0060activityTypes\u0060.\n- \u0060last-signals\u0060: \u0060itemsShown\u0060, \u0060signalTypes\u0060, \u0060showIgnored\u0060.\n- \u0060open-tasks\u0060: \u0060itemsShown\u0060, \u0060taskTypes\u0060, \u0060owners\u0060.\n- Every other type takes no setting.\n\nThe exact JSON Schema of each type is the \u0060config\u0060 of its entry in [Get Overview Widget Catalog](/api-reference/endpoints/overview-boards/get-overview-widget-catalog)."
+    },
     "StepAbTest": {
       "oneOf": [
         {
@@ -74221,6 +76683,10 @@
         }
       },
       "description": "Allowed filters keyed by signal type"
+    },
+    "OverviewWidgetCatalogEntryConfig": {
+      "type": "object",
+      "description": "JSON Schema (draft 2020-12) of the settings of the type. A widget \u0060config\u0060 must validate against it."
     },
     "EnrichDataLinkedin": {
       "type": "object",

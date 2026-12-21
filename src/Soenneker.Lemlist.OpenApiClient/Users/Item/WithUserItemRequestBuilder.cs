@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Lemlist.OpenApiClient.Models;
+using Soenneker.Lemlist.OpenApiClient.Users.Item.Language;
 using Soenneker.Lemlist.OpenApiClient.Users.Item.LinkedinLimits;
 using Soenneker.Lemlist.OpenApiClient.Users.Item.Signature;
 using System.Collections.Generic;
@@ -19,6 +20,11 @@ namespace Soenneker.Lemlist.OpenApiClient.Users.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithUserItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The language property</summary>
+        public global::Soenneker.Lemlist.OpenApiClient.Users.Item.Language.LanguageRequestBuilder Language
+        {
+            get => new global::Soenneker.Lemlist.OpenApiClient.Users.Item.Language.LanguageRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The linkedinLimits property</summary>
         public global::Soenneker.Lemlist.OpenApiClient.Users.Item.LinkedinLimits.LinkedinLimitsRequestBuilder LinkedinLimits
         {
