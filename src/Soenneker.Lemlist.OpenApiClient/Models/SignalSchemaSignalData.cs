@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
+using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
@@ -92,6 +93,22 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("dealCurrency") is { } nullNodeDealCurrency && nullNodeDealCurrency.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DealCurrency = null;
             if (parseNode.GetChildNode("dealPriceUsd") is null) { _explicitNullValueDealPriceUsd = default!; _explicitNullProperties?.Remove("dealPriceUsd"); }
             else if (parseNode.GetChildNode("dealPriceUsd") is { } nullNodeDealPriceUsd && nullNodeDealPriceUsd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DealPriceUsd = null;
+            if (parseNode.GetChildNode("eventAttendeesCompanyCity") is null) { _explicitNullValueEventAttendeesCompanyCity = default!; _explicitNullProperties?.Remove("eventAttendeesCompanyCity"); }
+            else if (parseNode.GetChildNode("eventAttendeesCompanyCity") is { } nullNodeEventAttendeesCompanyCity && nullNodeEventAttendeesCompanyCity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventAttendeesCompanyCity = null;
+            if (parseNode.GetChildNode("eventAttendeesCompanyCountry") is null) { _explicitNullValueEventAttendeesCompanyCountry = default!; _explicitNullProperties?.Remove("eventAttendeesCompanyCountry"); }
+            else if (parseNode.GetChildNode("eventAttendeesCompanyCountry") is { } nullNodeEventAttendeesCompanyCountry && nullNodeEventAttendeesCompanyCountry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventAttendeesCompanyCountry = null;
+            if (parseNode.GetChildNode("eventAttendeesCompanyIndustry") is null) { _explicitNullValueEventAttendeesCompanyIndustry = default!; _explicitNullProperties?.Remove("eventAttendeesCompanyIndustry"); }
+            else if (parseNode.GetChildNode("eventAttendeesCompanyIndustry") is { } nullNodeEventAttendeesCompanyIndustry && nullNodeEventAttendeesCompanyIndustry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventAttendeesCompanyIndustry = null;
+            if (parseNode.GetChildNode("eventAttendeesCompanySize") is null) { _explicitNullValueEventAttendeesCompanySize = default!; _explicitNullProperties?.Remove("eventAttendeesCompanySize"); }
+            else if (parseNode.GetChildNode("eventAttendeesCompanySize") is { } nullNodeEventAttendeesCompanySize && nullNodeEventAttendeesCompanySize.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventAttendeesCompanySize = null;
+            if (parseNode.GetChildNode("eventAttendeesDate") is null) { _explicitNullValueEventAttendeesDate = default!; _explicitNullProperties?.Remove("eventAttendeesDate"); }
+            else if (parseNode.GetChildNode("eventAttendeesDate") is { } nullNodeEventAttendeesDate && nullNodeEventAttendeesDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventAttendeesDate = null;
+            if (parseNode.GetChildNode("eventAttendeesEventUrl") is null) { _explicitNullValueEventAttendeesEventUrl = default!; _explicitNullProperties?.Remove("eventAttendeesEventUrl"); }
+            else if (parseNode.GetChildNode("eventAttendeesEventUrl") is { } nullNodeEventAttendeesEventUrl && nullNodeEventAttendeesEventUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventAttendeesEventUrl = null;
+            if (parseNode.GetChildNode("eventAttendeesLocation") is null) { _explicitNullValueEventAttendeesLocation = default!; _explicitNullProperties?.Remove("eventAttendeesLocation"); }
+            else if (parseNode.GetChildNode("eventAttendeesLocation") is { } nullNodeEventAttendeesLocation && nullNodeEventAttendeesLocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventAttendeesLocation = null;
+            if (parseNode.GetChildNode("eventAttendeesMatchedPersona") is null) { _explicitNullValueEventAttendeesMatchedPersona = default!; _explicitNullProperties?.Remove("eventAttendeesMatchedPersona"); }
+            else if (parseNode.GetChildNode("eventAttendeesMatchedPersona") is { } nullNodeEventAttendeesMatchedPersona && nullNodeEventAttendeesMatchedPersona.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventAttendeesMatchedPersona = null;
             if (parseNode.GetChildNode("expansionDirection") is null) { _explicitNullValueExpansionDirection = default!; _explicitNullProperties?.Remove("expansionDirection"); }
             else if (parseNode.GetChildNode("expansionDirection") is { } nullNodeExpansionDirection && nullNodeExpansionDirection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpansionDirection = null;
             if (parseNode.GetChildNode("expansionFreshness") is null) { _explicitNullValueExpansionFreshness = default!; _explicitNullProperties?.Remove("expansionFreshness"); }
@@ -635,6 +652,79 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <summary>[mergersAcquisitions] Deal price (USD)</summary>
         public double? DealPriceUsd { get => _explicitNullValueDealPriceUsd; set { _explicitNullValueDealPriceUsd = value; AdditionalData?.Remove("dealPriceUsd"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dealPriceUsd"); else _explicitNullProperties?.Remove("dealPriceUsd"); } }
         private double? _explicitNullValueDealPriceUsd = default!;
+        /// <summary>[eventAttendees] City of the headquarters of the person&apos;s company. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EventAttendeesCompanyCity { get => _explicitNullValueEventAttendeesCompanyCity; set { _explicitNullValueEventAttendeesCompanyCity = value; AdditionalData?.Remove("eventAttendeesCompanyCity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesCompanyCity"); else _explicitNullProperties?.Remove("eventAttendeesCompanyCity"); } }
+        private string? _explicitNullValueEventAttendeesCompanyCity = default!;
+#nullable restore
+#else
+        public string EventAttendeesCompanyCity { get => _explicitNullValueEventAttendeesCompanyCity; set { _explicitNullValueEventAttendeesCompanyCity = value; AdditionalData?.Remove("eventAttendeesCompanyCity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesCompanyCity"); else _explicitNullProperties?.Remove("eventAttendeesCompanyCity"); } }
+        private string _explicitNullValueEventAttendeesCompanyCity = default!;
+#endif
+        /// <summary>[eventAttendees] Country code (ISO 3166-1 alpha-2) of the headquarters of the person&apos;s company. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EventAttendeesCompanyCountry { get => _explicitNullValueEventAttendeesCompanyCountry; set { _explicitNullValueEventAttendeesCompanyCountry = value; AdditionalData?.Remove("eventAttendeesCompanyCountry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesCompanyCountry"); else _explicitNullProperties?.Remove("eventAttendeesCompanyCountry"); } }
+        private string? _explicitNullValueEventAttendeesCompanyCountry = default!;
+#nullable restore
+#else
+        public string EventAttendeesCompanyCountry { get => _explicitNullValueEventAttendeesCompanyCountry; set { _explicitNullValueEventAttendeesCompanyCountry = value; AdditionalData?.Remove("eventAttendeesCompanyCountry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesCompanyCountry"); else _explicitNullProperties?.Remove("eventAttendeesCompanyCountry"); } }
+        private string _explicitNullValueEventAttendeesCompanyCountry = default!;
+#endif
+        /// <summary>[eventAttendees] Industry of the person&apos;s company. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EventAttendeesCompanyIndustry { get => _explicitNullValueEventAttendeesCompanyIndustry; set { _explicitNullValueEventAttendeesCompanyIndustry = value; AdditionalData?.Remove("eventAttendeesCompanyIndustry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesCompanyIndustry"); else _explicitNullProperties?.Remove("eventAttendeesCompanyIndustry"); } }
+        private string? _explicitNullValueEventAttendeesCompanyIndustry = default!;
+#nullable restore
+#else
+        public string EventAttendeesCompanyIndustry { get => _explicitNullValueEventAttendeesCompanyIndustry; set { _explicitNullValueEventAttendeesCompanyIndustry = value; AdditionalData?.Remove("eventAttendeesCompanyIndustry"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesCompanyIndustry"); else _explicitNullProperties?.Remove("eventAttendeesCompanyIndustry"); } }
+        private string _explicitNullValueEventAttendeesCompanyIndustry = default!;
+#endif
+        /// <summary>[eventAttendees] Employee range of the person&apos;s company: `Self-employed`, `1-10`, `11-50`, `51-200`, `201-500`, `501-1000`, `1001-5000`, `5001-10000` or `10001+`. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EventAttendeesCompanySize { get => _explicitNullValueEventAttendeesCompanySize; set { _explicitNullValueEventAttendeesCompanySize = value; AdditionalData?.Remove("eventAttendeesCompanySize"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesCompanySize"); else _explicitNullProperties?.Remove("eventAttendeesCompanySize"); } }
+        private string? _explicitNullValueEventAttendeesCompanySize = default!;
+#nullable restore
+#else
+        public string EventAttendeesCompanySize { get => _explicitNullValueEventAttendeesCompanySize; set { _explicitNullValueEventAttendeesCompanySize = value; AdditionalData?.Remove("eventAttendeesCompanySize"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesCompanySize"); else _explicitNullProperties?.Remove("eventAttendeesCompanySize"); } }
+        private string _explicitNullValueEventAttendeesCompanySize = default!;
+#endif
+        /// <summary>[eventAttendees] Day the provider detected the person, `YYYY-MM-DD`. Absent when unknown</summary>
+        public Date? EventAttendeesDate { get => _explicitNullValueEventAttendeesDate; set { _explicitNullValueEventAttendeesDate = value; AdditionalData?.Remove("eventAttendeesDate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesDate"); else _explicitNullProperties?.Remove("eventAttendeesDate"); } }
+        private Date? _explicitNullValueEventAttendeesDate = default!;
+        /// <summary>[eventAttendees] LinkedIn event page the person attends, in the form `eventUrls` stores it. Absent when the provider sends none</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EventAttendeesEventUrl { get => _explicitNullValueEventAttendeesEventUrl; set { _explicitNullValueEventAttendeesEventUrl = value; AdditionalData?.Remove("eventAttendeesEventUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesEventUrl"); else _explicitNullProperties?.Remove("eventAttendeesEventUrl"); } }
+        private string? _explicitNullValueEventAttendeesEventUrl = default!;
+#nullable restore
+#else
+        public string EventAttendeesEventUrl { get => _explicitNullValueEventAttendeesEventUrl; set { _explicitNullValueEventAttendeesEventUrl = value; AdditionalData?.Remove("eventAttendeesEventUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesEventUrl"); else _explicitNullProperties?.Remove("eventAttendeesEventUrl"); } }
+        private string _explicitNullValueEventAttendeesEventUrl = default!;
+#endif
+        /// <summary>[eventAttendees] Location of the person. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EventAttendeesLocation { get => _explicitNullValueEventAttendeesLocation; set { _explicitNullValueEventAttendeesLocation = value; AdditionalData?.Remove("eventAttendeesLocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesLocation"); else _explicitNullProperties?.Remove("eventAttendeesLocation"); } }
+        private string? _explicitNullValueEventAttendeesLocation = default!;
+#nullable restore
+#else
+        public string EventAttendeesLocation { get => _explicitNullValueEventAttendeesLocation; set { _explicitNullValueEventAttendeesLocation = value; AdditionalData?.Remove("eventAttendeesLocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesLocation"); else _explicitNullProperties?.Remove("eventAttendeesLocation"); } }
+        private string _explicitNullValueEventAttendeesLocation = default!;
+#endif
+        /// <summary>[eventAttendees] Persona of the agent&apos;s `persona` filter the person matched. Absent when unknown or when the agent has no persona</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EventAttendeesMatchedPersona { get => _explicitNullValueEventAttendeesMatchedPersona; set { _explicitNullValueEventAttendeesMatchedPersona = value; AdditionalData?.Remove("eventAttendeesMatchedPersona"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesMatchedPersona"); else _explicitNullProperties?.Remove("eventAttendeesMatchedPersona"); } }
+        private string? _explicitNullValueEventAttendeesMatchedPersona = default!;
+#nullable restore
+#else
+        public string EventAttendeesMatchedPersona { get => _explicitNullValueEventAttendeesMatchedPersona; set { _explicitNullValueEventAttendeesMatchedPersona = value; AdditionalData?.Remove("eventAttendeesMatchedPersona"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventAttendeesMatchedPersona"); else _explicitNullProperties?.Remove("eventAttendeesMatchedPersona"); } }
+        private string _explicitNullValueEventAttendeesMatchedPersona = default!;
+#endif
         /// <summary>[marketExpansion] Trajectory on the target market: `new`, `advancing`, `steady` or `retreating`. Absent when the provider reports no known value</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1622,7 +1712,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(146)
+            return new Dictionary<string, Action<IParseNode>>(154)
             {
                 { "acquireeCrunchbaseUrl", n => { AcquireeCrunchbaseUrl = n.GetStringValue(); } },
                 { "acquireeName", n => { AcquireeName = n.GetStringValue(); } },
@@ -1661,6 +1751,14 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
                 { "customSignalTitle", n => { CustomSignalTitle = n.GetStringValue(); } },
                 { "dealCurrency", n => { DealCurrency = n.GetStringValue(); } },
                 { "dealPriceUsd", n => { DealPriceUsd = n.GetDoubleValue(); } },
+                { "eventAttendeesCompanyCity", n => { EventAttendeesCompanyCity = n.GetStringValue(); } },
+                { "eventAttendeesCompanyCountry", n => { EventAttendeesCompanyCountry = n.GetStringValue(); } },
+                { "eventAttendeesCompanyIndustry", n => { EventAttendeesCompanyIndustry = n.GetStringValue(); } },
+                { "eventAttendeesCompanySize", n => { EventAttendeesCompanySize = n.GetStringValue(); } },
+                { "eventAttendeesDate", n => { EventAttendeesDate = n.GetDateValue(); } },
+                { "eventAttendeesEventUrl", n => { EventAttendeesEventUrl = n.GetStringValue(); } },
+                { "eventAttendeesLocation", n => { EventAttendeesLocation = n.GetStringValue(); } },
+                { "eventAttendeesMatchedPersona", n => { EventAttendeesMatchedPersona = n.GetStringValue(); } },
                 { "expansionDirection", n => { ExpansionDirection = n.GetStringValue(); } },
                 { "expansionFreshness", n => { ExpansionFreshness = n.GetStringValue(); } },
                 { "expansionLastTransitionAt", n => { ExpansionLastTransitionAt = n.GetDateTimeOffsetValue(); } },
@@ -1816,6 +1914,14 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteStringValue("customSignalTitle", CustomSignalTitle);
             writer.WriteStringValue("dealCurrency", DealCurrency);
             writer.WriteDoubleValue("dealPriceUsd", DealPriceUsd);
+            writer.WriteStringValue("eventAttendeesCompanyCity", EventAttendeesCompanyCity);
+            writer.WriteStringValue("eventAttendeesCompanyCountry", EventAttendeesCompanyCountry);
+            writer.WriteStringValue("eventAttendeesCompanyIndustry", EventAttendeesCompanyIndustry);
+            writer.WriteStringValue("eventAttendeesCompanySize", EventAttendeesCompanySize);
+            writer.WriteDateValue("eventAttendeesDate", EventAttendeesDate);
+            writer.WriteStringValue("eventAttendeesEventUrl", EventAttendeesEventUrl);
+            writer.WriteStringValue("eventAttendeesLocation", EventAttendeesLocation);
+            writer.WriteStringValue("eventAttendeesMatchedPersona", EventAttendeesMatchedPersona);
             writer.WriteStringValue("expansionDirection", ExpansionDirection);
             writer.WriteStringValue("expansionFreshness", ExpansionFreshness);
             writer.WriteDateTimeOffsetValue("expansionLastTransitionAt", ExpansionLastTransitionAt);

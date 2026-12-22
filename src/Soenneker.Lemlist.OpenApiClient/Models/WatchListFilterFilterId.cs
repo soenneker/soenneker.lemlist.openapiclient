@@ -259,5 +259,9 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         #pragma warning disable CS1591
         CompanyMaxEmployees,
         #pragma warning restore CS1591
+        [EnumMember(Value = "eventUrls")]
+        #pragma warning disable CS1591
+        EventUrls,
+        #pragma warning restore CS1591
     }
 }

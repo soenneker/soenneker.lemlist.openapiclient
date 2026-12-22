@@ -151,5 +151,9 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         #pragma warning disable CS1591
         JobPostBuyerIntent,
         #pragma warning restore CS1591
+        [EnumMember(Value = "eventAttendees")]
+        #pragma warning disable CS1591
+        EventAttendees,
+        #pragma warning restore CS1591
     }
 }

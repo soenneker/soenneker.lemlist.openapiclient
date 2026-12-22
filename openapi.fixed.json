@@ -14433,6 +14433,15 @@
             "example": "{\u0022type\u0022:\u0022group\u0022,\u0022id\u0022:\u0022root\u0022,\u0022connector\u0022:\u0022and\u0022,\u0022children\u0022:[{\u0022type\u0022:\u0022condition\u0022,\u0022id\u0022:\u0022c1\u0022,\u0022property\u0022:\u0022contactLeadStatus\u0022,\u0022operator\u0022:\u0022is_any_of\u0022,\u0022value\u0022:[\u0022Email sent\u0022]}]}"
           },
           {
+            "name": "timezone",
+            "in": "query",
+            "description": "IANA timezone the query reads its days in, \u0060UTC\u0060 when omitted. Relative dates of \u0060advancedFilters\u0060 (e.g. this day) and a date without time in \u0060dueDateFrom\u0060, \u0060dueDateTo\u0060, \u0060completedAtFrom\u0060 or \u0060completedAtTo\u0060 (read as 00:00 of that day) resolve in this zone. An unknown zone returns a 400.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Australia/Brisbane"
+          },
+          {
             "name": "include",
             "in": "query",
             "description": "Embeds the denormalized objects already carried by the task. Comma-separated.",
@@ -27260,7 +27269,7 @@
             }
           },
           "400": {
-            "description": "Validation error - invalid body, filters, or activate prerequisites. \u0060WATCH_LIST_API_INVALID_CAMPAIGN_ID\u0060 when \u0060campaignId\u0060 is malformed or sent without signalProcessingType = push_to_campaign. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 when a filter is rejected: \u0060details.invalidFilters\u0060 lists each one, and a refused external-signal mapping (\u0060externalSignalFieldMapping\u0060, \u0060externalSignalCustomFieldMapping\u0060) carries a \u0060message\u0060 saying what to fix. A \u0060linkedinProfileViewsUserIds\u0060 value that is not a team member with a connected LinkedIn account is rejected there too, as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names; \u0060jobPostTopics\u0060 and \u0060companyIndustries\u0060 on \u0060jobPostBuyerIntent\u0060: names of TheirStack\u0027s catalog): a value with no match is listed with reason \u0060INVALID_FILTER_VALUE\u0060. On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is activated while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a \u0060jobPostBuyerIntent\u0060 agent, a missing \u0060jobPostTopics\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060. When the agent is activated, \u0060JOB_POST_BUYER_INTENT_INVALID_DAILY_LIMIT\u0060 is returned for a \u0060maxIdentificationsPerDay\u0060 outside 5 to 50, and \u0060JOB_POST_BUYER_INTENT_INVALID_EMPLOYEE_RANGE\u0060 for a \u0060companyMinEmployees\u0060 above \u0060companyMaxEmployees\u0060. On a signal type that accepts \u0060crmListIds.in\u0060, a non-empty \u0060crmListIds.in\u0060 is rejected as \u0060INVALID_FILTER_VALUE\u0060: the CRM lists an agent monitors are set by \u0060POST /watchlist/crm-lists\u0060. On a signal type that accepts \u0060crmListIds.out\u0060, a value that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored, and a signal type without \u0060crmListIds\u0060 refuses the filter as \u0060UNKNOWN_FILTER_ID\u0060.",
+            "description": "Validation error - invalid body, filters, or activate prerequisites. \u0060WATCH_LIST_API_INVALID_CAMPAIGN_ID\u0060 when \u0060campaignId\u0060 is malformed or sent without signalProcessingType = push_to_campaign. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 when a filter is rejected: \u0060details.invalidFilters\u0060 lists each one, and a refused external-signal mapping (\u0060externalSignalFieldMapping\u0060, \u0060externalSignalCustomFieldMapping\u0060) carries a \u0060message\u0060 saying what to fix. A \u0060linkedinProfileViewsUserIds\u0060 value that is not a team member with a connected LinkedIn account is rejected there too, as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names; \u0060jobPostTopics\u0060 and \u0060companyIndustries\u0060 on \u0060jobPostBuyerIntent\u0060: names of TheirStack\u0027s catalog): a value with no match is listed with reason \u0060INVALID_FILTER_VALUE\u0060. On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is activated while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a \u0060jobPostBuyerIntent\u0060 agent, a missing \u0060jobPostTopics\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060. When the agent is activated, \u0060JOB_POST_BUYER_INTENT_INVALID_DAILY_LIMIT\u0060 is returned for a \u0060maxIdentificationsPerDay\u0060 outside 5 to 50, and \u0060JOB_POST_BUYER_INTENT_INVALID_EMPLOYEE_RANGE\u0060 for a \u0060companyMinEmployees\u0060 above \u0060companyMaxEmployees\u0060. On an \u0060eventAttendees\u0060 agent, a missing \u0060eventUrls\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and an \u0060eventUrls\u0060 value that is not a LinkedIn event page holding its numeric id, or more than 20 values, with reason \u0060INVALID_FILTER_VALUE\u0060 and a \u0060message\u0060. When the agent is activated, \u0060EVENT_ATTENDEES_INVALID_COMPANY_LINKEDIN_URL\u0060 is returned for a \u0060companyLinkedinUrls\u0060 value that is not a LinkedIn company page. On a signal type that accepts \u0060crmListIds.in\u0060, a non-empty \u0060crmListIds.in\u0060 is rejected as \u0060INVALID_FILTER_VALUE\u0060: the CRM lists an agent monitors are set by \u0060POST /watchlist/crm-lists\u0060. On a signal type that accepts \u0060crmListIds.out\u0060, a value that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored, and a signal type without \u0060crmListIds\u0060 refuses the filter as \u0060UNKNOWN_FILTER_ID\u0060.",
             "content": {
               "text/plain": {
                 "schema": {
@@ -27434,7 +27443,7 @@
             }
           },
           "400": {
-            "description": "Validation error - invalid body or filters. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 lists each rejected filter in \u0060details.invalidFilters\u0060; on a \u0060linkedinProfileViews\u0060 agent, a \u0060linkedinProfileViewsUserIds\u0060 value added that is not a team member with a connected LinkedIn account is rejected there as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the agent\u0027s signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names; \u0060jobPostTopics\u0060 and \u0060companyIndustries\u0060 on \u0060jobPostBuyerIntent\u0060: names of TheirStack\u0027s catalog). On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is active (or activated) while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a \u0060jobPostBuyerIntent\u0060 agent, a missing \u0060jobPostTopics\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060. Unless the agent stays a draft, its filters are then checked as a whole: \u0060JOB_POST_BUYER_INTENT_INVALID_JOB_WINDOW\u0060 when they hold no \u0060jobPostWindowDays\u0060 (send it again on every update), \u0060JOB_POST_BUYER_INTENT_INVALID_DAILY_LIMIT\u0060 when \u0060maxIdentificationsPerDay\u0060 is outside 5 to 50, \u0060JOB_POST_BUYER_INTENT_INVALID_EMPLOYEE_RANGE\u0060 when \u0060companyMinEmployees\u0060 is above \u0060companyMaxEmployees\u0060, and \u0060JOB_POST_BUYER_INTENT_TOPICS_REQUIRED\u0060 or \u0060JOB_POST_BUYER_INTENT_INVALID_CONFIDENCE\u0060 when the stored filters break another bound (for example, a draft saved in the app without topics). On a signal type that accepts \u0060crmListIds.in\u0060, a \u0060crmListIds.in\u0060 that differs from the stored one is rejected as \u0060INVALID_FILTER_VALUE\u0060: send it back as read, since the CRM lists an agent monitors change through \u0060POST /watchlist/crm-lists\u0060 only. On a signal type that accepts \u0060crmListIds.out\u0060, a value added that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored.",
+            "description": "Validation error - invalid body or filters. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 lists each rejected filter in \u0060details.invalidFilters\u0060; on a \u0060linkedinProfileViews\u0060 agent, a \u0060linkedinProfileViewsUserIds\u0060 value added that is not a team member with a connected LinkedIn account is rejected there as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the agent\u0027s signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names; \u0060jobPostTopics\u0060 and \u0060companyIndustries\u0060 on \u0060jobPostBuyerIntent\u0060: names of TheirStack\u0027s catalog). On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is active (or activated) while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a \u0060jobPostBuyerIntent\u0060 agent, a missing \u0060jobPostTopics\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060. Unless the agent stays a draft, its filters are then checked as a whole: \u0060JOB_POST_BUYER_INTENT_INVALID_JOB_WINDOW\u0060 when they hold no \u0060jobPostWindowDays\u0060 (send it again on every update), \u0060JOB_POST_BUYER_INTENT_INVALID_DAILY_LIMIT\u0060 when \u0060maxIdentificationsPerDay\u0060 is outside 5 to 50, \u0060JOB_POST_BUYER_INTENT_INVALID_EMPLOYEE_RANGE\u0060 when \u0060companyMinEmployees\u0060 is above \u0060companyMaxEmployees\u0060, and \u0060JOB_POST_BUYER_INTENT_TOPICS_REQUIRED\u0060 or \u0060JOB_POST_BUYER_INTENT_INVALID_CONFIDENCE\u0060 when the stored filters break another bound (for example, a draft saved in the app without topics). On an \u0060eventAttendees\u0060 agent, \u0060eventUrls\u0060 is checked as on creation. Unless the agent stays a draft, \u0060EVENT_ATTENDEES_INVALID_COMPANY_LINKEDIN_URL\u0060 is returned when a \u0060companyLinkedinUrls\u0060 value is not a LinkedIn company page, and \u0060EVENT_ATTENDEES_NO_EVENT_URL\u0060 or \u0060EVENT_ATTENDEES_INVALID_EVENT_URL\u0060 when the stored filters hold no valid event page (for example, a draft saved in the app without one). On a signal type that accepts \u0060crmListIds.in\u0060, a \u0060crmListIds.in\u0060 that differs from the stored one is rejected as \u0060INVALID_FILTER_VALUE\u0060: send it back as read, since the CRM lists an agent monitors change through \u0060POST /watchlist/crm-lists\u0060 only. On a signal type that accepts \u0060crmListIds.out\u0060, a value added that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored.",
             "content": {
               "text/plain": {
                 "schema": {
@@ -44244,6 +44253,39 @@
           "jobPostBuyerIntentJobsCount": {
             "type": "integer",
             "description": "[jobPostBuyerIntent] Number of the company\u0027s job posts that match the agent\u0027s search. Absent when unknown"
+          },
+          "eventAttendeesEventUrl": {
+            "type": "string",
+            "description": "[eventAttendees] LinkedIn event page the person attends, in the form \u0060eventUrls\u0060 stores it. Absent when the provider sends none"
+          },
+          "eventAttendeesMatchedPersona": {
+            "type": "string",
+            "description": "[eventAttendees] Persona of the agent\u0027s \u0060persona\u0060 filter the person matched. Absent when unknown or when the agent has no persona"
+          },
+          "eventAttendeesDate": {
+            "type": "string",
+            "description": "[eventAttendees] Day the provider detected the person, \u0060YYYY-MM-DD\u0060. Absent when unknown",
+            "format": "date"
+          },
+          "eventAttendeesLocation": {
+            "type": "string",
+            "description": "[eventAttendees] Location of the person. Absent when unknown"
+          },
+          "eventAttendeesCompanySize": {
+            "type": "string",
+            "description": "[eventAttendees] Employee range of the person\u0027s company: \u0060Self-employed\u0060, \u00601-10\u0060, \u006011-50\u0060, \u006051-200\u0060, \u0060201-500\u0060, \u0060501-1000\u0060, \u00601001-5000\u0060, \u00605001-10000\u0060 or \u006010001\u002B\u0060. Absent when unknown"
+          },
+          "eventAttendeesCompanyIndustry": {
+            "type": "string",
+            "description": "[eventAttendees] Industry of the person\u0027s company. Absent when unknown"
+          },
+          "eventAttendeesCompanyCity": {
+            "type": "string",
+            "description": "[eventAttendees] City of the headquarters of the person\u0027s company. Absent when unknown"
+          },
+          "eventAttendeesCompanyCountry": {
+            "type": "string",
+            "description": "[eventAttendees] Country code (ISO 3166-1 alpha-2) of the headquarters of the person\u0027s company. Absent when unknown"
           },
           "externalSignalCustomFields": {
             "$ref": "#/components/schemas/SignalSchemaSignalDataExternalSignalCustomFieldsProperty"
@@ -63030,7 +63072,8 @@
           "forecastedIpo",
           "forecastedAcquisition",
           "forecastedFunding",
-          "jobPostBuyerIntent"
+          "jobPostBuyerIntent",
+          "eventAttendees"
         ],
         "type": "string",
         "description": "Signal type",
@@ -63185,6 +63228,10 @@
             {
               "value": "jobPostBuyerIntent",
               "name": "JobPostBuyerIntent"
+            },
+            {
+              "value": "eventAttendees",
+              "name": "EventAttendees"
             }
           ]
         }
@@ -63259,7 +63306,8 @@
           "forecastedIpo",
           "forecastedAcquisition",
           "forecastedFunding",
-          "jobPostBuyerIntent"
+          "jobPostBuyerIntent",
+          "eventAttendees"
         ],
         "type": "string",
         "description": "Signal type monitored by this Signal Agent",
@@ -63414,6 +63462,10 @@
             {
               "value": "jobPostBuyerIntent",
               "name": "JobPostBuyerIntent"
+            },
+            {
+              "value": "eventAttendees",
+              "name": "EventAttendees"
             }
           ]
         }
@@ -63620,7 +63672,8 @@
           "jobPostConfidence",
           "jobPostWindowDays",
           "companyMinEmployees",
-          "companyMaxEmployees"
+          "companyMaxEmployees",
+          "eventUrls"
         ],
         "type": "string",
         "description": "Filter identifier",
@@ -63879,6 +63932,10 @@
             {
               "value": "companyMaxEmployees",
               "name": "CompanyMaxEmployees"
+            },
+            {
+              "value": "eventUrls",
+              "name": "EventUrls"
             }
           ]
         }
@@ -63921,7 +63978,8 @@
           "forecastedIpo",
           "forecastedAcquisition",
           "forecastedFunding",
-          "jobPostBuyerIntent"
+          "jobPostBuyerIntent",
+          "eventAttendees"
         ],
         "type": "string",
         "description": "Signal type",
@@ -64076,6 +64134,10 @@
             {
               "value": "jobPostBuyerIntent",
               "name": "JobPostBuyerIntent"
+            },
+            {
+              "value": "eventAttendees",
+              "name": "EventAttendees"
             }
           ]
         }
@@ -64235,7 +64297,8 @@
           "forecastedIpo",
           "forecastedAcquisition",
           "forecastedFunding",
-          "jobPostBuyerIntent"
+          "jobPostBuyerIntent",
+          "eventAttendees"
         ],
         "type": "string",
         "description": "Signal type identifier",
@@ -64386,6 +64449,10 @@
             {
               "value": "jobPostBuyerIntent",
               "name": "JobPostBuyerIntent"
+            },
+            {
+              "value": "eventAttendees",
+              "name": "EventAttendees"
             }
           ]
         }
@@ -70341,7 +70408,8 @@
           "forecastedIpo",
           "forecastedAcquisition",
           "forecastedFunding",
-          "jobPostBuyerIntent"
+          "jobPostBuyerIntent",
+          "eventAttendees"
         ],
         "type": "string",
         "description": "Signal type to monitor",
@@ -70492,6 +70560,10 @@
             {
               "value": "jobPostBuyerIntent",
               "name": "JobPostBuyerIntent"
+            },
+            {
+              "value": "eventAttendees",
+              "name": "EventAttendees"
             }
           ]
         }
@@ -75294,7 +75366,8 @@
           "forecastedIpo",
           "forecastedAcquisition",
           "forecastedFunding",
-          "jobPostBuyerIntent"
+          "jobPostBuyerIntent",
+          "eventAttendees"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -75444,6 +75517,10 @@
             {
               "value": "jobPostBuyerIntent",
               "name": "JobPostBuyerIntent"
+            },
+            {
+              "value": "eventAttendees",
+              "name": "EventAttendees"
             }
           ]
         }

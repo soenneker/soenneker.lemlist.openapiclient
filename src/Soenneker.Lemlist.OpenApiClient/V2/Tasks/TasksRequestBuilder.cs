@@ -28,7 +28,7 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Tasks
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TasksRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/tasks{?advancedFilters*,assignedTo*,assignedToNot*,campaignId*,campaignIdNot*,channel*,companyId*,companyIdNot*,completedAtFrom*,completedAtTo*,contactId*,contactIdNot*,contactLinkedinUrl*,dueDateFrom*,dueDateTo*,hasCampaign*,hasDueDate*,include*,leadId*,leadIdNot*,limit*,objectType*,page*,priority*,search*,sortBy*,sortOrder*,status*,taskId*,title*,type*,typeNot*}", pathParameters)
+        public TasksRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/tasks{?advancedFilters*,assignedTo*,assignedToNot*,campaignId*,campaignIdNot*,channel*,companyId*,companyIdNot*,completedAtFrom*,completedAtTo*,contactId*,contactIdNot*,contactLinkedinUrl*,dueDateFrom*,dueDateTo*,hasCampaign*,hasDueDate*,include*,leadId*,leadIdNot*,limit*,objectType*,page*,priority*,search*,sortBy*,sortOrder*,status*,taskId*,timezone*,title*,type*,typeNot*}", pathParameters)
         {
         }
         /// <summary>
@@ -36,7 +36,7 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Tasks
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TasksRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/tasks{?advancedFilters*,assignedTo*,assignedToNot*,campaignId*,campaignIdNot*,channel*,companyId*,companyIdNot*,completedAtFrom*,completedAtTo*,contactId*,contactIdNot*,contactLinkedinUrl*,dueDateFrom*,dueDateTo*,hasCampaign*,hasDueDate*,include*,leadId*,leadIdNot*,limit*,objectType*,page*,priority*,search*,sortBy*,sortOrder*,status*,taskId*,title*,type*,typeNot*}", rawUrl)
+        public TasksRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v2/tasks{?advancedFilters*,assignedTo*,assignedToNot*,campaignId*,campaignIdNot*,channel*,companyId*,companyIdNot*,completedAtFrom*,completedAtTo*,contactId*,contactIdNot*,contactLinkedinUrl*,dueDateFrom*,dueDateTo*,hasCampaign*,hasDueDate*,include*,leadId*,leadIdNot*,limit*,objectType*,page*,priority*,search*,sortBy*,sortOrder*,status*,taskId*,timezone*,title*,type*,typeNot*}", rawUrl)
         {
         }
         /// <summary>
@@ -295,6 +295,16 @@ namespace Soenneker.Lemlist.OpenApiClient.V2.Tasks
 #else
             [QueryParameter("taskId")]
             public string TaskId { get; set; }
+#endif
+            /// <summary>IANA timezone the query reads its days in, `UTC` when omitted. Relative dates of `advancedFilters` (e.g. this day) and a date without time in `dueDateFrom`, `dueDateTo`, `completedAtFrom` or `completedAtTo` (read as 00:00 of that day) resolve in this zone. An unknown zone returns a 400.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("timezone")]
+            public string? Timezone { get; set; }
+#nullable restore
+#else
+            [QueryParameter("timezone")]
+            public string Timezone { get; set; }
 #endif
             /// <summary>Matches tasks whose title contains this text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
