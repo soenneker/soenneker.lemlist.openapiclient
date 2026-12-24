@@ -47,7 +47,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Merge
         {
         }
         /// <summary>
-        /// Merges the duplicate groups of one record type and one reason, as the Duplicates screen&apos;s bulk merge does, in two calls. Without `confirmed`, the call previews the merge and writes nothing. Called again with `confirmed: true` and `expectedCount` set to the preview&apos;s `groups`, it queues the merge and returns its `batchId`.In each group, the surviving record keeps its id and values and takes the empty fields of the others, which are deleted. There is no undo.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Merges the duplicate groups of one record type and one reason, as the Duplicates screen&apos;s bulk merge does, in two calls. Without `confirmed`, the call previews the merge and writes nothing. Called again with `confirmed: true` and `expectedCount` set to the preview&apos;s `groups`, it queues the merge and returns its `batchId`.In each group, the surviving record keeps its id and values and takes the empty fields of the others, which are deleted. There is no undo.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.MergeDuplicateGroupsSuccessResponse"/></returns>
         /// <param name="body">A selection of groups to merge, the survivor rule, and the confirmation once previewed.</param>
@@ -82,7 +82,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Merge
             return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.MergeDuplicateGroupsSuccessResponse>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.MergeDuplicateGroupsSuccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Merges the duplicate groups of one record type and one reason, as the Duplicates screen&apos;s bulk merge does, in two calls. Without `confirmed`, the call previews the merge and writes nothing. Called again with `confirmed: true` and `expectedCount` set to the preview&apos;s `groups`, it queues the merge and returns its `batchId`.In each group, the surviving record keeps its id and values and takes the empty fields of the others, which are deleted. There is no undo.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Merges the duplicate groups of one record type and one reason, as the Duplicates screen&apos;s bulk merge does, in two calls. Without `confirmed`, the call previews the merge and writes nothing. Called again with `confirmed: true` and `expectedCount` set to the preview&apos;s `groups`, it queues the merge and returns its `batchId`.In each group, the surviving record keeps its id and values and takes the empty fields of the others, which are deleted. There is no undo.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">A selection of groups to merge, the survivor rule, and the confirmation once previewed.</param>

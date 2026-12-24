@@ -34,13 +34,12 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Counts
         {
         }
         /// <summary>
-        /// Counts your team&apos;s open duplicate groups, per record type and per reason: the numbers of the Duplicates screen tabs, which list the contacts and the companies lemlist suspects are one record.A reason absent from `byReason` has no open group.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Counts your team&apos;s open duplicate groups, per record type and per reason: the numbers of the Duplicates screen tabs, which list the contacts and the companies lemlist suspects are one record.A reason absent from `byReason` has no open group.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupCountsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,7 +54,6 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Counts
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "401", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
-                { "403", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -63,7 +61,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Counts
             return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupCountsResponse>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupCountsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Counts your team&apos;s open duplicate groups, per record type and per reason: the numbers of the Duplicates screen tabs, which list the contacts and the companies lemlist suspects are one record.A reason absent from `byReason` has no open group.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Counts your team&apos;s open duplicate groups, per record type and per reason: the numbers of the Duplicates screen tabs, which list the contacts and the companies lemlist suspects are one record.A reason absent from `byReason` has no open group.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

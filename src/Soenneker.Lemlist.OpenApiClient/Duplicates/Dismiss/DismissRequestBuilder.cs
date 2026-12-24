@@ -34,7 +34,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Dismiss
         {
         }
         /// <summary>
-        /// Marks the duplicate groups of one record type and one reason as not duplicates, as the Duplicates screen&apos;s Dismiss does: they are no longer proposed, and no record changes. There is no undo.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Marks the duplicate groups of one record type and one reason as not duplicates, as the Duplicates screen&apos;s Dismiss does: they are no longer proposed, and no record changes. There is no undo.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupDismissResponse"/></returns>
         /// <param name="body">The groups of one record type and one reason, narrowed by the filters, then to `clusterIds` or to all but `excludedClusterIds`. 1000 ids at most in all.</param>
@@ -42,7 +42,6 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Dismiss
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,7 +58,6 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Dismiss
             {
                 { "400", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
-                { "403", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -67,7 +65,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Dismiss
             return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupDismissResponse>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupDismissResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Marks the duplicate groups of one record type and one reason as not duplicates, as the Duplicates screen&apos;s Dismiss does: they are no longer proposed, and no record changes. There is no undo.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Marks the duplicate groups of one record type and one reason as not duplicates, as the Duplicates screen&apos;s Dismiss does: they are no longer proposed, and no record changes. There is no undo.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The groups of one record type and one reason, narrowed by the filters, then to `clusterIds` or to all but `excludedClusterIds`. 1000 ids at most in all.</param>

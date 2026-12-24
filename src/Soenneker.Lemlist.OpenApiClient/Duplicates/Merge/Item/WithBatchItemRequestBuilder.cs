@@ -34,14 +34,13 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Merge.Item
         {
         }
         /// <summary>
-        /// Returns where a merge started by Merge Duplicate Groups stands: its groups per state, and `done` once none is pending. A merge is forgotten 30 days after it ended.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Returns where a merge started by Merge Duplicate Groups stands: its groups per state, and `done` once none is pending. A merge is forgotten 30 days after it ended.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupMergeStatusResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -58,7 +57,6 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Merge.Item
             {
                 { "400", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
-                { "403", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -67,7 +65,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates.Merge.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupMergeStatusResponse>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupMergeStatusResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns where a merge started by Merge Duplicate Groups stands: its groups per state, and `done` once none is pending. A merge is forgotten 30 days after it ended.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Returns where a merge started by Merge Duplicate Groups stands: its groups per state, and `done` once none is pending. A merge is forgotten 30 days after it ended.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

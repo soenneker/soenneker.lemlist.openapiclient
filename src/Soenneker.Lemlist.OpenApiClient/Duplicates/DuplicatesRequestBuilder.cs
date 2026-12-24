@@ -52,14 +52,13 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates
         {
         }
         /// <summary>
-        /// Lists your team&apos;s open duplicate groups of one record type, newest first, as the Duplicates screen shows them. A group holds the records of one type that collide for one reason; a record can sit in several groups of different reasons.Use `query` to find the groups of a given record, by its name, email, domain, LinkedIn URL or CRM id (the CRM id whole). A search reads at most 500 matching records: when it matches more, `meta.searchTruncated` is `true` and some groups are missing, so narrow the search.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Lists your team&apos;s open duplicate groups of one record type, newest first, as the Duplicates screen shows them. A group holds the records of one type that collide for one reason; a record can sit in several groups of different reasons.Use `query` to find the groups of a given record, by its name, email, domain, LinkedIn URL or CRM id (the CRM id whole). A search reads at most 500 matching records: when it matches more, `meta.searchTruncated` is `true` and some groups are missing, so narrow the search.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 401 status code</exception>
-        /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -75,7 +74,6 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates
             {
                 { "400", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
-                { "403", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupError.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -83,7 +81,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates
             return await RequestAdapter.SendAsync<global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupListResponse>(requestInfo, global::Soenneker.Lemlist.OpenApiClient.Models.DuplicateGroupListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists your team&apos;s open duplicate groups of one record type, newest first, as the Duplicates screen shows them. A group holds the records of one type that collide for one reason; a record can sit in several groups of different reasons.Use `query` to find the groups of a given record, by its name, email, domain, LinkedIn URL or CRM id (the CRM id whole). A search reads at most 500 matching records: when it matches more, `meta.searchTruncated` is `true` and some groups are missing, so narrow the search.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Lists your team&apos;s open duplicate groups of one record type, newest first, as the Duplicates screen shows them. A group holds the records of one type that collide for one reason; a record can sit in several groups of different reasons.Use `query` to find the groups of a given record, by its name, email, domain, LinkedIn URL or CRM id (the CRM id whole). A search reads at most 500 matching records: when it matches more, `meta.searchTruncated` is `true` and some groups are missing, so narrow the search.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -111,7 +109,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Duplicates
             return new global::Soenneker.Lemlist.OpenApiClient.Duplicates.DuplicatesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists your team&apos;s open duplicate groups of one record type, newest first, as the Duplicates screen shows them. A group holds the records of one type that collide for one reason; a record can sit in several groups of different reasons.Use `query` to find the groups of a given record, by its name, email, domain, LinkedIn URL or CRM id (the CRM id whole). A search reads at most 500 matching records: when it matches more, `meta.searchTruncated` is `true` and some groups are missing, so narrow the search.This endpoint is in closed beta and answers `403` unless the beta is enabled for your team.
+        /// Lists your team&apos;s open duplicate groups of one record type, newest first, as the Duplicates screen shows them. A group holds the records of one type that collide for one reason; a record can sit in several groups of different reasons.Use `query` to find the groups of a given record, by its name, email, domain, LinkedIn URL or CRM id (the CRM id whole). A search reads at most 500 matching records: when it matches more, `meta.searchTruncated` is `true` and some groups are missing, so narrow the search.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DuplicatesRequestBuilderGetQueryParameters 
