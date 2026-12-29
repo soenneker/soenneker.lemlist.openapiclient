@@ -61,6 +61,8 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("buyingIntentTopics") is { } nullNodeBuyingIntentTopics && nullNodeBuyingIntentTopics.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BuyingIntentTopics = null;
             if (parseNode.GetChildNode("buyingIntentTopTopic") is null) { _explicitNullValueBuyingIntentTopTopic = default!; _explicitNullProperties?.Remove("buyingIntentTopTopic"); }
             else if (parseNode.GetChildNode("buyingIntentTopTopic") is { } nullNodeBuyingIntentTopTopic && nullNodeBuyingIntentTopTopic.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BuyingIntentTopTopic = null;
+            if (parseNode.GetChildNode("competitorConnectionsTrackedContactUrl") is null) { _explicitNullValueCompetitorConnectionsTrackedContactUrl = default!; _explicitNullProperties?.Remove("competitorConnectionsTrackedContactUrl"); }
+            else if (parseNode.GetChildNode("competitorConnectionsTrackedContactUrl") is { } nullNodeCompetitorConnectionsTrackedContactUrl && nullNodeCompetitorConnectionsTrackedContactUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompetitorConnectionsTrackedContactUrl = null;
             if (parseNode.GetChildNode("competitorReactionsDate") is null) { _explicitNullValueCompetitorReactionsDate = default!; _explicitNullProperties?.Remove("competitorReactionsDate"); }
             else if (parseNode.GetChildNode("competitorReactionsDate") is { } nullNodeCompetitorReactionsDate && nullNodeCompetitorReactionsDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompetitorReactionsDate = null;
             if (parseNode.GetChildNode("competitorReactionsEngagementType") is null) { _explicitNullValueCompetitorReactionsEngagementType = default!; _explicitNullProperties?.Remove("competitorReactionsEngagementType"); }
@@ -505,6 +507,16 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
 #else
         public string BuyingIntentTopTopic { get => _explicitNullValueBuyingIntentTopTopic; set { _explicitNullValueBuyingIntentTopTopic = value; AdditionalData?.Remove("buyingIntentTopTopic"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("buyingIntentTopTopic"); else _explicitNullProperties?.Remove("buyingIntentTopTopic"); } }
         private string _explicitNullValueBuyingIntentTopTopic = default!;
+#endif
+        /// <summary>[competitorConnections] LinkedIn URL of the competitor employee the lead connected with</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CompetitorConnectionsTrackedContactUrl { get => _explicitNullValueCompetitorConnectionsTrackedContactUrl; set { _explicitNullValueCompetitorConnectionsTrackedContactUrl = value; AdditionalData?.Remove("competitorConnectionsTrackedContactUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("competitorConnectionsTrackedContactUrl"); else _explicitNullProperties?.Remove("competitorConnectionsTrackedContactUrl"); } }
+        private string? _explicitNullValueCompetitorConnectionsTrackedContactUrl = default!;
+#nullable restore
+#else
+        public string CompetitorConnectionsTrackedContactUrl { get => _explicitNullValueCompetitorConnectionsTrackedContactUrl; set { _explicitNullValueCompetitorConnectionsTrackedContactUrl = value; AdditionalData?.Remove("competitorConnectionsTrackedContactUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("competitorConnectionsTrackedContactUrl"); else _explicitNullProperties?.Remove("competitorConnectionsTrackedContactUrl"); } }
+        private string _explicitNullValueCompetitorConnectionsTrackedContactUrl = default!;
 #endif
         /// <summary>[competitorReactions] Engagement date</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -1712,7 +1724,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(154)
+            return new Dictionary<string, Action<IParseNode>>(155)
             {
                 { "acquireeCrunchbaseUrl", n => { AcquireeCrunchbaseUrl = n.GetStringValue(); } },
                 { "acquireeName", n => { AcquireeName = n.GetStringValue(); } },
@@ -1735,6 +1747,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
                 { "announcementDate", n => { AnnouncementDate = n.GetStringValue(); } },
                 { "buyingIntentTopTopic", n => { BuyingIntentTopTopic = n.GetStringValue(); } },
                 { "buyingIntentTopics", n => { BuyingIntentTopics = n.GetStringValue(); } },
+                { "competitorConnectionsTrackedContactUrl", n => { CompetitorConnectionsTrackedContactUrl = n.GetStringValue(); } },
                 { "competitorReactionsDate", n => { CompetitorReactionsDate = n.GetStringValue(); } },
                 { "competitorReactionsEngagementType", n => { CompetitorReactionsEngagementType = n.GetStringValue(); } },
                 { "competitorReactionsMentionContent", n => { CompetitorReactionsMentionContent = n.GetStringValue(); } },
@@ -1898,6 +1911,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteStringValue("announcementDate", AnnouncementDate);
             writer.WriteStringValue("buyingIntentTopics", BuyingIntentTopics);
             writer.WriteStringValue("buyingIntentTopTopic", BuyingIntentTopTopic);
+            writer.WriteStringValue("competitorConnectionsTrackedContactUrl", CompetitorConnectionsTrackedContactUrl);
             writer.WriteStringValue("competitorReactionsDate", CompetitorReactionsDate);
             writer.WriteStringValue("competitorReactionsEngagementType", CompetitorReactionsEngagementType);
             writer.WriteStringValue("competitorReactionsMentionContent", CompetitorReactionsMentionContent);
