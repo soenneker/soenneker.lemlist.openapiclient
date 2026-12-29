@@ -61,6 +61,24 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("buyingIntentTopics") is { } nullNodeBuyingIntentTopics && nullNodeBuyingIntentTopics.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BuyingIntentTopics = null;
             if (parseNode.GetChildNode("buyingIntentTopTopic") is null) { _explicitNullValueBuyingIntentTopTopic = default!; _explicitNullProperties?.Remove("buyingIntentTopTopic"); }
             else if (parseNode.GetChildNode("buyingIntentTopTopic") is { } nullNodeBuyingIntentTopTopic && nullNodeBuyingIntentTopTopic.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BuyingIntentTopTopic = null;
+            if (parseNode.GetChildNode("closingOfficeArticleSnippet") is null) { _explicitNullValueClosingOfficeArticleSnippet = default!; _explicitNullProperties?.Remove("closingOfficeArticleSnippet"); }
+            else if (parseNode.GetChildNode("closingOfficeArticleSnippet") is { } nullNodeClosingOfficeArticleSnippet && nullNodeClosingOfficeArticleSnippet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClosingOfficeArticleSnippet = null;
+            if (parseNode.GetChildNode("closingOfficeArticleTitle") is null) { _explicitNullValueClosingOfficeArticleTitle = default!; _explicitNullProperties?.Remove("closingOfficeArticleTitle"); }
+            else if (parseNode.GetChildNode("closingOfficeArticleTitle") is { } nullNodeClosingOfficeArticleTitle && nullNodeClosingOfficeArticleTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClosingOfficeArticleTitle = null;
+            if (parseNode.GetChildNode("closingOfficeOfficeLocation") is null) { _explicitNullValueClosingOfficeOfficeLocation = default!; _explicitNullProperties?.Remove("closingOfficeOfficeLocation"); }
+            else if (parseNode.GetChildNode("closingOfficeOfficeLocation") is { } nullNodeClosingOfficeOfficeLocation && nullNodeClosingOfficeOfficeLocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClosingOfficeOfficeLocation = null;
+            if (parseNode.GetChildNode("closingOfficeReasonForClosure") is null) { _explicitNullValueClosingOfficeReasonForClosure = default!; _explicitNullProperties?.Remove("closingOfficeReasonForClosure"); }
+            else if (parseNode.GetChildNode("closingOfficeReasonForClosure") is { } nullNodeClosingOfficeReasonForClosure && nullNodeClosingOfficeReasonForClosure.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClosingOfficeReasonForClosure = null;
+            if (parseNode.GetChildNode("closingOfficeSourceLink") is null) { _explicitNullValueClosingOfficeSourceLink = default!; _explicitNullProperties?.Remove("closingOfficeSourceLink"); }
+            else if (parseNode.GetChildNode("closingOfficeSourceLink") is { } nullNodeClosingOfficeSourceLink && nullNodeClosingOfficeSourceLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClosingOfficeSourceLink = null;
+            if (parseNode.GetChildNode("companyAwardArticleSnippet") is null) { _explicitNullValueCompanyAwardArticleSnippet = default!; _explicitNullProperties?.Remove("companyAwardArticleSnippet"); }
+            else if (parseNode.GetChildNode("companyAwardArticleSnippet") is { } nullNodeCompanyAwardArticleSnippet && nullNodeCompanyAwardArticleSnippet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompanyAwardArticleSnippet = null;
+            if (parseNode.GetChildNode("companyAwardArticleTitle") is null) { _explicitNullValueCompanyAwardArticleTitle = default!; _explicitNullProperties?.Remove("companyAwardArticleTitle"); }
+            else if (parseNode.GetChildNode("companyAwardArticleTitle") is { } nullNodeCompanyAwardArticleTitle && nullNodeCompanyAwardArticleTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompanyAwardArticleTitle = null;
+            if (parseNode.GetChildNode("companyAwardAwardName") is null) { _explicitNullValueCompanyAwardAwardName = default!; _explicitNullProperties?.Remove("companyAwardAwardName"); }
+            else if (parseNode.GetChildNode("companyAwardAwardName") is { } nullNodeCompanyAwardAwardName && nullNodeCompanyAwardAwardName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompanyAwardAwardName = null;
+            if (parseNode.GetChildNode("companyAwardSourceLink") is null) { _explicitNullValueCompanyAwardSourceLink = default!; _explicitNullProperties?.Remove("companyAwardSourceLink"); }
+            else if (parseNode.GetChildNode("companyAwardSourceLink") is { } nullNodeCompanyAwardSourceLink && nullNodeCompanyAwardSourceLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompanyAwardSourceLink = null;
             if (parseNode.GetChildNode("competitorConnectionsTrackedContactUrl") is null) { _explicitNullValueCompetitorConnectionsTrackedContactUrl = default!; _explicitNullProperties?.Remove("competitorConnectionsTrackedContactUrl"); }
             else if (parseNode.GetChildNode("competitorConnectionsTrackedContactUrl") is { } nullNodeCompetitorConnectionsTrackedContactUrl && nullNodeCompetitorConnectionsTrackedContactUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompetitorConnectionsTrackedContactUrl = null;
             if (parseNode.GetChildNode("competitorReactionsDate") is null) { _explicitNullValueCompetitorReactionsDate = default!; _explicitNullProperties?.Remove("competitorReactionsDate"); }
@@ -77,6 +95,14 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("competitorReactionsPostUrl") is { } nullNodeCompetitorReactionsPostUrl && nullNodeCompetitorReactionsPostUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompetitorReactionsPostUrl = null;
             if (parseNode.GetChildNode("competitorReactionsTrackedContactUrl") is null) { _explicitNullValueCompetitorReactionsTrackedContactUrl = default!; _explicitNullProperties?.Remove("competitorReactionsTrackedContactUrl"); }
             else if (parseNode.GetChildNode("competitorReactionsTrackedContactUrl") is { } nullNodeCompetitorReactionsTrackedContactUrl && nullNodeCompetitorReactionsTrackedContactUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompetitorReactionsTrackedContactUrl = null;
+            if (parseNode.GetChildNode("costCuttingActionTaken") is null) { _explicitNullValueCostCuttingActionTaken = default!; _explicitNullProperties?.Remove("costCuttingActionTaken"); }
+            else if (parseNode.GetChildNode("costCuttingActionTaken") is { } nullNodeCostCuttingActionTaken && nullNodeCostCuttingActionTaken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CostCuttingActionTaken = null;
+            if (parseNode.GetChildNode("costCuttingArticleSnippet") is null) { _explicitNullValueCostCuttingArticleSnippet = default!; _explicitNullProperties?.Remove("costCuttingArticleSnippet"); }
+            else if (parseNode.GetChildNode("costCuttingArticleSnippet") is { } nullNodeCostCuttingArticleSnippet && nullNodeCostCuttingArticleSnippet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CostCuttingArticleSnippet = null;
+            if (parseNode.GetChildNode("costCuttingArticleTitle") is null) { _explicitNullValueCostCuttingArticleTitle = default!; _explicitNullProperties?.Remove("costCuttingArticleTitle"); }
+            else if (parseNode.GetChildNode("costCuttingArticleTitle") is { } nullNodeCostCuttingArticleTitle && nullNodeCostCuttingArticleTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CostCuttingArticleTitle = null;
+            if (parseNode.GetChildNode("costCuttingSourceLink") is null) { _explicitNullValueCostCuttingSourceLink = default!; _explicitNullProperties?.Remove("costCuttingSourceLink"); }
+            else if (parseNode.GetChildNode("costCuttingSourceLink") is { } nullNodeCostCuttingSourceLink && nullNodeCostCuttingSourceLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CostCuttingSourceLink = null;
             if (parseNode.GetChildNode("customSignalAnswer") is null) { _explicitNullValueCustomSignalAnswer = default!; _explicitNullProperties?.Remove("customSignalAnswer"); }
             else if (parseNode.GetChildNode("customSignalAnswer") is { } nullNodeCustomSignalAnswer && nullNodeCustomSignalAnswer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomSignalAnswer = null;
             if (parseNode.GetChildNode("customSignalConfidence") is null) { _explicitNullValueCustomSignalConfidence = default!; _explicitNullProperties?.Remove("customSignalConfidence"); }
@@ -187,6 +213,14 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("jobTitle") is { } nullNodeJobTitle && nullNodeJobTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobTitle = null;
             if (parseNode.GetChildNode("jobUrl") is null) { _explicitNullValueJobUrl = default!; _explicitNullProperties?.Remove("jobUrl"); }
             else if (parseNode.GetChildNode("jobUrl") is { } nullNodeJobUrl && nullNodeJobUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobUrl = null;
+            if (parseNode.GetChildNode("lawsuitsAndLegalIssuesArticleSnippet") is null) { _explicitNullValueLawsuitsAndLegalIssuesArticleSnippet = default!; _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesArticleSnippet"); }
+            else if (parseNode.GetChildNode("lawsuitsAndLegalIssuesArticleSnippet") is { } nullNodeLawsuitsAndLegalIssuesArticleSnippet && nullNodeLawsuitsAndLegalIssuesArticleSnippet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LawsuitsAndLegalIssuesArticleSnippet = null;
+            if (parseNode.GetChildNode("lawsuitsAndLegalIssuesArticleTitle") is null) { _explicitNullValueLawsuitsAndLegalIssuesArticleTitle = default!; _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesArticleTitle"); }
+            else if (parseNode.GetChildNode("lawsuitsAndLegalIssuesArticleTitle") is { } nullNodeLawsuitsAndLegalIssuesArticleTitle && nullNodeLawsuitsAndLegalIssuesArticleTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LawsuitsAndLegalIssuesArticleTitle = null;
+            if (parseNode.GetChildNode("lawsuitsAndLegalIssuesCaseType") is null) { _explicitNullValueLawsuitsAndLegalIssuesCaseType = default!; _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesCaseType"); }
+            else if (parseNode.GetChildNode("lawsuitsAndLegalIssuesCaseType") is { } nullNodeLawsuitsAndLegalIssuesCaseType && nullNodeLawsuitsAndLegalIssuesCaseType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LawsuitsAndLegalIssuesCaseType = null;
+            if (parseNode.GetChildNode("lawsuitsAndLegalIssuesSourceLink") is null) { _explicitNullValueLawsuitsAndLegalIssuesSourceLink = default!; _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesSourceLink"); }
+            else if (parseNode.GetChildNode("lawsuitsAndLegalIssuesSourceLink") is { } nullNodeLawsuitsAndLegalIssuesSourceLink && nullNodeLawsuitsAndLegalIssuesSourceLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LawsuitsAndLegalIssuesSourceLink = null;
             if (parseNode.GetChildNode("linkedinCompanyProfileDate") is null) { _explicitNullValueLinkedinCompanyProfileDate = default!; _explicitNullProperties?.Remove("linkedinCompanyProfileDate"); }
             else if (parseNode.GetChildNode("linkedinCompanyProfileDate") is { } nullNodeLinkedinCompanyProfileDate && nullNodeLinkedinCompanyProfileDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinkedinCompanyProfileDate = null;
             if (parseNode.GetChildNode("linkedinCompanyProfileMentionContent") is null) { _explicitNullValueLinkedinCompanyProfileMentionContent = default!; _explicitNullProperties?.Remove("linkedinCompanyProfileMentionContent"); }
@@ -245,6 +279,44 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             else if (parseNode.GetChildNode("linkedinProfileViewsViewedMemberFirstName") is { } nullNodeLinkedinProfileViewsViewedMemberFirstName && nullNodeLinkedinProfileViewsViewedMemberFirstName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinkedinProfileViewsViewedMemberFirstName = null;
             if (parseNode.GetChildNode("linkedinProfileViewsViewedMemberLastName") is null) { _explicitNullValueLinkedinProfileViewsViewedMemberLastName = default!; _explicitNullProperties?.Remove("linkedinProfileViewsViewedMemberLastName"); }
             else if (parseNode.GetChildNode("linkedinProfileViewsViewedMemberLastName") is { } nullNodeLinkedinProfileViewsViewedMemberLastName && nullNodeLinkedinProfileViewsViewedMemberLastName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinkedinProfileViewsViewedMemberLastName = null;
+            if (parseNode.GetChildNode("newOfficeArticleSnippet") is null) { _explicitNullValueNewOfficeArticleSnippet = default!; _explicitNullProperties?.Remove("newOfficeArticleSnippet"); }
+            else if (parseNode.GetChildNode("newOfficeArticleSnippet") is { } nullNodeNewOfficeArticleSnippet && nullNodeNewOfficeArticleSnippet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewOfficeArticleSnippet = null;
+            if (parseNode.GetChildNode("newOfficeArticleTitle") is null) { _explicitNullValueNewOfficeArticleTitle = default!; _explicitNullProperties?.Remove("newOfficeArticleTitle"); }
+            else if (parseNode.GetChildNode("newOfficeArticleTitle") is { } nullNodeNewOfficeArticleTitle && nullNodeNewOfficeArticleTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewOfficeArticleTitle = null;
+            if (parseNode.GetChildNode("newOfficeOfficeLocation") is null) { _explicitNullValueNewOfficeOfficeLocation = default!; _explicitNullProperties?.Remove("newOfficeOfficeLocation"); }
+            else if (parseNode.GetChildNode("newOfficeOfficeLocation") is { } nullNodeNewOfficeOfficeLocation && nullNodeNewOfficeOfficeLocation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewOfficeOfficeLocation = null;
+            if (parseNode.GetChildNode("newOfficePurposeOfNewOffice") is null) { _explicitNullValueNewOfficePurposeOfNewOffice = default!; _explicitNullProperties?.Remove("newOfficePurposeOfNewOffice"); }
+            else if (parseNode.GetChildNode("newOfficePurposeOfNewOffice") is { } nullNodeNewOfficePurposeOfNewOffice && nullNodeNewOfficePurposeOfNewOffice.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewOfficePurposeOfNewOffice = null;
+            if (parseNode.GetChildNode("newOfficeSourceLink") is null) { _explicitNullValueNewOfficeSourceLink = default!; _explicitNullProperties?.Remove("newOfficeSourceLink"); }
+            else if (parseNode.GetChildNode("newOfficeSourceLink") is { } nullNodeNewOfficeSourceLink && nullNodeNewOfficeSourceLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewOfficeSourceLink = null;
+            if (parseNode.GetChildNode("newPartnershipArticleSnippet") is null) { _explicitNullValueNewPartnershipArticleSnippet = default!; _explicitNullProperties?.Remove("newPartnershipArticleSnippet"); }
+            else if (parseNode.GetChildNode("newPartnershipArticleSnippet") is { } nullNodeNewPartnershipArticleSnippet && nullNodeNewPartnershipArticleSnippet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewPartnershipArticleSnippet = null;
+            if (parseNode.GetChildNode("newPartnershipArticleTitle") is null) { _explicitNullValueNewPartnershipArticleTitle = default!; _explicitNullProperties?.Remove("newPartnershipArticleTitle"); }
+            else if (parseNode.GetChildNode("newPartnershipArticleTitle") is { } nullNodeNewPartnershipArticleTitle && nullNodeNewPartnershipArticleTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewPartnershipArticleTitle = null;
+            if (parseNode.GetChildNode("newPartnershipPartnerCompany") is null) { _explicitNullValueNewPartnershipPartnerCompany = default!; _explicitNullProperties?.Remove("newPartnershipPartnerCompany"); }
+            else if (parseNode.GetChildNode("newPartnershipPartnerCompany") is { } nullNodeNewPartnershipPartnerCompany && nullNodeNewPartnershipPartnerCompany.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewPartnershipPartnerCompany = null;
+            if (parseNode.GetChildNode("newPartnershipPurposeOfPartnership") is null) { _explicitNullValueNewPartnershipPurposeOfPartnership = default!; _explicitNullProperties?.Remove("newPartnershipPurposeOfPartnership"); }
+            else if (parseNode.GetChildNode("newPartnershipPurposeOfPartnership") is { } nullNodeNewPartnershipPurposeOfPartnership && nullNodeNewPartnershipPurposeOfPartnership.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewPartnershipPurposeOfPartnership = null;
+            if (parseNode.GetChildNode("newPartnershipSourceLink") is null) { _explicitNullValueNewPartnershipSourceLink = default!; _explicitNullProperties?.Remove("newPartnershipSourceLink"); }
+            else if (parseNode.GetChildNode("newPartnershipSourceLink") is { } nullNodeNewPartnershipSourceLink && nullNodeNewPartnershipSourceLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewPartnershipSourceLink = null;
+            if (parseNode.GetChildNode("newProductLaunchArticleSnippet") is null) { _explicitNullValueNewProductLaunchArticleSnippet = default!; _explicitNullProperties?.Remove("newProductLaunchArticleSnippet"); }
+            else if (parseNode.GetChildNode("newProductLaunchArticleSnippet") is { } nullNodeNewProductLaunchArticleSnippet && nullNodeNewProductLaunchArticleSnippet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewProductLaunchArticleSnippet = null;
+            if (parseNode.GetChildNode("newProductLaunchArticleTitle") is null) { _explicitNullValueNewProductLaunchArticleTitle = default!; _explicitNullProperties?.Remove("newProductLaunchArticleTitle"); }
+            else if (parseNode.GetChildNode("newProductLaunchArticleTitle") is { } nullNodeNewProductLaunchArticleTitle && nullNodeNewProductLaunchArticleTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewProductLaunchArticleTitle = null;
+            if (parseNode.GetChildNode("newProductLaunchProductDescription") is null) { _explicitNullValueNewProductLaunchProductDescription = default!; _explicitNullProperties?.Remove("newProductLaunchProductDescription"); }
+            else if (parseNode.GetChildNode("newProductLaunchProductDescription") is { } nullNodeNewProductLaunchProductDescription && nullNodeNewProductLaunchProductDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewProductLaunchProductDescription = null;
+            if (parseNode.GetChildNode("newProductLaunchProductName") is null) { _explicitNullValueNewProductLaunchProductName = default!; _explicitNullProperties?.Remove("newProductLaunchProductName"); }
+            else if (parseNode.GetChildNode("newProductLaunchProductName") is { } nullNodeNewProductLaunchProductName && nullNodeNewProductLaunchProductName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewProductLaunchProductName = null;
+            if (parseNode.GetChildNode("newProductLaunchSourceLink") is null) { _explicitNullValueNewProductLaunchSourceLink = default!; _explicitNullProperties?.Remove("newProductLaunchSourceLink"); }
+            else if (parseNode.GetChildNode("newProductLaunchSourceLink") is { } nullNodeNewProductLaunchSourceLink && nullNodeNewProductLaunchSourceLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewProductLaunchSourceLink = null;
+            if (parseNode.GetChildNode("outagesAndSecurityBreachesArticleSnippet") is null) { _explicitNullValueOutagesAndSecurityBreachesArticleSnippet = default!; _explicitNullProperties?.Remove("outagesAndSecurityBreachesArticleSnippet"); }
+            else if (parseNode.GetChildNode("outagesAndSecurityBreachesArticleSnippet") is { } nullNodeOutagesAndSecurityBreachesArticleSnippet && nullNodeOutagesAndSecurityBreachesArticleSnippet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OutagesAndSecurityBreachesArticleSnippet = null;
+            if (parseNode.GetChildNode("outagesAndSecurityBreachesArticleTitle") is null) { _explicitNullValueOutagesAndSecurityBreachesArticleTitle = default!; _explicitNullProperties?.Remove("outagesAndSecurityBreachesArticleTitle"); }
+            else if (parseNode.GetChildNode("outagesAndSecurityBreachesArticleTitle") is { } nullNodeOutagesAndSecurityBreachesArticleTitle && nullNodeOutagesAndSecurityBreachesArticleTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OutagesAndSecurityBreachesArticleTitle = null;
+            if (parseNode.GetChildNode("outagesAndSecurityBreachesIncidentType") is null) { _explicitNullValueOutagesAndSecurityBreachesIncidentType = default!; _explicitNullProperties?.Remove("outagesAndSecurityBreachesIncidentType"); }
+            else if (parseNode.GetChildNode("outagesAndSecurityBreachesIncidentType") is { } nullNodeOutagesAndSecurityBreachesIncidentType && nullNodeOutagesAndSecurityBreachesIncidentType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OutagesAndSecurityBreachesIncidentType = null;
+            if (parseNode.GetChildNode("outagesAndSecurityBreachesSourceLink") is null) { _explicitNullValueOutagesAndSecurityBreachesSourceLink = default!; _explicitNullProperties?.Remove("outagesAndSecurityBreachesSourceLink"); }
+            else if (parseNode.GetChildNode("outagesAndSecurityBreachesSourceLink") is { } nullNodeOutagesAndSecurityBreachesSourceLink && nullNodeOutagesAndSecurityBreachesSourceLink.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OutagesAndSecurityBreachesSourceLink = null;
             if (parseNode.GetChildNode("personBuyingIntentActivityDate") is null) { _explicitNullValuePersonBuyingIntentActivityDate = default!; _explicitNullProperties?.Remove("personBuyingIntentActivityDate"); }
             else if (parseNode.GetChildNode("personBuyingIntentActivityDate") is { } nullNodePersonBuyingIntentActivityDate && nullNodePersonBuyingIntentActivityDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PersonBuyingIntentActivityDate = null;
             if (parseNode.GetChildNode("personBuyingIntentActivitySummary") is null) { _explicitNullValuePersonBuyingIntentActivitySummary = default!; _explicitNullProperties?.Remove("personBuyingIntentActivitySummary"); }
@@ -508,6 +580,96 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         public string BuyingIntentTopTopic { get => _explicitNullValueBuyingIntentTopTopic; set { _explicitNullValueBuyingIntentTopTopic = value; AdditionalData?.Remove("buyingIntentTopTopic"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("buyingIntentTopTopic"); else _explicitNullProperties?.Remove("buyingIntentTopTopic"); } }
         private string _explicitNullValueBuyingIntentTopTopic = default!;
 #endif
+        /// <summary>[closingOffice] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ClosingOfficeArticleSnippet { get => _explicitNullValueClosingOfficeArticleSnippet; set { _explicitNullValueClosingOfficeArticleSnippet = value; AdditionalData?.Remove("closingOfficeArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closingOfficeArticleSnippet"); else _explicitNullProperties?.Remove("closingOfficeArticleSnippet"); } }
+        private string? _explicitNullValueClosingOfficeArticleSnippet = default!;
+#nullable restore
+#else
+        public string ClosingOfficeArticleSnippet { get => _explicitNullValueClosingOfficeArticleSnippet; set { _explicitNullValueClosingOfficeArticleSnippet = value; AdditionalData?.Remove("closingOfficeArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closingOfficeArticleSnippet"); else _explicitNullProperties?.Remove("closingOfficeArticleSnippet"); } }
+        private string _explicitNullValueClosingOfficeArticleSnippet = default!;
+#endif
+        /// <summary>[closingOffice] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ClosingOfficeArticleTitle { get => _explicitNullValueClosingOfficeArticleTitle; set { _explicitNullValueClosingOfficeArticleTitle = value; AdditionalData?.Remove("closingOfficeArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closingOfficeArticleTitle"); else _explicitNullProperties?.Remove("closingOfficeArticleTitle"); } }
+        private string? _explicitNullValueClosingOfficeArticleTitle = default!;
+#nullable restore
+#else
+        public string ClosingOfficeArticleTitle { get => _explicitNullValueClosingOfficeArticleTitle; set { _explicitNullValueClosingOfficeArticleTitle = value; AdditionalData?.Remove("closingOfficeArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closingOfficeArticleTitle"); else _explicitNullProperties?.Remove("closingOfficeArticleTitle"); } }
+        private string _explicitNullValueClosingOfficeArticleTitle = default!;
+#endif
+        /// <summary>[closingOffice] Location of the closing site. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ClosingOfficeOfficeLocation { get => _explicitNullValueClosingOfficeOfficeLocation; set { _explicitNullValueClosingOfficeOfficeLocation = value; AdditionalData?.Remove("closingOfficeOfficeLocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closingOfficeOfficeLocation"); else _explicitNullProperties?.Remove("closingOfficeOfficeLocation"); } }
+        private string? _explicitNullValueClosingOfficeOfficeLocation = default!;
+#nullable restore
+#else
+        public string ClosingOfficeOfficeLocation { get => _explicitNullValueClosingOfficeOfficeLocation; set { _explicitNullValueClosingOfficeOfficeLocation = value; AdditionalData?.Remove("closingOfficeOfficeLocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closingOfficeOfficeLocation"); else _explicitNullProperties?.Remove("closingOfficeOfficeLocation"); } }
+        private string _explicitNullValueClosingOfficeOfficeLocation = default!;
+#endif
+        /// <summary>[closingOffice] Summary of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ClosingOfficeReasonForClosure { get => _explicitNullValueClosingOfficeReasonForClosure; set { _explicitNullValueClosingOfficeReasonForClosure = value; AdditionalData?.Remove("closingOfficeReasonForClosure"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closingOfficeReasonForClosure"); else _explicitNullProperties?.Remove("closingOfficeReasonForClosure"); } }
+        private string? _explicitNullValueClosingOfficeReasonForClosure = default!;
+#nullable restore
+#else
+        public string ClosingOfficeReasonForClosure { get => _explicitNullValueClosingOfficeReasonForClosure; set { _explicitNullValueClosingOfficeReasonForClosure = value; AdditionalData?.Remove("closingOfficeReasonForClosure"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closingOfficeReasonForClosure"); else _explicitNullProperties?.Remove("closingOfficeReasonForClosure"); } }
+        private string _explicitNullValueClosingOfficeReasonForClosure = default!;
+#endif
+        /// <summary>[closingOffice] URL of the news article. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ClosingOfficeSourceLink { get => _explicitNullValueClosingOfficeSourceLink; set { _explicitNullValueClosingOfficeSourceLink = value; AdditionalData?.Remove("closingOfficeSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closingOfficeSourceLink"); else _explicitNullProperties?.Remove("closingOfficeSourceLink"); } }
+        private string? _explicitNullValueClosingOfficeSourceLink = default!;
+#nullable restore
+#else
+        public string ClosingOfficeSourceLink { get => _explicitNullValueClosingOfficeSourceLink; set { _explicitNullValueClosingOfficeSourceLink = value; AdditionalData?.Remove("closingOfficeSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closingOfficeSourceLink"); else _explicitNullProperties?.Remove("closingOfficeSourceLink"); } }
+        private string _explicitNullValueClosingOfficeSourceLink = default!;
+#endif
+        /// <summary>[companyAward] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CompanyAwardArticleSnippet { get => _explicitNullValueCompanyAwardArticleSnippet; set { _explicitNullValueCompanyAwardArticleSnippet = value; AdditionalData?.Remove("companyAwardArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyAwardArticleSnippet"); else _explicitNullProperties?.Remove("companyAwardArticleSnippet"); } }
+        private string? _explicitNullValueCompanyAwardArticleSnippet = default!;
+#nullable restore
+#else
+        public string CompanyAwardArticleSnippet { get => _explicitNullValueCompanyAwardArticleSnippet; set { _explicitNullValueCompanyAwardArticleSnippet = value; AdditionalData?.Remove("companyAwardArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyAwardArticleSnippet"); else _explicitNullProperties?.Remove("companyAwardArticleSnippet"); } }
+        private string _explicitNullValueCompanyAwardArticleSnippet = default!;
+#endif
+        /// <summary>[companyAward] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CompanyAwardArticleTitle { get => _explicitNullValueCompanyAwardArticleTitle; set { _explicitNullValueCompanyAwardArticleTitle = value; AdditionalData?.Remove("companyAwardArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyAwardArticleTitle"); else _explicitNullProperties?.Remove("companyAwardArticleTitle"); } }
+        private string? _explicitNullValueCompanyAwardArticleTitle = default!;
+#nullable restore
+#else
+        public string CompanyAwardArticleTitle { get => _explicitNullValueCompanyAwardArticleTitle; set { _explicitNullValueCompanyAwardArticleTitle = value; AdditionalData?.Remove("companyAwardArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyAwardArticleTitle"); else _explicitNullProperties?.Remove("companyAwardArticleTitle"); } }
+        private string _explicitNullValueCompanyAwardArticleTitle = default!;
+#endif
+        /// <summary>[companyAward] Award or recognition received. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CompanyAwardAwardName { get => _explicitNullValueCompanyAwardAwardName; set { _explicitNullValueCompanyAwardAwardName = value; AdditionalData?.Remove("companyAwardAwardName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyAwardAwardName"); else _explicitNullProperties?.Remove("companyAwardAwardName"); } }
+        private string? _explicitNullValueCompanyAwardAwardName = default!;
+#nullable restore
+#else
+        public string CompanyAwardAwardName { get => _explicitNullValueCompanyAwardAwardName; set { _explicitNullValueCompanyAwardAwardName = value; AdditionalData?.Remove("companyAwardAwardName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyAwardAwardName"); else _explicitNullProperties?.Remove("companyAwardAwardName"); } }
+        private string _explicitNullValueCompanyAwardAwardName = default!;
+#endif
+        /// <summary>[companyAward] URL of the news article. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CompanyAwardSourceLink { get => _explicitNullValueCompanyAwardSourceLink; set { _explicitNullValueCompanyAwardSourceLink = value; AdditionalData?.Remove("companyAwardSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyAwardSourceLink"); else _explicitNullProperties?.Remove("companyAwardSourceLink"); } }
+        private string? _explicitNullValueCompanyAwardSourceLink = default!;
+#nullable restore
+#else
+        public string CompanyAwardSourceLink { get => _explicitNullValueCompanyAwardSourceLink; set { _explicitNullValueCompanyAwardSourceLink = value; AdditionalData?.Remove("companyAwardSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("companyAwardSourceLink"); else _explicitNullProperties?.Remove("companyAwardSourceLink"); } }
+        private string _explicitNullValueCompanyAwardSourceLink = default!;
+#endif
         /// <summary>[competitorConnections] LinkedIn URL of the competitor employee the lead connected with</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -587,6 +749,46 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
 #else
         public string CompetitorReactionsTrackedContactUrl { get => _explicitNullValueCompetitorReactionsTrackedContactUrl; set { _explicitNullValueCompetitorReactionsTrackedContactUrl = value; AdditionalData?.Remove("competitorReactionsTrackedContactUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("competitorReactionsTrackedContactUrl"); else _explicitNullProperties?.Remove("competitorReactionsTrackedContactUrl"); } }
         private string _explicitNullValueCompetitorReactionsTrackedContactUrl = default!;
+#endif
+        /// <summary>[costCutting] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CostCuttingActionTaken { get => _explicitNullValueCostCuttingActionTaken; set { _explicitNullValueCostCuttingActionTaken = value; AdditionalData?.Remove("costCuttingActionTaken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("costCuttingActionTaken"); else _explicitNullProperties?.Remove("costCuttingActionTaken"); } }
+        private string? _explicitNullValueCostCuttingActionTaken = default!;
+#nullable restore
+#else
+        public string CostCuttingActionTaken { get => _explicitNullValueCostCuttingActionTaken; set { _explicitNullValueCostCuttingActionTaken = value; AdditionalData?.Remove("costCuttingActionTaken"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("costCuttingActionTaken"); else _explicitNullProperties?.Remove("costCuttingActionTaken"); } }
+        private string _explicitNullValueCostCuttingActionTaken = default!;
+#endif
+        /// <summary>[costCutting] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CostCuttingArticleSnippet { get => _explicitNullValueCostCuttingArticleSnippet; set { _explicitNullValueCostCuttingArticleSnippet = value; AdditionalData?.Remove("costCuttingArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("costCuttingArticleSnippet"); else _explicitNullProperties?.Remove("costCuttingArticleSnippet"); } }
+        private string? _explicitNullValueCostCuttingArticleSnippet = default!;
+#nullable restore
+#else
+        public string CostCuttingArticleSnippet { get => _explicitNullValueCostCuttingArticleSnippet; set { _explicitNullValueCostCuttingArticleSnippet = value; AdditionalData?.Remove("costCuttingArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("costCuttingArticleSnippet"); else _explicitNullProperties?.Remove("costCuttingArticleSnippet"); } }
+        private string _explicitNullValueCostCuttingArticleSnippet = default!;
+#endif
+        /// <summary>[costCutting] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CostCuttingArticleTitle { get => _explicitNullValueCostCuttingArticleTitle; set { _explicitNullValueCostCuttingArticleTitle = value; AdditionalData?.Remove("costCuttingArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("costCuttingArticleTitle"); else _explicitNullProperties?.Remove("costCuttingArticleTitle"); } }
+        private string? _explicitNullValueCostCuttingArticleTitle = default!;
+#nullable restore
+#else
+        public string CostCuttingArticleTitle { get => _explicitNullValueCostCuttingArticleTitle; set { _explicitNullValueCostCuttingArticleTitle = value; AdditionalData?.Remove("costCuttingArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("costCuttingArticleTitle"); else _explicitNullProperties?.Remove("costCuttingArticleTitle"); } }
+        private string _explicitNullValueCostCuttingArticleTitle = default!;
+#endif
+        /// <summary>[costCutting] URL of the news article. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CostCuttingSourceLink { get => _explicitNullValueCostCuttingSourceLink; set { _explicitNullValueCostCuttingSourceLink = value; AdditionalData?.Remove("costCuttingSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("costCuttingSourceLink"); else _explicitNullProperties?.Remove("costCuttingSourceLink"); } }
+        private string? _explicitNullValueCostCuttingSourceLink = default!;
+#nullable restore
+#else
+        public string CostCuttingSourceLink { get => _explicitNullValueCostCuttingSourceLink; set { _explicitNullValueCostCuttingSourceLink = value; AdditionalData?.Remove("costCuttingSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("costCuttingSourceLink"); else _explicitNullProperties?.Remove("costCuttingSourceLink"); } }
+        private string _explicitNullValueCostCuttingSourceLink = default!;
 #endif
         /// <summary>[customSignals] Short answer</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -1040,6 +1242,46 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         public string JobUrl { get => _explicitNullValueJobUrl; set { _explicitNullValueJobUrl = value; AdditionalData?.Remove("jobUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobUrl"); else _explicitNullProperties?.Remove("jobUrl"); } }
         private string _explicitNullValueJobUrl = default!;
 #endif
+        /// <summary>[lawsuitsAndLegalIssues] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LawsuitsAndLegalIssuesArticleSnippet { get => _explicitNullValueLawsuitsAndLegalIssuesArticleSnippet; set { _explicitNullValueLawsuitsAndLegalIssuesArticleSnippet = value; AdditionalData?.Remove("lawsuitsAndLegalIssuesArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lawsuitsAndLegalIssuesArticleSnippet"); else _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesArticleSnippet"); } }
+        private string? _explicitNullValueLawsuitsAndLegalIssuesArticleSnippet = default!;
+#nullable restore
+#else
+        public string LawsuitsAndLegalIssuesArticleSnippet { get => _explicitNullValueLawsuitsAndLegalIssuesArticleSnippet; set { _explicitNullValueLawsuitsAndLegalIssuesArticleSnippet = value; AdditionalData?.Remove("lawsuitsAndLegalIssuesArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lawsuitsAndLegalIssuesArticleSnippet"); else _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesArticleSnippet"); } }
+        private string _explicitNullValueLawsuitsAndLegalIssuesArticleSnippet = default!;
+#endif
+        /// <summary>[lawsuitsAndLegalIssues] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LawsuitsAndLegalIssuesArticleTitle { get => _explicitNullValueLawsuitsAndLegalIssuesArticleTitle; set { _explicitNullValueLawsuitsAndLegalIssuesArticleTitle = value; AdditionalData?.Remove("lawsuitsAndLegalIssuesArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lawsuitsAndLegalIssuesArticleTitle"); else _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesArticleTitle"); } }
+        private string? _explicitNullValueLawsuitsAndLegalIssuesArticleTitle = default!;
+#nullable restore
+#else
+        public string LawsuitsAndLegalIssuesArticleTitle { get => _explicitNullValueLawsuitsAndLegalIssuesArticleTitle; set { _explicitNullValueLawsuitsAndLegalIssuesArticleTitle = value; AdditionalData?.Remove("lawsuitsAndLegalIssuesArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lawsuitsAndLegalIssuesArticleTitle"); else _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesArticleTitle"); } }
+        private string _explicitNullValueLawsuitsAndLegalIssuesArticleTitle = default!;
+#endif
+        /// <summary>[lawsuitsAndLegalIssues] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LawsuitsAndLegalIssuesCaseType { get => _explicitNullValueLawsuitsAndLegalIssuesCaseType; set { _explicitNullValueLawsuitsAndLegalIssuesCaseType = value; AdditionalData?.Remove("lawsuitsAndLegalIssuesCaseType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lawsuitsAndLegalIssuesCaseType"); else _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesCaseType"); } }
+        private string? _explicitNullValueLawsuitsAndLegalIssuesCaseType = default!;
+#nullable restore
+#else
+        public string LawsuitsAndLegalIssuesCaseType { get => _explicitNullValueLawsuitsAndLegalIssuesCaseType; set { _explicitNullValueLawsuitsAndLegalIssuesCaseType = value; AdditionalData?.Remove("lawsuitsAndLegalIssuesCaseType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lawsuitsAndLegalIssuesCaseType"); else _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesCaseType"); } }
+        private string _explicitNullValueLawsuitsAndLegalIssuesCaseType = default!;
+#endif
+        /// <summary>[lawsuitsAndLegalIssues] URL of the news article. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LawsuitsAndLegalIssuesSourceLink { get => _explicitNullValueLawsuitsAndLegalIssuesSourceLink; set { _explicitNullValueLawsuitsAndLegalIssuesSourceLink = value; AdditionalData?.Remove("lawsuitsAndLegalIssuesSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lawsuitsAndLegalIssuesSourceLink"); else _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesSourceLink"); } }
+        private string? _explicitNullValueLawsuitsAndLegalIssuesSourceLink = default!;
+#nullable restore
+#else
+        public string LawsuitsAndLegalIssuesSourceLink { get => _explicitNullValueLawsuitsAndLegalIssuesSourceLink; set { _explicitNullValueLawsuitsAndLegalIssuesSourceLink = value; AdditionalData?.Remove("lawsuitsAndLegalIssuesSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lawsuitsAndLegalIssuesSourceLink"); else _explicitNullProperties?.Remove("lawsuitsAndLegalIssuesSourceLink"); } }
+        private string _explicitNullValueLawsuitsAndLegalIssuesSourceLink = default!;
+#endif
         /// <summary>[linkedinCompanyProfile] Activity date</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -1329,6 +1571,196 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
 #else
         public string LinkedinProfileViewsViewedMemberLastName { get => _explicitNullValueLinkedinProfileViewsViewedMemberLastName; set { _explicitNullValueLinkedinProfileViewsViewedMemberLastName = value; AdditionalData?.Remove("linkedinProfileViewsViewedMemberLastName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linkedinProfileViewsViewedMemberLastName"); else _explicitNullProperties?.Remove("linkedinProfileViewsViewedMemberLastName"); } }
         private string _explicitNullValueLinkedinProfileViewsViewedMemberLastName = default!;
+#endif
+        /// <summary>[newOffice] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewOfficeArticleSnippet { get => _explicitNullValueNewOfficeArticleSnippet; set { _explicitNullValueNewOfficeArticleSnippet = value; AdditionalData?.Remove("newOfficeArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newOfficeArticleSnippet"); else _explicitNullProperties?.Remove("newOfficeArticleSnippet"); } }
+        private string? _explicitNullValueNewOfficeArticleSnippet = default!;
+#nullable restore
+#else
+        public string NewOfficeArticleSnippet { get => _explicitNullValueNewOfficeArticleSnippet; set { _explicitNullValueNewOfficeArticleSnippet = value; AdditionalData?.Remove("newOfficeArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newOfficeArticleSnippet"); else _explicitNullProperties?.Remove("newOfficeArticleSnippet"); } }
+        private string _explicitNullValueNewOfficeArticleSnippet = default!;
+#endif
+        /// <summary>[newOffice] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewOfficeArticleTitle { get => _explicitNullValueNewOfficeArticleTitle; set { _explicitNullValueNewOfficeArticleTitle = value; AdditionalData?.Remove("newOfficeArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newOfficeArticleTitle"); else _explicitNullProperties?.Remove("newOfficeArticleTitle"); } }
+        private string? _explicitNullValueNewOfficeArticleTitle = default!;
+#nullable restore
+#else
+        public string NewOfficeArticleTitle { get => _explicitNullValueNewOfficeArticleTitle; set { _explicitNullValueNewOfficeArticleTitle = value; AdditionalData?.Remove("newOfficeArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newOfficeArticleTitle"); else _explicitNullProperties?.Remove("newOfficeArticleTitle"); } }
+        private string _explicitNullValueNewOfficeArticleTitle = default!;
+#endif
+        /// <summary>[newOffice] Location of the new site. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewOfficeOfficeLocation { get => _explicitNullValueNewOfficeOfficeLocation; set { _explicitNullValueNewOfficeOfficeLocation = value; AdditionalData?.Remove("newOfficeOfficeLocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newOfficeOfficeLocation"); else _explicitNullProperties?.Remove("newOfficeOfficeLocation"); } }
+        private string? _explicitNullValueNewOfficeOfficeLocation = default!;
+#nullable restore
+#else
+        public string NewOfficeOfficeLocation { get => _explicitNullValueNewOfficeOfficeLocation; set { _explicitNullValueNewOfficeOfficeLocation = value; AdditionalData?.Remove("newOfficeOfficeLocation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newOfficeOfficeLocation"); else _explicitNullProperties?.Remove("newOfficeOfficeLocation"); } }
+        private string _explicitNullValueNewOfficeOfficeLocation = default!;
+#endif
+        /// <summary>[newOffice] Summary of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewOfficePurposeOfNewOffice { get => _explicitNullValueNewOfficePurposeOfNewOffice; set { _explicitNullValueNewOfficePurposeOfNewOffice = value; AdditionalData?.Remove("newOfficePurposeOfNewOffice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newOfficePurposeOfNewOffice"); else _explicitNullProperties?.Remove("newOfficePurposeOfNewOffice"); } }
+        private string? _explicitNullValueNewOfficePurposeOfNewOffice = default!;
+#nullable restore
+#else
+        public string NewOfficePurposeOfNewOffice { get => _explicitNullValueNewOfficePurposeOfNewOffice; set { _explicitNullValueNewOfficePurposeOfNewOffice = value; AdditionalData?.Remove("newOfficePurposeOfNewOffice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newOfficePurposeOfNewOffice"); else _explicitNullProperties?.Remove("newOfficePurposeOfNewOffice"); } }
+        private string _explicitNullValueNewOfficePurposeOfNewOffice = default!;
+#endif
+        /// <summary>[newOffice] URL of the news article. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewOfficeSourceLink { get => _explicitNullValueNewOfficeSourceLink; set { _explicitNullValueNewOfficeSourceLink = value; AdditionalData?.Remove("newOfficeSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newOfficeSourceLink"); else _explicitNullProperties?.Remove("newOfficeSourceLink"); } }
+        private string? _explicitNullValueNewOfficeSourceLink = default!;
+#nullable restore
+#else
+        public string NewOfficeSourceLink { get => _explicitNullValueNewOfficeSourceLink; set { _explicitNullValueNewOfficeSourceLink = value; AdditionalData?.Remove("newOfficeSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newOfficeSourceLink"); else _explicitNullProperties?.Remove("newOfficeSourceLink"); } }
+        private string _explicitNullValueNewOfficeSourceLink = default!;
+#endif
+        /// <summary>[newPartnership] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewPartnershipArticleSnippet { get => _explicitNullValueNewPartnershipArticleSnippet; set { _explicitNullValueNewPartnershipArticleSnippet = value; AdditionalData?.Remove("newPartnershipArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newPartnershipArticleSnippet"); else _explicitNullProperties?.Remove("newPartnershipArticleSnippet"); } }
+        private string? _explicitNullValueNewPartnershipArticleSnippet = default!;
+#nullable restore
+#else
+        public string NewPartnershipArticleSnippet { get => _explicitNullValueNewPartnershipArticleSnippet; set { _explicitNullValueNewPartnershipArticleSnippet = value; AdditionalData?.Remove("newPartnershipArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newPartnershipArticleSnippet"); else _explicitNullProperties?.Remove("newPartnershipArticleSnippet"); } }
+        private string _explicitNullValueNewPartnershipArticleSnippet = default!;
+#endif
+        /// <summary>[newPartnership] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewPartnershipArticleTitle { get => _explicitNullValueNewPartnershipArticleTitle; set { _explicitNullValueNewPartnershipArticleTitle = value; AdditionalData?.Remove("newPartnershipArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newPartnershipArticleTitle"); else _explicitNullProperties?.Remove("newPartnershipArticleTitle"); } }
+        private string? _explicitNullValueNewPartnershipArticleTitle = default!;
+#nullable restore
+#else
+        public string NewPartnershipArticleTitle { get => _explicitNullValueNewPartnershipArticleTitle; set { _explicitNullValueNewPartnershipArticleTitle = value; AdditionalData?.Remove("newPartnershipArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newPartnershipArticleTitle"); else _explicitNullProperties?.Remove("newPartnershipArticleTitle"); } }
+        private string _explicitNullValueNewPartnershipArticleTitle = default!;
+#endif
+        /// <summary>[newPartnership] Partner or customer companies, comma-separated. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewPartnershipPartnerCompany { get => _explicitNullValueNewPartnershipPartnerCompany; set { _explicitNullValueNewPartnershipPartnerCompany = value; AdditionalData?.Remove("newPartnershipPartnerCompany"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newPartnershipPartnerCompany"); else _explicitNullProperties?.Remove("newPartnershipPartnerCompany"); } }
+        private string? _explicitNullValueNewPartnershipPartnerCompany = default!;
+#nullable restore
+#else
+        public string NewPartnershipPartnerCompany { get => _explicitNullValueNewPartnershipPartnerCompany; set { _explicitNullValueNewPartnershipPartnerCompany = value; AdditionalData?.Remove("newPartnershipPartnerCompany"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newPartnershipPartnerCompany"); else _explicitNullProperties?.Remove("newPartnershipPartnerCompany"); } }
+        private string _explicitNullValueNewPartnershipPartnerCompany = default!;
+#endif
+        /// <summary>[newPartnership] Summary of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewPartnershipPurposeOfPartnership { get => _explicitNullValueNewPartnershipPurposeOfPartnership; set { _explicitNullValueNewPartnershipPurposeOfPartnership = value; AdditionalData?.Remove("newPartnershipPurposeOfPartnership"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newPartnershipPurposeOfPartnership"); else _explicitNullProperties?.Remove("newPartnershipPurposeOfPartnership"); } }
+        private string? _explicitNullValueNewPartnershipPurposeOfPartnership = default!;
+#nullable restore
+#else
+        public string NewPartnershipPurposeOfPartnership { get => _explicitNullValueNewPartnershipPurposeOfPartnership; set { _explicitNullValueNewPartnershipPurposeOfPartnership = value; AdditionalData?.Remove("newPartnershipPurposeOfPartnership"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newPartnershipPurposeOfPartnership"); else _explicitNullProperties?.Remove("newPartnershipPurposeOfPartnership"); } }
+        private string _explicitNullValueNewPartnershipPurposeOfPartnership = default!;
+#endif
+        /// <summary>[newPartnership] URL of the news article. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewPartnershipSourceLink { get => _explicitNullValueNewPartnershipSourceLink; set { _explicitNullValueNewPartnershipSourceLink = value; AdditionalData?.Remove("newPartnershipSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newPartnershipSourceLink"); else _explicitNullProperties?.Remove("newPartnershipSourceLink"); } }
+        private string? _explicitNullValueNewPartnershipSourceLink = default!;
+#nullable restore
+#else
+        public string NewPartnershipSourceLink { get => _explicitNullValueNewPartnershipSourceLink; set { _explicitNullValueNewPartnershipSourceLink = value; AdditionalData?.Remove("newPartnershipSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newPartnershipSourceLink"); else _explicitNullProperties?.Remove("newPartnershipSourceLink"); } }
+        private string _explicitNullValueNewPartnershipSourceLink = default!;
+#endif
+        /// <summary>[newProductLaunch] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewProductLaunchArticleSnippet { get => _explicitNullValueNewProductLaunchArticleSnippet; set { _explicitNullValueNewProductLaunchArticleSnippet = value; AdditionalData?.Remove("newProductLaunchArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newProductLaunchArticleSnippet"); else _explicitNullProperties?.Remove("newProductLaunchArticleSnippet"); } }
+        private string? _explicitNullValueNewProductLaunchArticleSnippet = default!;
+#nullable restore
+#else
+        public string NewProductLaunchArticleSnippet { get => _explicitNullValueNewProductLaunchArticleSnippet; set { _explicitNullValueNewProductLaunchArticleSnippet = value; AdditionalData?.Remove("newProductLaunchArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newProductLaunchArticleSnippet"); else _explicitNullProperties?.Remove("newProductLaunchArticleSnippet"); } }
+        private string _explicitNullValueNewProductLaunchArticleSnippet = default!;
+#endif
+        /// <summary>[newProductLaunch] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewProductLaunchArticleTitle { get => _explicitNullValueNewProductLaunchArticleTitle; set { _explicitNullValueNewProductLaunchArticleTitle = value; AdditionalData?.Remove("newProductLaunchArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newProductLaunchArticleTitle"); else _explicitNullProperties?.Remove("newProductLaunchArticleTitle"); } }
+        private string? _explicitNullValueNewProductLaunchArticleTitle = default!;
+#nullable restore
+#else
+        public string NewProductLaunchArticleTitle { get => _explicitNullValueNewProductLaunchArticleTitle; set { _explicitNullValueNewProductLaunchArticleTitle = value; AdditionalData?.Remove("newProductLaunchArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newProductLaunchArticleTitle"); else _explicitNullProperties?.Remove("newProductLaunchArticleTitle"); } }
+        private string _explicitNullValueNewProductLaunchArticleTitle = default!;
+#endif
+        /// <summary>[newProductLaunch] Summary of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewProductLaunchProductDescription { get => _explicitNullValueNewProductLaunchProductDescription; set { _explicitNullValueNewProductLaunchProductDescription = value; AdditionalData?.Remove("newProductLaunchProductDescription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newProductLaunchProductDescription"); else _explicitNullProperties?.Remove("newProductLaunchProductDescription"); } }
+        private string? _explicitNullValueNewProductLaunchProductDescription = default!;
+#nullable restore
+#else
+        public string NewProductLaunchProductDescription { get => _explicitNullValueNewProductLaunchProductDescription; set { _explicitNullValueNewProductLaunchProductDescription = value; AdditionalData?.Remove("newProductLaunchProductDescription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newProductLaunchProductDescription"); else _explicitNullProperties?.Remove("newProductLaunchProductDescription"); } }
+        private string _explicitNullValueNewProductLaunchProductDescription = default!;
+#endif
+        /// <summary>[newProductLaunch] Name of the product or of the integration. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewProductLaunchProductName { get => _explicitNullValueNewProductLaunchProductName; set { _explicitNullValueNewProductLaunchProductName = value; AdditionalData?.Remove("newProductLaunchProductName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newProductLaunchProductName"); else _explicitNullProperties?.Remove("newProductLaunchProductName"); } }
+        private string? _explicitNullValueNewProductLaunchProductName = default!;
+#nullable restore
+#else
+        public string NewProductLaunchProductName { get => _explicitNullValueNewProductLaunchProductName; set { _explicitNullValueNewProductLaunchProductName = value; AdditionalData?.Remove("newProductLaunchProductName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newProductLaunchProductName"); else _explicitNullProperties?.Remove("newProductLaunchProductName"); } }
+        private string _explicitNullValueNewProductLaunchProductName = default!;
+#endif
+        /// <summary>[newProductLaunch] URL of the news article. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewProductLaunchSourceLink { get => _explicitNullValueNewProductLaunchSourceLink; set { _explicitNullValueNewProductLaunchSourceLink = value; AdditionalData?.Remove("newProductLaunchSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newProductLaunchSourceLink"); else _explicitNullProperties?.Remove("newProductLaunchSourceLink"); } }
+        private string? _explicitNullValueNewProductLaunchSourceLink = default!;
+#nullable restore
+#else
+        public string NewProductLaunchSourceLink { get => _explicitNullValueNewProductLaunchSourceLink; set { _explicitNullValueNewProductLaunchSourceLink = value; AdditionalData?.Remove("newProductLaunchSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newProductLaunchSourceLink"); else _explicitNullProperties?.Remove("newProductLaunchSourceLink"); } }
+        private string _explicitNullValueNewProductLaunchSourceLink = default!;
+#endif
+        /// <summary>[outagesAndSecurityBreaches] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OutagesAndSecurityBreachesArticleSnippet { get => _explicitNullValueOutagesAndSecurityBreachesArticleSnippet; set { _explicitNullValueOutagesAndSecurityBreachesArticleSnippet = value; AdditionalData?.Remove("outagesAndSecurityBreachesArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outagesAndSecurityBreachesArticleSnippet"); else _explicitNullProperties?.Remove("outagesAndSecurityBreachesArticleSnippet"); } }
+        private string? _explicitNullValueOutagesAndSecurityBreachesArticleSnippet = default!;
+#nullable restore
+#else
+        public string OutagesAndSecurityBreachesArticleSnippet { get => _explicitNullValueOutagesAndSecurityBreachesArticleSnippet; set { _explicitNullValueOutagesAndSecurityBreachesArticleSnippet = value; AdditionalData?.Remove("outagesAndSecurityBreachesArticleSnippet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outagesAndSecurityBreachesArticleSnippet"); else _explicitNullProperties?.Remove("outagesAndSecurityBreachesArticleSnippet"); } }
+        private string _explicitNullValueOutagesAndSecurityBreachesArticleSnippet = default!;
+#endif
+        /// <summary>[outagesAndSecurityBreaches] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OutagesAndSecurityBreachesArticleTitle { get => _explicitNullValueOutagesAndSecurityBreachesArticleTitle; set { _explicitNullValueOutagesAndSecurityBreachesArticleTitle = value; AdditionalData?.Remove("outagesAndSecurityBreachesArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outagesAndSecurityBreachesArticleTitle"); else _explicitNullProperties?.Remove("outagesAndSecurityBreachesArticleTitle"); } }
+        private string? _explicitNullValueOutagesAndSecurityBreachesArticleTitle = default!;
+#nullable restore
+#else
+        public string OutagesAndSecurityBreachesArticleTitle { get => _explicitNullValueOutagesAndSecurityBreachesArticleTitle; set { _explicitNullValueOutagesAndSecurityBreachesArticleTitle = value; AdditionalData?.Remove("outagesAndSecurityBreachesArticleTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outagesAndSecurityBreachesArticleTitle"); else _explicitNullProperties?.Remove("outagesAndSecurityBreachesArticleTitle"); } }
+        private string _explicitNullValueOutagesAndSecurityBreachesArticleTitle = default!;
+#endif
+        /// <summary>[outagesAndSecurityBreaches] Headline of the news. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OutagesAndSecurityBreachesIncidentType { get => _explicitNullValueOutagesAndSecurityBreachesIncidentType; set { _explicitNullValueOutagesAndSecurityBreachesIncidentType = value; AdditionalData?.Remove("outagesAndSecurityBreachesIncidentType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outagesAndSecurityBreachesIncidentType"); else _explicitNullProperties?.Remove("outagesAndSecurityBreachesIncidentType"); } }
+        private string? _explicitNullValueOutagesAndSecurityBreachesIncidentType = default!;
+#nullable restore
+#else
+        public string OutagesAndSecurityBreachesIncidentType { get => _explicitNullValueOutagesAndSecurityBreachesIncidentType; set { _explicitNullValueOutagesAndSecurityBreachesIncidentType = value; AdditionalData?.Remove("outagesAndSecurityBreachesIncidentType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outagesAndSecurityBreachesIncidentType"); else _explicitNullProperties?.Remove("outagesAndSecurityBreachesIncidentType"); } }
+        private string _explicitNullValueOutagesAndSecurityBreachesIncidentType = default!;
+#endif
+        /// <summary>[outagesAndSecurityBreaches] URL of the news article. Absent when unknown</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OutagesAndSecurityBreachesSourceLink { get => _explicitNullValueOutagesAndSecurityBreachesSourceLink; set { _explicitNullValueOutagesAndSecurityBreachesSourceLink = value; AdditionalData?.Remove("outagesAndSecurityBreachesSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outagesAndSecurityBreachesSourceLink"); else _explicitNullProperties?.Remove("outagesAndSecurityBreachesSourceLink"); } }
+        private string? _explicitNullValueOutagesAndSecurityBreachesSourceLink = default!;
+#nullable restore
+#else
+        public string OutagesAndSecurityBreachesSourceLink { get => _explicitNullValueOutagesAndSecurityBreachesSourceLink; set { _explicitNullValueOutagesAndSecurityBreachesSourceLink = value; AdditionalData?.Remove("outagesAndSecurityBreachesSourceLink"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outagesAndSecurityBreachesSourceLink"); else _explicitNullProperties?.Remove("outagesAndSecurityBreachesSourceLink"); } }
+        private string _explicitNullValueOutagesAndSecurityBreachesSourceLink = default!;
 #endif
         /// <summary>[personBuyingIntent] Date of the activity, the signal&apos;s `receivedAt`</summary>
         public DateTimeOffset? PersonBuyingIntentActivityDate { get => _explicitNullValuePersonBuyingIntentActivityDate; set { _explicitNullValuePersonBuyingIntentActivityDate = value; AdditionalData?.Remove("personBuyingIntentActivityDate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("personBuyingIntentActivityDate"); else _explicitNullProperties?.Remove("personBuyingIntentActivityDate"); } }
@@ -1724,7 +2156,7 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(155)
+            return new Dictionary<string, Action<IParseNode>>(191)
             {
                 { "acquireeCrunchbaseUrl", n => { AcquireeCrunchbaseUrl = n.GetStringValue(); } },
                 { "acquireeName", n => { AcquireeName = n.GetStringValue(); } },
@@ -1747,6 +2179,15 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
                 { "announcementDate", n => { AnnouncementDate = n.GetStringValue(); } },
                 { "buyingIntentTopTopic", n => { BuyingIntentTopTopic = n.GetStringValue(); } },
                 { "buyingIntentTopics", n => { BuyingIntentTopics = n.GetStringValue(); } },
+                { "closingOfficeArticleSnippet", n => { ClosingOfficeArticleSnippet = n.GetStringValue(); } },
+                { "closingOfficeArticleTitle", n => { ClosingOfficeArticleTitle = n.GetStringValue(); } },
+                { "closingOfficeOfficeLocation", n => { ClosingOfficeOfficeLocation = n.GetStringValue(); } },
+                { "closingOfficeReasonForClosure", n => { ClosingOfficeReasonForClosure = n.GetStringValue(); } },
+                { "closingOfficeSourceLink", n => { ClosingOfficeSourceLink = n.GetStringValue(); } },
+                { "companyAwardArticleSnippet", n => { CompanyAwardArticleSnippet = n.GetStringValue(); } },
+                { "companyAwardArticleTitle", n => { CompanyAwardArticleTitle = n.GetStringValue(); } },
+                { "companyAwardAwardName", n => { CompanyAwardAwardName = n.GetStringValue(); } },
+                { "companyAwardSourceLink", n => { CompanyAwardSourceLink = n.GetStringValue(); } },
                 { "competitorConnectionsTrackedContactUrl", n => { CompetitorConnectionsTrackedContactUrl = n.GetStringValue(); } },
                 { "competitorReactionsDate", n => { CompetitorReactionsDate = n.GetStringValue(); } },
                 { "competitorReactionsEngagementType", n => { CompetitorReactionsEngagementType = n.GetStringValue(); } },
@@ -1755,6 +2196,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
                 { "competitorReactionsPostCreatorName", n => { CompetitorReactionsPostCreatorName = n.GetStringValue(); } },
                 { "competitorReactionsPostUrl", n => { CompetitorReactionsPostUrl = n.GetStringValue(); } },
                 { "competitorReactionsTrackedContactUrl", n => { CompetitorReactionsTrackedContactUrl = n.GetStringValue(); } },
+                { "costCuttingActionTaken", n => { CostCuttingActionTaken = n.GetStringValue(); } },
+                { "costCuttingArticleSnippet", n => { CostCuttingArticleSnippet = n.GetStringValue(); } },
+                { "costCuttingArticleTitle", n => { CostCuttingArticleTitle = n.GetStringValue(); } },
+                { "costCuttingSourceLink", n => { CostCuttingSourceLink = n.GetStringValue(); } },
                 { "customSignalAnswer", n => { CustomSignalAnswer = n.GetStringValue(); } },
                 { "customSignalConfidence", n => { CustomSignalConfidence = n.GetDoubleValue(); } },
                 { "customSignalHeadlines", n => { CustomSignalHeadlines = n.GetStringValue(); } },
@@ -1810,6 +2255,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
                 { "jobStatus", n => { JobStatus = n.GetStringValue(); } },
                 { "jobTitle", n => { JobTitle = n.GetStringValue(); } },
                 { "jobUrl", n => { JobUrl = n.GetStringValue(); } },
+                { "lawsuitsAndLegalIssuesArticleSnippet", n => { LawsuitsAndLegalIssuesArticleSnippet = n.GetStringValue(); } },
+                { "lawsuitsAndLegalIssuesArticleTitle", n => { LawsuitsAndLegalIssuesArticleTitle = n.GetStringValue(); } },
+                { "lawsuitsAndLegalIssuesCaseType", n => { LawsuitsAndLegalIssuesCaseType = n.GetStringValue(); } },
+                { "lawsuitsAndLegalIssuesSourceLink", n => { LawsuitsAndLegalIssuesSourceLink = n.GetStringValue(); } },
                 { "linkedinCompanyProfileDate", n => { LinkedinCompanyProfileDate = n.GetStringValue(); } },
                 { "linkedinCompanyProfileMentionContent", n => { LinkedinCompanyProfileMentionContent = n.GetStringValue(); } },
                 { "linkedinCompanyProfilePostContent", n => { LinkedinCompanyProfilePostContent = n.GetStringValue(); } },
@@ -1839,6 +2288,25 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
                 { "linkedinProfileViewsLocation", n => { LinkedinProfileViewsLocation = n.GetStringValue(); } },
                 { "linkedinProfileViewsViewedMemberFirstName", n => { LinkedinProfileViewsViewedMemberFirstName = n.GetStringValue(); } },
                 { "linkedinProfileViewsViewedMemberLastName", n => { LinkedinProfileViewsViewedMemberLastName = n.GetStringValue(); } },
+                { "newOfficeArticleSnippet", n => { NewOfficeArticleSnippet = n.GetStringValue(); } },
+                { "newOfficeArticleTitle", n => { NewOfficeArticleTitle = n.GetStringValue(); } },
+                { "newOfficeOfficeLocation", n => { NewOfficeOfficeLocation = n.GetStringValue(); } },
+                { "newOfficePurposeOfNewOffice", n => { NewOfficePurposeOfNewOffice = n.GetStringValue(); } },
+                { "newOfficeSourceLink", n => { NewOfficeSourceLink = n.GetStringValue(); } },
+                { "newPartnershipArticleSnippet", n => { NewPartnershipArticleSnippet = n.GetStringValue(); } },
+                { "newPartnershipArticleTitle", n => { NewPartnershipArticleTitle = n.GetStringValue(); } },
+                { "newPartnershipPartnerCompany", n => { NewPartnershipPartnerCompany = n.GetStringValue(); } },
+                { "newPartnershipPurposeOfPartnership", n => { NewPartnershipPurposeOfPartnership = n.GetStringValue(); } },
+                { "newPartnershipSourceLink", n => { NewPartnershipSourceLink = n.GetStringValue(); } },
+                { "newProductLaunchArticleSnippet", n => { NewProductLaunchArticleSnippet = n.GetStringValue(); } },
+                { "newProductLaunchArticleTitle", n => { NewProductLaunchArticleTitle = n.GetStringValue(); } },
+                { "newProductLaunchProductDescription", n => { NewProductLaunchProductDescription = n.GetStringValue(); } },
+                { "newProductLaunchProductName", n => { NewProductLaunchProductName = n.GetStringValue(); } },
+                { "newProductLaunchSourceLink", n => { NewProductLaunchSourceLink = n.GetStringValue(); } },
+                { "outagesAndSecurityBreachesArticleSnippet", n => { OutagesAndSecurityBreachesArticleSnippet = n.GetStringValue(); } },
+                { "outagesAndSecurityBreachesArticleTitle", n => { OutagesAndSecurityBreachesArticleTitle = n.GetStringValue(); } },
+                { "outagesAndSecurityBreachesIncidentType", n => { OutagesAndSecurityBreachesIncidentType = n.GetStringValue(); } },
+                { "outagesAndSecurityBreachesSourceLink", n => { OutagesAndSecurityBreachesSourceLink = n.GetStringValue(); } },
                 { "personBuyingIntentActivityDate", n => { PersonBuyingIntentActivityDate = n.GetDateTimeOffsetValue(); } },
                 { "personBuyingIntentActivitySummary", n => { PersonBuyingIntentActivitySummary = n.GetStringValue(); } },
                 { "personBuyingIntentActivityType", n => { PersonBuyingIntentActivityType = n.GetStringValue(); } },
@@ -1911,6 +2379,15 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteStringValue("announcementDate", AnnouncementDate);
             writer.WriteStringValue("buyingIntentTopics", BuyingIntentTopics);
             writer.WriteStringValue("buyingIntentTopTopic", BuyingIntentTopTopic);
+            writer.WriteStringValue("closingOfficeArticleSnippet", ClosingOfficeArticleSnippet);
+            writer.WriteStringValue("closingOfficeArticleTitle", ClosingOfficeArticleTitle);
+            writer.WriteStringValue("closingOfficeOfficeLocation", ClosingOfficeOfficeLocation);
+            writer.WriteStringValue("closingOfficeReasonForClosure", ClosingOfficeReasonForClosure);
+            writer.WriteStringValue("closingOfficeSourceLink", ClosingOfficeSourceLink);
+            writer.WriteStringValue("companyAwardArticleSnippet", CompanyAwardArticleSnippet);
+            writer.WriteStringValue("companyAwardArticleTitle", CompanyAwardArticleTitle);
+            writer.WriteStringValue("companyAwardAwardName", CompanyAwardAwardName);
+            writer.WriteStringValue("companyAwardSourceLink", CompanyAwardSourceLink);
             writer.WriteStringValue("competitorConnectionsTrackedContactUrl", CompetitorConnectionsTrackedContactUrl);
             writer.WriteStringValue("competitorReactionsDate", CompetitorReactionsDate);
             writer.WriteStringValue("competitorReactionsEngagementType", CompetitorReactionsEngagementType);
@@ -1919,6 +2396,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteStringValue("competitorReactionsPostCreatorName", CompetitorReactionsPostCreatorName);
             writer.WriteStringValue("competitorReactionsPostUrl", CompetitorReactionsPostUrl);
             writer.WriteStringValue("competitorReactionsTrackedContactUrl", CompetitorReactionsTrackedContactUrl);
+            writer.WriteStringValue("costCuttingActionTaken", CostCuttingActionTaken);
+            writer.WriteStringValue("costCuttingArticleSnippet", CostCuttingArticleSnippet);
+            writer.WriteStringValue("costCuttingArticleTitle", CostCuttingArticleTitle);
+            writer.WriteStringValue("costCuttingSourceLink", CostCuttingSourceLink);
             writer.WriteStringValue("customSignalAnswer", CustomSignalAnswer);
             writer.WriteDoubleValue("customSignalConfidence", CustomSignalConfidence);
             writer.WriteStringValue("customSignalHeadlines", CustomSignalHeadlines);
@@ -1974,6 +2455,10 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteStringValue("jobStatus", JobStatus);
             writer.WriteStringValue("jobTitle", JobTitle);
             writer.WriteStringValue("jobUrl", JobUrl);
+            writer.WriteStringValue("lawsuitsAndLegalIssuesArticleSnippet", LawsuitsAndLegalIssuesArticleSnippet);
+            writer.WriteStringValue("lawsuitsAndLegalIssuesArticleTitle", LawsuitsAndLegalIssuesArticleTitle);
+            writer.WriteStringValue("lawsuitsAndLegalIssuesCaseType", LawsuitsAndLegalIssuesCaseType);
+            writer.WriteStringValue("lawsuitsAndLegalIssuesSourceLink", LawsuitsAndLegalIssuesSourceLink);
             writer.WriteStringValue("linkedinCompanyProfileDate", LinkedinCompanyProfileDate);
             writer.WriteStringValue("linkedinCompanyProfileMentionContent", LinkedinCompanyProfileMentionContent);
             writer.WriteStringValue("linkedinCompanyProfilePostContent", LinkedinCompanyProfilePostContent);
@@ -2003,6 +2488,25 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
             writer.WriteStringValue("linkedinProfileViewsLocation", LinkedinProfileViewsLocation);
             writer.WriteStringValue("linkedinProfileViewsViewedMemberFirstName", LinkedinProfileViewsViewedMemberFirstName);
             writer.WriteStringValue("linkedinProfileViewsViewedMemberLastName", LinkedinProfileViewsViewedMemberLastName);
+            writer.WriteStringValue("newOfficeArticleSnippet", NewOfficeArticleSnippet);
+            writer.WriteStringValue("newOfficeArticleTitle", NewOfficeArticleTitle);
+            writer.WriteStringValue("newOfficeOfficeLocation", NewOfficeOfficeLocation);
+            writer.WriteStringValue("newOfficePurposeOfNewOffice", NewOfficePurposeOfNewOffice);
+            writer.WriteStringValue("newOfficeSourceLink", NewOfficeSourceLink);
+            writer.WriteStringValue("newPartnershipArticleSnippet", NewPartnershipArticleSnippet);
+            writer.WriteStringValue("newPartnershipArticleTitle", NewPartnershipArticleTitle);
+            writer.WriteStringValue("newPartnershipPartnerCompany", NewPartnershipPartnerCompany);
+            writer.WriteStringValue("newPartnershipPurposeOfPartnership", NewPartnershipPurposeOfPartnership);
+            writer.WriteStringValue("newPartnershipSourceLink", NewPartnershipSourceLink);
+            writer.WriteStringValue("newProductLaunchArticleSnippet", NewProductLaunchArticleSnippet);
+            writer.WriteStringValue("newProductLaunchArticleTitle", NewProductLaunchArticleTitle);
+            writer.WriteStringValue("newProductLaunchProductDescription", NewProductLaunchProductDescription);
+            writer.WriteStringValue("newProductLaunchProductName", NewProductLaunchProductName);
+            writer.WriteStringValue("newProductLaunchSourceLink", NewProductLaunchSourceLink);
+            writer.WriteStringValue("outagesAndSecurityBreachesArticleSnippet", OutagesAndSecurityBreachesArticleSnippet);
+            writer.WriteStringValue("outagesAndSecurityBreachesArticleTitle", OutagesAndSecurityBreachesArticleTitle);
+            writer.WriteStringValue("outagesAndSecurityBreachesIncidentType", OutagesAndSecurityBreachesIncidentType);
+            writer.WriteStringValue("outagesAndSecurityBreachesSourceLink", OutagesAndSecurityBreachesSourceLink);
             writer.WriteDateTimeOffsetValue("personBuyingIntentActivityDate", PersonBuyingIntentActivityDate);
             writer.WriteStringValue("personBuyingIntentActivitySummary", PersonBuyingIntentActivitySummary);
             writer.WriteStringValue("personBuyingIntentActivityType", PersonBuyingIntentActivityType);

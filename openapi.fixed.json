@@ -27213,7 +27213,7 @@
             }
           },
           "400": {
-            "description": "Validation error - invalid body, filters, or activate prerequisites. \u0060WATCH_LIST_API_INVALID_CAMPAIGN_ID\u0060 when \u0060campaignId\u0060 is malformed or sent without signalProcessingType = push_to_campaign. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 when a filter is rejected: \u0060details.invalidFilters\u0060 lists each one, and a refused external-signal mapping (\u0060externalSignalFieldMapping\u0060, \u0060externalSignalCustomFieldMapping\u0060) carries a \u0060message\u0060 saying what to fix. A \u0060linkedinProfileViewsUserIds\u0060 value that is not a team member with a connected LinkedIn account is rejected there too, as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names; \u0060jobPostTopics\u0060 and \u0060companyIndustries\u0060 on \u0060jobPostBuyerIntent\u0060: names of TheirStack\u0027s catalog): a value with no match is listed with reason \u0060INVALID_FILTER_VALUE\u0060. On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is activated while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a \u0060jobPostBuyerIntent\u0060 agent, a missing \u0060jobPostTopics\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060. When the agent is activated, \u0060JOB_POST_BUYER_INTENT_INVALID_DAILY_LIMIT\u0060 is returned for a \u0060maxIdentificationsPerDay\u0060 outside 5 to 50, and \u0060JOB_POST_BUYER_INTENT_INVALID_EMPLOYEE_RANGE\u0060 for a \u0060companyMinEmployees\u0060 above \u0060companyMaxEmployees\u0060. On an \u0060eventAttendees\u0060 agent, a missing \u0060eventUrls\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and an \u0060eventUrls\u0060 value that is not a LinkedIn event page holding its numeric id, or more than 20 values, with reason \u0060INVALID_FILTER_VALUE\u0060 and a \u0060message\u0060. When the agent is activated, \u0060EVENT_ATTENDEES_INVALID_COMPANY_LINKEDIN_URL\u0060 is returned for a \u0060companyLinkedinUrls\u0060 value that is not a LinkedIn company page. On a signal type that accepts \u0060crmListIds.in\u0060, a non-empty \u0060crmListIds.in\u0060 is rejected as \u0060INVALID_FILTER_VALUE\u0060: the CRM lists an agent monitors are set by \u0060POST /watchlist/crm-lists\u0060. On a signal type that accepts \u0060crmListIds.out\u0060, a value that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored, and a signal type without \u0060crmListIds\u0060 refuses the filter as \u0060UNKNOWN_FILTER_ID\u0060.",
+            "description": "Validation error - invalid body, filters, or activate prerequisites. \u0060WATCH_LIST_API_INVALID_CAMPAIGN_ID\u0060 when \u0060campaignId\u0060 is malformed or sent without signalProcessingType = push_to_campaign. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 when a filter is rejected: \u0060details.invalidFilters\u0060 lists each one, and a refused external-signal mapping (\u0060externalSignalFieldMapping\u0060, \u0060externalSignalCustomFieldMapping\u0060) carries a \u0060message\u0060 saying what to fix. A \u0060linkedinProfileViewsUserIds\u0060 value that is not a team member with a connected LinkedIn account is rejected there too, as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names; \u0060jobPostTopics\u0060 and \u0060companyIndustries\u0060 on \u0060jobPostBuyerIntent\u0060: names of TheirStack\u0027s catalog): a value with no match is listed with reason \u0060INVALID_FILTER_VALUE\u0060. On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is activated while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a \u0060jobPostBuyerIntent\u0060 agent, a missing \u0060jobPostTopics\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060. When the agent is activated, \u0060JOB_POST_BUYER_INTENT_INVALID_DAILY_LIMIT\u0060 is returned for a \u0060maxIdentificationsPerDay\u0060 outside 5 to 50, and \u0060JOB_POST_BUYER_INTENT_INVALID_EMPLOYEE_RANGE\u0060 for a \u0060companyMinEmployees\u0060 above \u0060companyMaxEmployees\u0060. On an \u0060eventAttendees\u0060 agent, a missing \u0060eventUrls\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and an \u0060eventUrls\u0060 value that is not a LinkedIn event page holding its numeric id, or more than 20 values, with reason \u0060INVALID_FILTER_VALUE\u0060 and a \u0060message\u0060. When the agent is activated, \u0060EVENT_ATTENDEES_INVALID_COMPANY_LINKEDIN_URL\u0060 is returned for a \u0060companyLinkedinUrls\u0060 value that is not a LinkedIn company page. On the company news types (\u0060newProductLaunch\u0060, \u0060companyAward\u0060, \u0060newPartnership\u0060, \u0060newOffice\u0060, \u0060closingOffice\u0060, \u0060costCutting\u0060, \u0060outagesAndSecurityBreaches\u0060, \u0060lawsuitsAndLegalIssues\u0060), \u0060companyLocation\u0060 is refused as \u0060UNKNOWN_FILTER_ID\u0060 (use \u0060location\u0060), a \u0060companyNewsSubcategories\u0060 value that does not belong to the type as \u0060INVALID_FILTER_VALUE\u0060, and an empty \u0060companyNewsSubcategories\u0060 with \u0060WATCH_TYPE_INVALID_FILTERS\u0060. On a signal type that accepts \u0060crmListIds.in\u0060, a non-empty \u0060crmListIds.in\u0060 is rejected as \u0060INVALID_FILTER_VALUE\u0060: the CRM lists an agent monitors are set by \u0060POST /watchlist/crm-lists\u0060. On a signal type that accepts \u0060crmListIds.out\u0060, a value that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored, and a signal type without \u0060crmListIds\u0060 refuses the filter as \u0060UNKNOWN_FILTER_ID\u0060.",
             "content": {
               "text/plain": {
                 "schema": {
@@ -27387,7 +27387,7 @@
             }
           },
           "400": {
-            "description": "Validation error - invalid body or filters. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 lists each rejected filter in \u0060details.invalidFilters\u0060; on a \u0060linkedinProfileViews\u0060 agent, a \u0060linkedinProfileViewsUserIds\u0060 value added that is not a team member with a connected LinkedIn account is rejected there as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the agent\u0027s signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names; \u0060jobPostTopics\u0060 and \u0060companyIndustries\u0060 on \u0060jobPostBuyerIntent\u0060: names of TheirStack\u0027s catalog). On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is active (or activated) while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a \u0060jobPostBuyerIntent\u0060 agent, a missing \u0060jobPostTopics\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060. Unless the agent stays a draft, its filters are then checked as a whole: \u0060JOB_POST_BUYER_INTENT_INVALID_JOB_WINDOW\u0060 when they hold no \u0060jobPostWindowDays\u0060 (send it again on every update), \u0060JOB_POST_BUYER_INTENT_INVALID_DAILY_LIMIT\u0060 when \u0060maxIdentificationsPerDay\u0060 is outside 5 to 50, \u0060JOB_POST_BUYER_INTENT_INVALID_EMPLOYEE_RANGE\u0060 when \u0060companyMinEmployees\u0060 is above \u0060companyMaxEmployees\u0060, and \u0060JOB_POST_BUYER_INTENT_TOPICS_REQUIRED\u0060 or \u0060JOB_POST_BUYER_INTENT_INVALID_CONFIDENCE\u0060 when the stored filters break another bound (for example, a draft saved in the app without topics). On an \u0060eventAttendees\u0060 agent, \u0060eventUrls\u0060 is checked as on creation. Unless the agent stays a draft, \u0060EVENT_ATTENDEES_INVALID_COMPANY_LINKEDIN_URL\u0060 is returned when a \u0060companyLinkedinUrls\u0060 value is not a LinkedIn company page, and \u0060EVENT_ATTENDEES_NO_EVENT_URL\u0060 or \u0060EVENT_ATTENDEES_INVALID_EVENT_URL\u0060 when the stored filters hold no valid event page (for example, a draft saved in the app without one). On a signal type that accepts \u0060crmListIds.in\u0060, a \u0060crmListIds.in\u0060 that differs from the stored one is rejected as \u0060INVALID_FILTER_VALUE\u0060: send it back as read, since the CRM lists an agent monitors change through \u0060POST /watchlist/crm-lists\u0060 only. On a signal type that accepts \u0060crmListIds.out\u0060, a value added that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored.",
+            "description": "Validation error - invalid body or filters. \u0060WATCH_LIST_API_INVALID_FILTERS\u0060 lists each rejected filter in \u0060details.invalidFilters\u0060; on a \u0060linkedinProfileViews\u0060 agent, a \u0060linkedinProfileViewsUserIds\u0060 value added that is not a team member with a connected LinkedIn account is rejected there as \u0060INVALID_FILTER_VALUE\u0060. Autocomplete values are validated against the taxonomy of the agent\u0027s signal type (\u0060companyIndustries\u0060 on \u0060companyRunningAds\u0060 and \u0060marketExpansion\u0060: Pubrio vertical names; \u0060jobPostTopics\u0060 and \u0060companyIndustries\u0060 on \u0060jobPostBuyerIntent\u0060: names of TheirStack\u0027s catalog). On a \u0060marketExpansion\u0060 agent, a missing \u0060targetMarkets\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060, and \u0060WATCH_LIST_PUBRIO_UNRESOLVABLE_LOCATION\u0060 is returned when the agent is active (or activated) while none of its \u0060targetMarkets\u0060 (or none of its \u0060originMarkets\u0060) resolves to a country. On a \u0060jobPostBuyerIntent\u0060 agent, a missing \u0060jobPostTopics\u0060 is listed with reason \u0060MISSING_REQUIRED_PROPERTY\u0060. Unless the agent stays a draft, its filters are then checked as a whole: \u0060JOB_POST_BUYER_INTENT_INVALID_JOB_WINDOW\u0060 when they hold no \u0060jobPostWindowDays\u0060 (send it again on every update), \u0060JOB_POST_BUYER_INTENT_INVALID_DAILY_LIMIT\u0060 when \u0060maxIdentificationsPerDay\u0060 is outside 5 to 50, \u0060JOB_POST_BUYER_INTENT_INVALID_EMPLOYEE_RANGE\u0060 when \u0060companyMinEmployees\u0060 is above \u0060companyMaxEmployees\u0060, and \u0060JOB_POST_BUYER_INTENT_TOPICS_REQUIRED\u0060 or \u0060JOB_POST_BUYER_INTENT_INVALID_CONFIDENCE\u0060 when the stored filters break another bound (for example, a draft saved in the app without topics). On an \u0060eventAttendees\u0060 agent, \u0060eventUrls\u0060 is checked as on creation. Unless the agent stays a draft, \u0060EVENT_ATTENDEES_INVALID_COMPANY_LINKEDIN_URL\u0060 is returned when a \u0060companyLinkedinUrls\u0060 value is not a LinkedIn company page, and \u0060EVENT_ATTENDEES_NO_EVENT_URL\u0060 or \u0060EVENT_ATTENDEES_INVALID_EVENT_URL\u0060 when the stored filters hold no valid event page (for example, a draft saved in the app without one). On the company news types (\u0060newProductLaunch\u0060, \u0060companyAward\u0060, \u0060newPartnership\u0060, \u0060newOffice\u0060, \u0060closingOffice\u0060, \u0060costCutting\u0060, \u0060outagesAndSecurityBreaches\u0060, \u0060lawsuitsAndLegalIssues\u0060), \u0060companyLocation\u0060 is refused as \u0060UNKNOWN_FILTER_ID\u0060 (use \u0060location\u0060), a \u0060companyNewsSubcategories\u0060 value that does not belong to the type as \u0060INVALID_FILTER_VALUE\u0060, and an empty \u0060companyNewsSubcategories\u0060 with \u0060WATCH_TYPE_INVALID_FILTERS\u0060. On a signal type that accepts \u0060crmListIds.in\u0060, a \u0060crmListIds.in\u0060 that differs from the stored one is rejected as \u0060INVALID_FILTER_VALUE\u0060: send it back as read, since the CRM lists an agent monitors change through \u0060POST /watchlist/crm-lists\u0060 only. On a signal type that accepts \u0060crmListIds.out\u0060, a value added that is not a company list of the team is rejected the same way. A side the signal type does not accept (\u0060properties\u0060 in [\u0060GET /watchlist/filters\u0060](/api-reference/endpoints/watch-list/get-filters)) is ignored.",
             "content": {
               "text/plain": {
                 "schema": {
@@ -44234,6 +44234,150 @@
           "eventAttendeesCompanyCountry": {
             "type": "string",
             "description": "[eventAttendees] Country code (ISO 3166-1 alpha-2) of the headquarters of the person\u0027s company. Absent when unknown"
+          },
+          "newProductLaunchProductName": {
+            "type": "string",
+            "description": "[newProductLaunch] Name of the product or of the integration. Absent when unknown"
+          },
+          "newProductLaunchProductDescription": {
+            "type": "string",
+            "description": "[newProductLaunch] Summary of the news. Absent when unknown"
+          },
+          "newProductLaunchArticleTitle": {
+            "type": "string",
+            "description": "[newProductLaunch] Headline of the news. Absent when unknown"
+          },
+          "newProductLaunchArticleSnippet": {
+            "type": "string",
+            "description": "[newProductLaunch] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown"
+          },
+          "newProductLaunchSourceLink": {
+            "type": "string",
+            "description": "[newProductLaunch] URL of the news article. Absent when unknown"
+          },
+          "companyAwardAwardName": {
+            "type": "string",
+            "description": "[companyAward] Award or recognition received. Absent when unknown"
+          },
+          "companyAwardArticleTitle": {
+            "type": "string",
+            "description": "[companyAward] Headline of the news. Absent when unknown"
+          },
+          "companyAwardArticleSnippet": {
+            "type": "string",
+            "description": "[companyAward] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown"
+          },
+          "companyAwardSourceLink": {
+            "type": "string",
+            "description": "[companyAward] URL of the news article. Absent when unknown"
+          },
+          "newPartnershipPartnerCompany": {
+            "type": "string",
+            "description": "[newPartnership] Partner or customer companies, comma-separated. Absent when unknown"
+          },
+          "newPartnershipPurposeOfPartnership": {
+            "type": "string",
+            "description": "[newPartnership] Summary of the news. Absent when unknown"
+          },
+          "newPartnershipArticleTitle": {
+            "type": "string",
+            "description": "[newPartnership] Headline of the news. Absent when unknown"
+          },
+          "newPartnershipArticleSnippet": {
+            "type": "string",
+            "description": "[newPartnership] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown"
+          },
+          "newPartnershipSourceLink": {
+            "type": "string",
+            "description": "[newPartnership] URL of the news article. Absent when unknown"
+          },
+          "newOfficeOfficeLocation": {
+            "type": "string",
+            "description": "[newOffice] Location of the new site. Absent when unknown"
+          },
+          "newOfficePurposeOfNewOffice": {
+            "type": "string",
+            "description": "[newOffice] Summary of the news. Absent when unknown"
+          },
+          "newOfficeArticleTitle": {
+            "type": "string",
+            "description": "[newOffice] Headline of the news. Absent when unknown"
+          },
+          "newOfficeArticleSnippet": {
+            "type": "string",
+            "description": "[newOffice] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown"
+          },
+          "newOfficeSourceLink": {
+            "type": "string",
+            "description": "[newOffice] URL of the news article. Absent when unknown"
+          },
+          "closingOfficeOfficeLocation": {
+            "type": "string",
+            "description": "[closingOffice] Location of the closing site. Absent when unknown"
+          },
+          "closingOfficeReasonForClosure": {
+            "type": "string",
+            "description": "[closingOffice] Summary of the news. Absent when unknown"
+          },
+          "closingOfficeArticleTitle": {
+            "type": "string",
+            "description": "[closingOffice] Headline of the news. Absent when unknown"
+          },
+          "closingOfficeArticleSnippet": {
+            "type": "string",
+            "description": "[closingOffice] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown"
+          },
+          "closingOfficeSourceLink": {
+            "type": "string",
+            "description": "[closingOffice] URL of the news article. Absent when unknown"
+          },
+          "costCuttingActionTaken": {
+            "type": "string",
+            "description": "[costCutting] Headline of the news. Absent when unknown"
+          },
+          "costCuttingArticleTitle": {
+            "type": "string",
+            "description": "[costCutting] Headline of the news. Absent when unknown"
+          },
+          "costCuttingArticleSnippet": {
+            "type": "string",
+            "description": "[costCutting] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown"
+          },
+          "costCuttingSourceLink": {
+            "type": "string",
+            "description": "[costCutting] URL of the news article. Absent when unknown"
+          },
+          "outagesAndSecurityBreachesIncidentType": {
+            "type": "string",
+            "description": "[outagesAndSecurityBreaches] Headline of the news. Absent when unknown"
+          },
+          "outagesAndSecurityBreachesArticleTitle": {
+            "type": "string",
+            "description": "[outagesAndSecurityBreaches] Headline of the news. Absent when unknown"
+          },
+          "outagesAndSecurityBreachesArticleSnippet": {
+            "type": "string",
+            "description": "[outagesAndSecurityBreaches] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown"
+          },
+          "outagesAndSecurityBreachesSourceLink": {
+            "type": "string",
+            "description": "[outagesAndSecurityBreaches] URL of the news article. Absent when unknown"
+          },
+          "lawsuitsAndLegalIssuesCaseType": {
+            "type": "string",
+            "description": "[lawsuitsAndLegalIssues] Headline of the news. Absent when unknown"
+          },
+          "lawsuitsAndLegalIssuesArticleTitle": {
+            "type": "string",
+            "description": "[lawsuitsAndLegalIssues] Headline of the news. Absent when unknown"
+          },
+          "lawsuitsAndLegalIssuesArticleSnippet": {
+            "type": "string",
+            "description": "[lawsuitsAndLegalIssues] Excerpt of the news, or its summary when there is no excerpt. Absent when unknown"
+          },
+          "lawsuitsAndLegalIssuesSourceLink": {
+            "type": "string",
+            "description": "[lawsuitsAndLegalIssues] URL of the news article. Absent when unknown"
           },
           "externalSignalCustomFields": {
             "$ref": "#/components/schemas/SignalSchemaSignalDataExternalSignalCustomFieldsProperty"
@@ -63621,7 +63765,8 @@
           "jobPostWindowDays",
           "companyMinEmployees",
           "companyMaxEmployees",
-          "eventUrls"
+          "eventUrls",
+          "companyNewsSubcategories"
         ],
         "type": "string",
         "description": "Filter identifier",
@@ -63884,6 +64029,10 @@
             {
               "value": "eventUrls",
               "name": "EventUrls"
+            },
+            {
+              "value": "companyNewsSubcategories",
+              "name": "CompanyNewsSubcategories"
             }
           ]
         }
@@ -75529,7 +75678,8 @@
           "jobPostConfidence",
           "jobPostWindowDays",
           "companyMinEmployees",
-          "companyMaxEmployees"
+          "companyMaxEmployees",
+          "companyNewsSubcategories"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -75755,6 +75905,10 @@
             {
               "value": "companyMaxEmployees",
               "name": "CompanyMaxEmployees"
+            },
+            {
+              "value": "companyNewsSubcategories",
+              "name": "CompanyNewsSubcategories"
             }
           ]
         }

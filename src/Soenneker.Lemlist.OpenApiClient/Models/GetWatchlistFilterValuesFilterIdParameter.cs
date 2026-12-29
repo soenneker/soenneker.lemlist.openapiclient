@@ -228,5 +228,9 @@ namespace Soenneker.Lemlist.OpenApiClient.Models
         #pragma warning disable CS1591
         CompanyMaxEmployees,
         #pragma warning restore CS1591
+        [EnumMember(Value = "companyNewsSubcategories")]
+        #pragma warning disable CS1591
+        CompanyNewsSubcategories,
+        #pragma warning restore CS1591
     }
 }
